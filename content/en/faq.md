@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-If you do not know which command is next, run `/estado`. It runs `docs-sync --estado` and returns a fixed table per change with the state and the next command.
+If you do not know which command is next, run `/estado`. It runs `docs-sync --estado` and returns a fixed table per change, the change's command sequence and the next command.
 
 ## Which command should I use?
 
@@ -32,10 +32,18 @@ The commands do not compete: each has a different scope.
 ```text
 | CAMBIO | TAREAS | BLOQUE | CARRIL | PR | CI | ESTADO | MOTIVO |
 |---|---|---|---|---|---|---|---|
-| `acme-notes` | 11/11 | 2 | — | — | — | completo | — |
 | `acme-billing` | 3/7 | 1 | `feat/acme-billing-1` | #12 | verde | listo | — |
-COMANDO: /opsx-archive acme-notes
+COMANDO: /coordinar acme-billing 1
+
+SECUENCIA acme-billing
+[hecho] /openspec-review acme-billing
+[siguiente] /coordinar acme-billing 1
+[pendiente] /opsx-verify acme-billing
+[pendiente] /curar acme-billing
+[pendiente] /opsx-archive acme-billing
 ```
+
+`SECUENCIA` lists only the commands the user types, with their status: `[hecho]`, `[siguiente]` or `[pendiente]`. Git commands, gates and the PR are run by the coordinator and do not appear. A change without a lane or completed tasks recommends `/openspec-review` before `/coordinar`.
 
 `ESTADO` has five fixed values: `completo`, `listo`, `aparcado`, `esperando` and `bloqueado`. A change blocked by red CI, a dirty tree or CI in progress leaves `COMANDO: —`: the human decides the next step. A `completo` change recommends `/opsx-archive`: verifying and curating are prior steps enforced at archive time. The table never uses the last `main` CI as if it were the lane's; without a PR, `CI` is `—`.
 

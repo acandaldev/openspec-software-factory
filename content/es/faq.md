@@ -1,6 +1,6 @@
 # Preguntas frecuentes
 
-Si no sabes qué comando toca, ejecuta `/estado`. Ejecuta `docs-sync --estado` y te devuelve una tabla fija por cambio con el estado y el siguiente comando.
+Si no sabes qué comando toca, ejecuta `/estado`. Ejecuta `docs-sync --estado` y te devuelve una tabla fija por cambio, la secuencia de comandos del cambio y el siguiente comando.
 
 ## ¿Qué comando uso?
 
@@ -32,10 +32,18 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 ```text
 | CAMBIO | TAREAS | BLOQUE | CARRIL | PR | CI | ESTADO | MOTIVO |
 |---|---|---|---|---|---|---|---|
-| `acme-notes` | 11/11 | 2 | — | — | — | completo | — |
 | `acme-billing` | 3/7 | 1 | `feat/acme-billing-1` | #12 | verde | listo | — |
-COMANDO: /opsx-archive acme-notes
+COMANDO: /coordinar acme-billing 1
+
+SECUENCIA acme-billing
+[hecho] /openspec-review acme-billing
+[siguiente] /coordinar acme-billing 1
+[pendiente] /opsx-verify acme-billing
+[pendiente] /curar acme-billing
+[pendiente] /opsx-archive acme-billing
 ```
+
+`SECUENCIA` lista solo los comandos que teclea el usuario, con su estado: `[hecho]`, `[siguiente]` o `[pendiente]`. Los comandos de git, los gates y la PR los ejecuta el coordinador y no aparecen. Un cambio sin carril ni tareas hechas recomienda `/openspec-review` antes de `/coordinar`.
 
 `ESTADO` tiene cinco valores fijos: `completo`, `listo`, `aparcado`, `esperando` y `bloqueado`. Un cambio bloqueado por CI rojo, árbol sucio o CI en curso deja `COMANDO: —`: el humano decide el siguiente paso. Un cambio `completo` recomienda `/opsx-archive`: verificar y curar son pasos previos que se exigen al archivar. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`.
 
