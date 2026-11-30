@@ -28,7 +28,7 @@ node scripts/docs-sync.mjs --registra <change> --comando "<command>" \
   --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto>
 ```
 
-`--estado` and `--siguiente` read the real trace: the `artefactos` row in `## Revisiones`, the tasks, the exact lane of the next block and the PR. If the lane is missing, they recommend `/preparar-carril`; if the review is not approved, `/openspec-review`. If the previous block's lane is not merged into `main`, they do not propose the next one: `SIGUIENTE: —` and `MOTIVO: mergea el bloque N`. They do not execute the recommendation.
+`--estado` and `--siguiente` read the real trace: the `artefactos` row in `## Revisiones`, the tasks, the exact lane of the next block and the PR. If the lane is missing, they recommend `/preparar-carril`; if the review is not approved, `/openspec-review`. If the previous block's lane (when preparing the next one) or the current block's lane (when the change is complete) is not merged into `main`, they propose nothing: `SIGUIENTE: —` and `MOTIVO: mergea el bloque N`; `/opsx-archive` only appears once the lane is in `main`. They do not execute the recommendation.
 
 `--registra` keeps the change's command trace in `openspec/changes/<change>/comandos.md`: one row per command with date, state, origin and note. `/opsx-propose` creates the file, the `--siguiente` recommendation is recorded as `pendiente` and the command that runs it updates it; a new proposal marks the previous pending row as `omitido`. It is audit only: `--estado` does not read it and `--check` just requires it to exist and be valid.
 
