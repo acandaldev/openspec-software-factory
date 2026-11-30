@@ -26,7 +26,7 @@ node scripts/docs-sync.mjs --estado        # tabla, COMANDO y SECUENCIA
 node scripts/docs-sync.mjs --siguiente     # solo SIGUIENTE y MOTIVO
 ```
 
-`--estado` y `--siguiente` leen la traza real: la fila `artefactos` de `## Revisiones`, las tareas, el carril exacto del próximo bloque y la PR. Si falta el carril, recomiendan `/preparar-carril`; si la revisión no está aprobada, `/openspec-review`. No ejecutan la recomendación.
+`--estado` y `--siguiente` leen la traza real: la fila `artefactos` de `## Revisiones`, las tareas, el carril exacto del próximo bloque y la PR. Si falta el carril, recomiendan `/preparar-carril`; si la revisión no está aprobada, `/openspec-review`. Si el carril del bloque anterior no está mergeado en `main`, no proponen el siguiente: `SIGUIENTE: —` y `MOTIVO: mergea el bloque N`. No ejecutan la recomendación.
 
 ### `check-secrets.mjs`
 

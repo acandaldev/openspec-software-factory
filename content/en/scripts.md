@@ -26,7 +26,7 @@ node scripts/docs-sync.mjs --estado        # table, COMANDO and SECUENCIA
 node scripts/docs-sync.mjs --siguiente     # only SIGUIENTE and MOTIVO
 ```
 
-`--estado` and `--siguiente` read the real trace: the `artefactos` row in `## Revisiones`, the tasks, the exact lane of the next block and the PR. If the lane is missing, they recommend `/preparar-carril`; if the review is not approved, `/openspec-review`. They do not execute the recommendation.
+`--estado` and `--siguiente` read the real trace: the `artefactos` row in `## Revisiones`, the tasks, the exact lane of the next block and the PR. If the lane is missing, they recommend `/preparar-carril`; if the review is not approved, `/openspec-review`. If the previous block's lane is not merged into `main`, they do not propose the next one: `SIGUIENTE: —` and `MOTIVO: mergea el bloque N`. They do not execute the recommendation.
 
 ### `check-secrets.mjs`
 

@@ -49,7 +49,7 @@ SECUENCIA acme-billing
 
 ## ¿Y el worktree del bloque?
 
-`/coordinar` trabaja en el worktree del bloque y se para si no existe, está sucio o desfasado. El estado lo sabe: si falta el carril exacto (`feat/<cambio>-<bloque>`), recomienda `/preparar-carril <cambio> <bloque>`. Ese comando crea el worktree `paralelo/<cambio>-<bloque>` desde `main`, enlaza las dependencias, indexa con CodeGraph y mueve la sesión. Solo se abre el carril del bloque que toca; nunca otro.
+`/coordinar` trabaja en el worktree del bloque y se para si no existe, está sucio o desfasado. El estado lo sabe: si falta el carril exacto (`feat/<cambio>-<bloque>`), recomienda `/preparar-carril <cambio> <bloque>`. Ese comando crea el worktree `paralelo/<cambio>-<bloque>` desde `main`, enlaza las dependencias, indexa con CodeGraph y mueve la sesión. Solo se abre el carril del bloque que toca; nunca otro. Si el carril del bloque anterior existe y no está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR del bloque anterior y el siguiente carril sale de `main` actualizado.
 
 ## ¿`/coordinar` es siempre el primero?
 
