@@ -1,6 +1,6 @@
 # Full example: acme-notes, from idea to archived change
 
-> **In 30 seconds.** One `acme-notes` change in two blocks and eleven tasks: `/opsx-propose` → `/openspec-review` → `/implementar`/`/coordinar` → `/revisar` → `/curar` → `/opsx-archive`. Here you see the exact order, what each step leaves behind and why.
+> **In 30 seconds.** One `acme-notes` change in two blocks and eleven tasks: `/opsx-propose` → `/openspec-review` → `/preparar-carril` → `/implementar`/`/coordinar` → `/revisar` → `/curar` → `/opsx-archive`. Here you see the exact order, what each step leaves behind and why.
 
 > This walkthrough assumes you already created the repository from the template and ran `node bootstrap.mjs`. If you have not, start with [How to adopt it](adopcion.html).
 
@@ -73,6 +73,8 @@ This is the command sequence for the example, from start to finish:
 | 11 | Close block 2 and the lane | Open the PR, merge and launch the lane deploy | Green CI, merge and a single deploy at lane close. |
 | 12 | Curate block 2 | `/curar notes 2` | Final harness batch for the change. |
 | 13 | Close the change | `/openspec-review`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | Review, verify, sync specs and archive. |
+
+**Between the review and the first block**, `/estado` recommends `/preparar-carril notas 1`: it creates the `paralelo/notas-1` worktree, links the dependencies, indexes it with CodeGraph and moves the session. Before block 2 it repeats with `/preparar-carril notas 2`, once block 1 is merged. If the lane already exists, the step shows `[hecho]` and is skipped.
 
 ## Step by step
 

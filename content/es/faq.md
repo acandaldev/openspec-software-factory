@@ -8,6 +8,7 @@ Si no sabes qué comando toca, ejecuta `/estado`. Ejecuta `docs-sync --estado` y
 |---|---|---|
 | Crear el cambio y sus artefactos | `/opsx-propose` | sesión principal |
 | Saber qué toca ahora | `/estado` | sesión principal |
+| Preparar el worktree del bloque | `/preparar-carril` | sesión principal |
 | Revisar el contrato antes de codificar | `/openspec-review` | `openspec-reviewer` |
 | Implementar una tarea o un lote | `/implementar` | `implementer` |
 | Revisar código y tests | `/revisar` | `reviewer` |
@@ -20,7 +21,7 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 | Ámbito | Comandos | Qué deciden |
 |---|---|---|
 | Cambio | `/opsx-propose`, `/openspec-review` | qué se construye y si el contrato es coherente |
-| Bloque | `/coordinar` | en qué orden se ejecutan las tareas listas |
+| Bloque | `/preparar-carril`, `/coordinar` | qué worktree se prepara y en qué orden se ejecutan las tareas listas |
 | Tarea | `/implementar` | cómo se implementa |
 | Gate | `/revisar` | si la evidencia cumple; no es opcional |
 | Cierre | `/curar`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | qué regla cambia y cuándo se archiva |
@@ -32,20 +33,23 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 ```text
 | CAMBIO | TAREAS | BLOQUE | CARRIL | PR | CI | ESTADO | MOTIVO |
 |---|---|---|---|---|---|---|---|
-| `acme-billing` | 3/7 | 1 | `feat/acme-billing-1` | #12 | verde | listo | — |
-COMANDO: /coordinar acme-billing 1
+| `acme-billing` | 0/7 | 1 | — | — | — | listo | — |
+COMANDO: /preparar-carril acme-billing 1
 
 SECUENCIA acme-billing
 [hecho] /openspec-review acme-billing
-[siguiente] /coordinar acme-billing 1
-[pendiente] /opsx-verify acme-billing
-[pendiente] /curar acme-billing
+[siguiente] /preparar-carril acme-billing 1
+[pendiente] /coordinar acme-billing 1
 [pendiente] /opsx-archive acme-billing
 ```
 
-`SECUENCIA` lista solo los comandos que teclea el usuario, con su estado: `[hecho]`, `[siguiente]` o `[pendiente]`. Los comandos de git, los gates y la PR los ejecuta el coordinador y no aparecen. Un cambio sin carril ni tareas hechas recomienda `/openspec-review` antes de `/coordinar`.
+`SECUENCIA` lista solo los comandos que teclea el usuario, con su estado: `[hecho]`, `[siguiente]` o `[pendiente]`. Los comandos de git, los gates y la PR los ejecuta el coordinador y no aparecen. Un cambio revisado y sin carril recomienda `/preparar-carril` antes de `/coordinar`; si el carril ya existe, ese paso aparece `[hecho]` y el siguiente es `/coordinar`.
 
 `ESTADO` tiene cinco valores fijos: `completo`, `listo`, `aparcado`, `esperando` y `bloqueado`. Un cambio bloqueado por CI rojo, árbol sucio o CI en curso deja `COMANDO: —`: el humano decide el siguiente paso. Un cambio `completo` recomienda `/opsx-archive`: verificar y curar son pasos previos que se exigen al archivar. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`.
+
+## ¿Y el worktree del bloque?
+
+`/coordinar` trabaja en el worktree del bloque y se para si no existe, está sucio o desfasado. El estado lo sabe: si falta el carril exacto (`feat/<cambio>-<bloque>`), recomienda `/preparar-carril <cambio> <bloque>`. Ese comando crea el worktree `paralelo/<cambio>-<bloque>` desde `main`, enlaza las dependencias, indexa con CodeGraph y mueve la sesión. Solo se abre el carril del bloque que toca; nunca otro.
 
 ## ¿`/coordinar` es siempre el primero?
 

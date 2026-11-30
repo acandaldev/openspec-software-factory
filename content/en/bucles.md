@@ -36,6 +36,8 @@ It is a product unit with its own specification: proposal, requirements, design 
 
 It is a deliverable phase. One branch, one worktree, several tasks and one PR. Its question is "what can be integrated together without breaking anything?". The block merge integrates into `main`; the deploy belongs to the lane, not to each block.
 
+The worktree is prepared with `/preparar-carril <change> <block>` before coordinating: it creates the block's branch and worktree, links the dependencies and indexes it. `/coordinar` does not create it and stops if it is missing.
+
 ## Task
 
 It is the agent's unit of work. Its question is "what do I do now and how do I know it is right?". It is implemented in the block's worktree, reviewed by commit range, and leaves a trace.

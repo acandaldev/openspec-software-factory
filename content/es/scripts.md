@@ -16,13 +16,17 @@ Mantiene tres cosas en sincronía:
 - Las **cifras de avance** de la memoria, contando tareas.
 - El **archivo de trazas** largas, que salen de `tasks.md` y van a un historial.
 
-Tiene tres modos:
+Tiene cinco modos:
 
 ```bash
 node scripts/docs-sync.mjs                 # corrige
 node scripts/docs-sync.mjs --check         # valida; falla si algo no cuadra
 node scripts/docs-sync.mjs --plan <cambio> # imprime el plan en JSON
+node scripts/docs-sync.mjs --estado        # tabla, COMANDO y SECUENCIA
+node scripts/docs-sync.mjs --siguiente     # solo SIGUIENTE y MOTIVO
 ```
+
+`--estado` y `--siguiente` leen la traza real: la fila `artefactos` de `## Revisiones`, las tareas, el carril exacto del próximo bloque y la PR. Si falta el carril, recomiendan `/preparar-carril`; si la revisión no está aprobada, `/openspec-review`. No ejecutan la recomendación.
 
 ### `check-secrets.mjs`
 

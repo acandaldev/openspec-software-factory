@@ -8,6 +8,7 @@ If you do not know which command is next, run `/estado`. It runs `docs-sync --es
 |---|---|---|
 | Create the change and its artifacts | `/opsx-propose` | main session |
 | Know what is next | `/estado` | main session |
+| Prepare the block worktree | `/preparar-carril` | main session |
 | Review the contract before coding | `/openspec-review` | `openspec-reviewer` |
 | Implement a task or a batch | `/implementar` | `implementer` |
 | Review code and tests | `/revisar` | `reviewer` |
@@ -20,7 +21,7 @@ The commands do not compete: each has a different scope.
 | Scope | Commands | What they decide |
 |---|---|---|
 | Change | `/opsx-propose`, `/openspec-review` | what gets built and whether the contract is coherent |
-| Block | `/coordinar` | in what order the ready tasks run |
+| Block | `/preparar-carril`, `/coordinar` | which worktree is prepared and in what order the ready tasks run |
 | Task | `/implementar` | how a task is implemented |
 | Gate | `/revisar` | whether the evidence holds; it is not optional |
 | Closure | `/curar`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | which rule changes and when to archive |
@@ -32,20 +33,23 @@ The commands do not compete: each has a different scope.
 ```text
 | CAMBIO | TAREAS | BLOQUE | CARRIL | PR | CI | ESTADO | MOTIVO |
 |---|---|---|---|---|---|---|---|
-| `acme-billing` | 3/7 | 1 | `feat/acme-billing-1` | #12 | verde | listo | — |
-COMANDO: /coordinar acme-billing 1
+| `acme-billing` | 0/7 | 1 | — | — | — | listo | — |
+COMANDO: /preparar-carril acme-billing 1
 
 SECUENCIA acme-billing
 [hecho] /openspec-review acme-billing
-[siguiente] /coordinar acme-billing 1
-[pendiente] /opsx-verify acme-billing
-[pendiente] /curar acme-billing
+[siguiente] /preparar-carril acme-billing 1
+[pendiente] /coordinar acme-billing 1
 [pendiente] /opsx-archive acme-billing
 ```
 
-`SECUENCIA` lists only the commands the user types, with their status: `[hecho]`, `[siguiente]` or `[pendiente]`. Git commands, gates and the PR are run by the coordinator and do not appear. A change without a lane or completed tasks recommends `/openspec-review` before `/coordinar`.
+`SECUENCIA` lists only the commands the user types, with their status: `[hecho]`, `[siguiente]` or `[pendiente]`. Git commands, gates and the PR are run by the coordinator and do not appear. A reviewed change with no lane recommends `/preparar-carril` before `/coordinar`; if the lane already exists, that step shows `[hecho]` and the next one is `/coordinar`.
 
 `ESTADO` has five fixed values: `completo`, `listo`, `aparcado`, `esperando` and `bloqueado`. A change blocked by red CI, a dirty tree or CI in progress leaves `COMANDO: —`: the human decides the next step. A `completo` change recommends `/opsx-archive`: verifying and curating are prior steps enforced at archive time. The table never uses the last `main` CI as if it were the lane's; without a PR, `CI` is `—`.
+
+## What about the block worktree?
+
+`/coordinar` works in the block's worktree and stops if it is missing, dirty or behind. The state knows: if the exact lane (`feat/<change>-<block>`) is missing, it recommends `/preparar-carril <change> <block>`. That command creates the `paralelo/<change>-<block>` worktree from `main`, links the dependencies, indexes it with CodeGraph and moves the session. Only the lane of the current block is opened; never another one.
 
 ## Is `/coordinar` always first?
 

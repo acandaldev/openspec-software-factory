@@ -16,13 +16,17 @@ Keeps three things in sync:
 - The **progress figures** in memory, by counting tasks.
 - The **archive of long traces**, moved out of `tasks.md` into a history file.
 
-It has three modes:
+It has five modes:
 
 ```bash
 node scripts/docs-sync.mjs                 # fix
 node scripts/docs-sync.mjs --check         # validate; fail if anything is off
 node scripts/docs-sync.mjs --plan <change> # print the plan as JSON
+node scripts/docs-sync.mjs --estado        # table, COMANDO and SECUENCIA
+node scripts/docs-sync.mjs --siguiente     # only SIGUIENTE and MOTIVO
 ```
+
+`--estado` and `--siguiente` read the real trace: the `artefactos` row in `## Revisiones`, the tasks, the exact lane of the next block and the PR. If the lane is missing, they recommend `/preparar-carril`; if the review is not approved, `/openspec-review`. They do not execute the recommendation.
 
 ### `check-secrets.mjs`
 
