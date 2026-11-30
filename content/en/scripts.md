@@ -16,7 +16,7 @@ Keeps three things in sync:
 - The **progress figures** in memory, by counting tasks.
 - The **archive of long traces**, moved out of `tasks.md` into a history file.
 
-It has five modes:
+It has six modes:
 
 ```bash
 node scripts/docs-sync.mjs                 # fix
@@ -24,9 +24,13 @@ node scripts/docs-sync.mjs --check         # validate; fail if anything is off
 node scripts/docs-sync.mjs --plan <change> # print the plan as JSON
 node scripts/docs-sync.mjs --estado        # table, COMANDO and SECUENCIA
 node scripts/docs-sync.mjs --siguiente     # only SIGUIENTE and MOTIVO
+node scripts/docs-sync.mjs --registra <change> --comando "<command>" \
+  --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto>
 ```
 
 `--estado` and `--siguiente` read the real trace: the `artefactos` row in `## Revisiones`, the tasks, the exact lane of the next block and the PR. If the lane is missing, they recommend `/preparar-carril`; if the review is not approved, `/openspec-review`. If the previous block's lane is not merged into `main`, they do not propose the next one: `SIGUIENTE: —` and `MOTIVO: mergea el bloque N`. They do not execute the recommendation.
+
+`--registra` keeps the change's command trace in `openspec/changes/<change>/comandos.md`: one row per command with date, state, origin and note. `/opsx-propose` creates the file, the `--siguiente` recommendation is recorded as `pendiente` and the command that runs it updates it; a new proposal marks the previous pending row as `omitido`. It is audit only: `--estado` does not read it and `--check` just requires it to exist and be valid.
 
 ### `check-secrets.mjs`
 

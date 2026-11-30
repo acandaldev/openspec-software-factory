@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-If you do not know which command is next, run `/estado`. It runs `docs-sync --estado` and returns a fixed table per change, the change's command sequence and the next command.
+If you do not know which command is next, run `/estado`. It runs `docs-sync --estado` and returns a fixed table per change, the change's command sequence and the next command. Each change's history lives in `openspec/changes/<change>/comandos.md`: what was proposed, executed, blocked or skipped.
 
 ## Which command should I use?
 

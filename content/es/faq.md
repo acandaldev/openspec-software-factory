@@ -1,6 +1,6 @@
 # Preguntas frecuentes
 
-Si no sabes qué comando toca, ejecuta `/estado`. Ejecuta `docs-sync --estado` y te devuelve una tabla fija por cambio, la secuencia de comandos del cambio y el siguiente comando.
+Si no sabes qué comando toca, ejecuta `/estado`. Ejecuta `docs-sync --estado` y te devuelve una tabla fija por cambio, la secuencia de comandos del cambio y el siguiente comando. El histórico de cada cambio está en `openspec/changes/<cambio>/comandos.md`: qué se propuso, qué se ejecutó, qué se bloqueó y qué se omitió.
 
 ## ¿Qué comando uso?
 

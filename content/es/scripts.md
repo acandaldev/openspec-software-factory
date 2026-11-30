@@ -16,7 +16,7 @@ Mantiene tres cosas en sincronía:
 - Las **cifras de avance** de la memoria, contando tareas.
 - El **archivo de trazas** largas, que salen de `tasks.md` y van a un historial.
 
-Tiene cinco modos:
+Tiene seis modos:
 
 ```bash
 node scripts/docs-sync.mjs                 # corrige
@@ -24,9 +24,13 @@ node scripts/docs-sync.mjs --check         # valida; falla si algo no cuadra
 node scripts/docs-sync.mjs --plan <cambio> # imprime el plan en JSON
 node scripts/docs-sync.mjs --estado        # tabla, COMANDO y SECUENCIA
 node scripts/docs-sync.mjs --siguiente     # solo SIGUIENTE y MOTIVO
+node scripts/docs-sync.mjs --registra <cambio> --comando "<comando>" \
+  --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto>
 ```
 
 `--estado` y `--siguiente` leen la traza real: la fila `artefactos` de `## Revisiones`, las tareas, el carril exacto del próximo bloque y la PR. Si falta el carril, recomiendan `/preparar-carril`; si la revisión no está aprobada, `/openspec-review`. Si el carril del bloque anterior no está mergeado en `main`, no proponen el siguiente: `SIGUIENTE: —` y `MOTIVO: mergea el bloque N`. No ejecutan la recomendación.
+
+`--registra` mantiene la traza de comandos del cambio en `openspec/changes/<cambio>/comandos.md`: una fila por comando con fecha, estado, origen y nota. `/opsx-propose` crea el archivo, la recomendación de `--siguiente` se apunta `pendiente` y el comando que la ejecuta la actualiza; una propuesta nueva marca `omitido` la pendiente anterior. Es auditoría: `--estado` no la lee y `--check` solo exige que exista y sea válida.
 
 ### `check-secrets.mjs`
 
