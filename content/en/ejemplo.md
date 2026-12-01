@@ -61,7 +61,7 @@ This is the command sequence for the example, from start to finish:
 | # | Moment | Command | What happens |
 |---|---|---|---|
 | 1 | Plan | `/opsx-propose "a notes app with tags, search and archive"` | Proposal, spec, design and `tasks.md` are born; the change is called `notes`. |
-| 2 | Review the contract | `/openspec-review notes` | The plan pieces are checked for coherence. |
+| 2 | Review the contract | `/openspec-review notes` | The plan pieces are checked for coherence and the findings stay in `tasks.md` with their disposition. |
 | 3 | Block 1, `[HARD]` task | `/implementar notes 1.1` | The first task is implemented and committed. |
 | 4 | Review `1.1` | `/revisar notes 1.1` | An independent reviewer issues the verdict for that task. |
 | 5 | Rest of block 1 | `/coordinar notes 1` | `1.2` to `1.6` run, with the block review, and stop before the PR. |

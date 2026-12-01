@@ -80,6 +80,10 @@ If a coordinator could decide whether to review, it could skip the gate. That is
 
 `/revisar` looks at code and tests after implementation. `/openspec-review` looks at proposal, specs, design and tasks before coding or when closing the change. One checks the evidence; the other checks the contract.
 
+### Where do a review's `WARNING`s go?
+
+Into `tasks.md`, not into the conversation. `openspec-reviewer` closes with a findings table and the counters (`0 C · 7 W · 6 S`); the coordinator copies it to `## Hallazgos` with a disposition per row, taken from § Triage: `corregido`, `Ahora`, `Bloque N`, `Después` or `Fuera`. `APROBADO` requires no `CRITICAL` and no row left without a disposition: an `Ahora` is fixed before opening the lane, a `Bloque` becomes a task criterion, and `/curar` checks on archive that none is still open. The user is asked once per round, as a batch, only when the finding changes scope, touches the contract or the priority is unclear.
+
 ### `/curar` vs `/revisar`
 
 `/curar` does not review code: it reads the trace and proposes 0–3 rows for `docs/harness.md`. It does not change a rule without approval. `/revisar` issues a verdict on the implemented scope.

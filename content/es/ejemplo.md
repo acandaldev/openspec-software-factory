@@ -61,7 +61,7 @@ Esta es la secuencia de comandos del ejemplo, de principio a fin:
 | # | Momento | Comando | Qué ocurre |
 |---|---|---|---|
 | 1 | Planificar | `/opsx-propose "una app de notas con etiquetas, búsqueda y archivo"` | Nacen proposal, spec, design y `tasks.md`; el cambio se llama `notas`. |
-| 2 | Revisar el contrato | `/openspec-review notas` | Se comprueba que las piezas del plan cuentan lo mismo. |
+| 2 | Revisar el contrato | `/openspec-review notas` | Se comprueba que las piezas del plan cuentan lo mismo y los hallazgos quedan en `tasks.md` con su disposición. |
 | 3 | Bloque 1, tarea `[HARD]` | `/implementar notas 1.1` | Se implementa y se commitea la primera tarea. |
 | 4 | Revisar `1.1` | `/revisar notas 1.1` | Un revisor independiente da el veredicto de esa tarea. |
 | 5 | Resto del bloque 1 | `/coordinar notas 1` | Se ejecutan `1.2` a `1.6`, con la revisión del bloque, y se para antes de la PR. |

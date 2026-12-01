@@ -80,6 +80,10 @@ Si un coordinador pudiera decidir si revisar, podría saltarse el gate. Por eso 
 
 `/revisar` mira código y tests después de implementar. `/openspec-review` mira proposal, specs, design y tasks antes de codificar o al cerrar el cambio. Uno comprueba la evidencia; el otro, el contrato.
 
+### ¿Dónde quedan los `WARNING` de una revisión?
+
+En `tasks.md`, no en la conversación. `openspec-reviewer` cierra con una tabla de hallazgos y los contadores (`0 C · 7 W · 6 S`); el coordinador la copia a `## Hallazgos` con una disposición por fila, tomada de § Triaje: `corregido`, `Ahora`, `Bloque N`, `Después` o `Fuera`. `APROBADO` exige que no haya `CRITICAL` y que ninguna fila quede sin disposición: un `Ahora` se corrige antes de abrir carril, un `Bloque` entra como criterio de la tarea y `/curar` comprueba al archivar que no quede ninguno abierto. Se pregunta al usuario en bloque, una vez por ronda, solo si el hallazgo cambia alcance, toca contrato o la prioridad no está clara.
+
 ### `/curar` vs `/revisar`
 
 `/curar` no revisa código: lee la traza y propone 0–3 filas para `docs/harness.md`. No cambia una regla sin aprobación. `/revisar` emite un veredicto sobre el alcance implementado.

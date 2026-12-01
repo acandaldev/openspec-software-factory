@@ -28,7 +28,7 @@ node scripts/docs-sync.mjs --registra <cambio> --comando "<comando>" \
   --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto>
 ```
 
-`--estado` y `--siguiente` leen la traza real: la fila `artefactos` de `## Revisiones`, las tareas, el carril exacto del próximo bloque y la PR. Si falta el carril, recomiendan `/preparar-carril`; si la revisión no está aprobada, `/openspec-review`. Si el carril del bloque anterior (al preparar el siguiente) o el del bloque en curso (con el cambio completo) no está mergeado en `main`, no proponen nada: `SIGUIENTE: —` y `MOTIVO: mergea el bloque N`; `/opsx-archive` solo aparece con el carril en `main`. No ejecutan la recomendación.
+`--estado` y `--siguiente` leen la traza real: la fila `artefactos` de `## Revisiones` (y la tabla `## Hallazgos`, que es la auditoría de la revisión), las tareas, el carril exacto del próximo bloque y la PR. Si falta el carril, recomiendan `/preparar-carril`; si la revisión no está aprobada, `/openspec-review`. Si el carril del bloque anterior (al preparar el siguiente) o el del bloque en curso (con el cambio completo) no está mergeado en `main`, no proponen nada: `SIGUIENTE: —` y `MOTIVO: mergea el bloque N`; `/opsx-archive` solo aparece con el carril en `main`. No ejecutan la recomendación.
 
 `--registra` mantiene la traza de comandos del cambio en `openspec/changes/<cambio>/comandos.md`: una fila por comando con fecha, estado, origen y nota. `/opsx-propose` crea el archivo, la recomendación de `--siguiente` se apunta `pendiente` y el comando que la ejecuta la actualiza; una propuesta nueva marca `omitido` la pendiente anterior. Es auditoría: `--estado` no la lee y `--check` solo exige que exista y sea válida.
 

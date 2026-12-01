@@ -68,7 +68,7 @@ Su informe incluye la matriz **escenario → tarea**: un escenario sin tarea ni 
 
 | Momento | Comando | Pregunta | Salida |
 |---|---|---|---|
-| Antes de codificar, cambio de spec o cierre | `/openspec-review` | ¿El contrato es coherente? | Veredicto y matriz escenario → tarea |
+| Antes de codificar, cambio de spec o cierre | `/openspec-review` | ¿El contrato es coherente? | Veredicto con contadores, matriz escenario → tarea y tabla de hallazgos con disposición |
 | Tarea o bloque | `/revisar` | ¿La implementación cumple el contrato? | Veredicto y matriz escenario → evidencia |
 | Cierre de bloque o cambio; `--semana` opcional | `/curar` | ¿Qué regla del harness debe cambiar? | 0–3 propuestas para `docs/harness.md` |
 

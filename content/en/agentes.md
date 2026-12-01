@@ -68,7 +68,7 @@ Its report includes the **scenario → task** matrix: a scenario with no task an
 
 | Moment | Command | Question | Output |
 |---|---|---|---|
-| Before coding, spec change or closure | `/openspec-review` | Is the contract coherent? | Verdict and scenario → task matrix |
+| Before coding, spec change or closure | `/openspec-review` | Is the contract coherent? | Verdict with counters, scenario → task matrix and findings table with disposition |
 | Task or block | `/revisar` | Does the implementation meet the contract? | Verdict and scenario → evidence matrix |
 | Block or change closure; `--semana` optional | `/curar` | Which harness rule should change? | 0–3 proposals for `docs/harness.md` |
 
