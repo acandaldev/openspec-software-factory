@@ -32,6 +32,16 @@ node scripts/docs-sync.mjs --registra <cambio> --comando "<comando>" \
 
 `--registra` mantiene la traza de comandos del cambio en `openspec/changes/<cambio>/comandos.md`: una fila por comando con fecha, estado, origen y nota. `/opsx-propose` crea el archivo, la recomendación de `--siguiente` se apunta `pendiente` y el comando que la ejecuta la actualiza; una propuesta nueva marca `omitido` la pendiente anterior. Es auditoría: `--estado` no la lee y `--check` solo exige que exista y sea válida.
 
+#### Contrato frente a script, y quién lo invoca
+
+Las reglas que exigen juicio semántico —partir tareas de más de tres ficheros, etiquetar `[HARD]` o `[FAST]`, evaluar si un escenario cubre el requisito— viven en `AGENTS.md`, que `/opsx-propose` hereda al planificar y `openspec-reviewer` audita antes de abrir rama. Todo lo comprobable sin ambigüedad —dependencias `dep:` sin ciclos, `APROBADO` en `## Revisiones`, existencia del carril, límites de líneas e integridad de `docs/index.md` y `comandos.md`— lo impone `docs-sync.mjs` con código determinista, sin gastar tokens ni depender de la memoria del modelo.
+
+`docs-sync.mjs` no corre en segundo plano; lo invocan tres puntos fijos:
+
+1. **Los comandos del harness**: al abrir (`/coordinar` consulta `--plan`) y al cerrar (`--registra` y `--siguiente`).
+2. **El usuario**: con `/estado` (`--estado`).
+3. **El CI**: en cada push y PR (`--check`), bloqueando el merge si algún índice, límite o traza no cuadra.
+
 ### `check-secrets.mjs`
 
 Recorre los ficheros de texto y falla si encuentra una credencial, una ruta de usuario o un término de la lista prohibida. Es el gate que impide que el template arrastre datos del proyecto del que salió.

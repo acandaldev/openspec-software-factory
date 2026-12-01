@@ -20,6 +20,12 @@ OpenSpec ya resuelve la especificación: propuesta, requisitos, escenarios y tar
 | Adaptadores para otros harness | — | previsto, fuera del alcance actual |
 | Archivo del cambio | ✅ | ✅ |
 
+## Por qué no bastan `/opsx-apply` ni `/opsx-verify`
+
+- **`/opsx-apply` trabaja en una sola sesión continua.** Recorre `tasks.md` de principio a fin arrastrando el contexto de las tareas anteriores, marca `[x]` sin exigir compilación ni tests previos, no deja un commit trazable por entrega y usa el mismo modelo para un ajuste menor (`[FAST]`) que para una ruta crítica (`[HARD]`).
+- **`/opsx-verify` es consultivo y estático.** Su propia especificación lo define como *advisory*: busca coincidencias en el código por lectura, sin compilar, sin ejecutar tests y sin comprobar con mutaciones si un test detecta fallos reales. Además actúa al final, cuando el código ya se escribió, y no audita el plan antes de empezar.
+- **En OpenSpec los encabezados `## N.` son decorativos.** OpenSpec trata el cambio como una lista plana. La fábrica convierte cada bloque `## N.` en la unidad real de integración (`1 bloque = 1 worktree = 1 rama = 1 PR`), evitando PRs masivas y permitiendo avanzar bloques independientes en paralelo sin pisarse.
+
 ## Qué añade cada pieza
 
 - **El brief** convierte una tarea en un contrato verificable: ficheros, criterio y modelo.

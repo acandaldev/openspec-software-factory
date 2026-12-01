@@ -60,7 +60,7 @@ Its report includes a **scenario → evidence → status** matrix: every scenari
 
 ## Spec reviewer
 
-Checks coherence between proposal, specs, design and tasks. It touches neither code nor tests: its output is a verdict on the contract. It is used before coding, when closing a change or when a specification changes.
+Checks coherence between proposal, specs, design and tasks, and contrasts the plan against the **existing codebase** in the repository before coding starts: it catches omitted call sites, tasks colliding on the same file or false assumptions about current behavior. It touches neither code nor tests: its output is a verdict on the contract. It is used before coding, when closing a change or when a specification changes.
 
 Its report includes the **scenario → task** matrix: a scenario with no task and no cited delegated coverage (change, task and owner) is `CRITICAL`. The `SHALL`/`MUST` prevails over the scenario: if it calls for delivering, sending or notifying and no scenario reflects it, that is also `CRITICAL`.
 

@@ -43,6 +43,24 @@ CI fails if a document does not declare its type, if the index does not match, o
 
 A review date is not bureaucracy: it is how you detect a runbook that no longer describes the server. The periodic documentation check exists to find an expired document without anyone touching anything.
 
+## Method files and who writes each one
+
+Separating who reads from who writes prevents an agent from rewriting the contract to make its own work pass:
+
+| File | Scope | Who writes it |
+|---|---|---|
+| `harness.config.json` | Global | `bootstrap.mjs` and the human when configuring the project |
+| `AGENTS.md` | Global | `/curar`, always with human approval |
+| `MEMORY.md` | Global | Main session (state and pending items) and `docs-sync.mjs` (`done/total` figures) |
+| `docs/index.md` | Global | Only `docs-sync.mjs` from frontmatter (never by hand) |
+| `docs/harness.md` | Global | `/curar`, with human approval |
+| `proposal.md`, `specs/`, `design.md` | Change | `/opsx-propose` and revision passes in the main session |
+| `tasks.md` | Change | Main session (plan, `## Hallazgos` and `## Revisiones`) and `implementer` (`[x]` and `Resultado` only) |
+| `tasks-history.md` | Change | Only `docs-sync.mjs` (archives results longer than 240 characters) |
+| `comandos.md` | Change | Only `docs-sync.mjs --registra` (auditable command trace) |
+
+`openspec-reviewer` and `reviewer` perform **zero writes** in the repository: they return their report to the coordinator and never edit code or artifacts.
+
 ## What is not documented
 
 - Generic framework semantics.

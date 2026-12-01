@@ -32,6 +32,16 @@ node scripts/docs-sync.mjs --registra <change> --comando "<command>" \
 
 `--registra` keeps the change's command trace in `openspec/changes/<change>/comandos.md`: one row per command with date, state, origin and note. `/opsx-propose` creates the file, the `--siguiente` recommendation is recorded as `pendiente` and the command that runs it updates it; a new proposal marks the previous pending row as `omitido`. It is audit only: `--estado` does not read it and `--check` just requires it to exist and be valid.
 
+#### Contract vs script, and who invokes it
+
+Rules that require semantic judgment —splitting tasks that touch more than three files, tagging `[HARD]` or `[FAST]`, judging whether a scenario truly covers a requirement— live in `AGENTS.md`, which `/opsx-propose` inherits during planning and `openspec-reviewer` audits before a branch is opened. Everything verifiable without ambiguity —acyclic `dep:` dependencies, `APROBADO` in `## Revisiones`, lane existence, line limits and the integrity of `docs/index.md` and `comandos.md`— is enforced by `docs-sync.mjs` through deterministic code, spending zero tokens and never relying on model memory.
+
+`docs-sync.mjs` does not run in the background; three fixed points invoke it:
+
+1. **Harness commands**: on entry (`/coordinar` queries `--plan`) and on close (`--registra` and `--siguiente`).
+2. **The user**: via `/estado` (`--estado`).
+3. **CI**: on every push and PR (`--check`), blocking the merge whenever an index, limit or trace is out of sync.
+
 ### `check-secrets.mjs`
 
 Walks the text files and fails if it finds a credential, a user path or a term from the forbidden list. It is the gate that prevents the template from carrying data from the project it came from.

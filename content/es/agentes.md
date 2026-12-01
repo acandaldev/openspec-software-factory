@@ -60,7 +60,7 @@ Su informe incluye una matriz **escenario → evidencia → estado**: cada escen
 
 ## Reviewer de specs
 
-Revisa la coherencia entre proposal, specs, design y tasks. No toca código ni tests: su salida es un veredicto sobre el contrato. Se usa antes de codificar, al cerrar un cambio o cuando una especificación cambia.
+Revisa la coherencia entre proposal, specs, design y tasks, y contrasta el plan contra el **código existente** en el repositorio antes de programar: detecta puntos de llamada olvidados, tareas que colisionan sobre el mismo fichero o supuestos falsos sobre el comportamiento actual. No toca código ni tests: su salida es un veredicto sobre el contrato. Se usa antes de codificar, al cerrar un cambio o cuando una especificación cambia.
 
 Su informe incluye la matriz **escenario → tarea**: un escenario sin tarea ni cobertura delegada citada (cambio, tarea y dueño) es `CRITICAL`. El `SHALL`/`MUST` manda sobre el escenario: si exige entregar, enviar o notificar y ningún escenario lo refleja, también es `CRITICAL`.
 
