@@ -31,17 +31,17 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 `/estado` ejecuta `node scripts/docs-sync.mjs --estado` y muestra su salida **tal cual**. No interpreta el estado ni ejecuta la recomendación.
 
 ```text
-| CAMBIO | TAREAS | BLOQUE | CARRIL | PR | CI | ESTADO | MOTIVO |
-|---|---|---|---|---|---|---|---|
-| `acme-billing` | 4/7 | 2 | `feat/acme-billing-2` | — | — | listo | — |
+| CAMBIO         | TAREAS | BLOQUE | CARRIL                | PR | CI | ESTADO | MOTIVO |
+|----------------|--------|--------|-----------------------|----|----|--------|--------|
+| `acme-billing` | 4/7    | 2      | `feat/acme-billing-2` | —  | —  | listo  | —      |
 COMANDO: /coordinar acme-billing 2
 MOTIVO: siguiente tarea lista del bloque 2
 
 SECUENCIA acme-billing · 4/7
-[hecho] /openspec-review acme-billing
-[hecho] /preparar-carril acme-billing 1
-[hecho] /coordinar acme-billing 1
-[hecho] /preparar-carril acme-billing 2
+[hecho]     /openspec-review acme-billing
+[hecho]     /preparar-carril acme-billing 1
+[hecho]     /coordinar acme-billing 1
+[hecho]     /preparar-carril acme-billing 2
 [siguiente] /coordinar acme-billing 2
 [pendiente] /opsx-archive acme-billing
 ```
