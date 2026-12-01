@@ -30,10 +30,11 @@ The commands do not compete: each has a different scope.
 
 `/estado` runs `node scripts/docs-sync.mjs --estado` and shows its output **verbatim**. It does not interpret the state or execute the recommendation.
 
-```text
 | CAMBIO         | TAREAS | BLOQUE | CARRIL                | PR | CI | ESTADO | MOTIVO |
 |----------------|--------|--------|-----------------------|----|----|--------|--------|
 | `acme-billing` | 4/7    | 2      | `feat/acme-billing-2` | —  | —  | listo  | —      |
+
+```text
 COMANDO: /coordinar acme-billing 2
 MOTIVO: siguiente tarea lista del bloque 2
 

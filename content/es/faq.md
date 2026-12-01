@@ -30,10 +30,11 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 
 `/estado` ejecuta `node scripts/docs-sync.mjs --estado` y muestra su salida **tal cual**. No interpreta el estado ni ejecuta la recomendación.
 
-```text
 | CAMBIO         | TAREAS | BLOQUE | CARRIL                | PR | CI | ESTADO | MOTIVO |
 |----------------|--------|--------|-----------------------|----|----|--------|--------|
 | `acme-billing` | 4/7    | 2      | `feat/acme-billing-2` | —  | —  | listo  | —      |
+
+```text
 COMANDO: /coordinar acme-billing 2
 MOTIVO: siguiente tarea lista del bloque 2
 
