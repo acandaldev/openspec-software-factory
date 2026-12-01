@@ -33,17 +33,20 @@ The commands do not compete: each has a different scope.
 ```text
 | CAMBIO | TAREAS | BLOQUE | CARRIL | PR | CI | ESTADO | MOTIVO |
 |---|---|---|---|---|---|---|---|
-| `acme-billing` | 0/7 | 1 | — | — | — | listo | — |
-COMANDO: /preparar-carril acme-billing 1
+| `acme-billing` | 4/7 | 2 | `feat/acme-billing-2` | — | — | listo | — |
+COMANDO: /coordinar acme-billing 2
+MOTIVO: siguiente tarea lista del bloque 2
 
-SECUENCIA acme-billing
+SECUENCIA acme-billing · 4/7
 [hecho] /openspec-review acme-billing
-[siguiente] /preparar-carril acme-billing 1
-[pendiente] /coordinar acme-billing 1
+[hecho] /preparar-carril acme-billing 1
+[hecho] /coordinar acme-billing 1
+[hecho] /preparar-carril acme-billing 2
+[siguiente] /coordinar acme-billing 2
 [pendiente] /opsx-archive acme-billing
 ```
 
-`SECUENCIA` lists only the commands the user types, with their status: `[hecho]`, `[siguiente]` or `[pendiente]`. Git commands, gates and the PR are run by the coordinator and do not appear. A reviewed change with no lane recommends `/preparar-carril` before `/coordinar`; if the lane already exists, that step shows `[hecho]` and the next one is `/coordinar`.
+`SECUENCIA` is drawn per plan block —artifact review, lane and implementation of each block, plus archive— and keeps closed blocks: a block is `[hecho]` when all its tasks are done, and the review only when the `artefactos` row is `APROBADO`. `[siguiente]` is the recommended `COMANDO`, not a heuristic; a complete change without `APROBADO` goes back to review instead of recommending archive. `MOTIVO` explains the recommendation. Git commands, gates and the PR are run by the coordinator and do not appear; `comandos.md` is an audit trail and is not read.
 
 `ESTADO` has five fixed values: `completo`, `listo`, `aparcado`, `esperando` and `bloqueado`. A change blocked by red CI, a dirty tree or CI in progress leaves `COMANDO: —`: the human decides the next step. A `completo` change recommends `/opsx-archive`: verifying and curating are prior steps enforced at archive time. The table never uses the last `main` CI as if it were the lane's; without a PR, `CI` is `—`.
 

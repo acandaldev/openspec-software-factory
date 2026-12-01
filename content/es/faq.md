@@ -33,17 +33,20 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 ```text
 | CAMBIO | TAREAS | BLOQUE | CARRIL | PR | CI | ESTADO | MOTIVO |
 |---|---|---|---|---|---|---|---|
-| `acme-billing` | 0/7 | 1 | — | — | — | listo | — |
-COMANDO: /preparar-carril acme-billing 1
+| `acme-billing` | 4/7 | 2 | `feat/acme-billing-2` | — | — | listo | — |
+COMANDO: /coordinar acme-billing 2
+MOTIVO: siguiente tarea lista del bloque 2
 
-SECUENCIA acme-billing
+SECUENCIA acme-billing · 4/7
 [hecho] /openspec-review acme-billing
-[siguiente] /preparar-carril acme-billing 1
-[pendiente] /coordinar acme-billing 1
+[hecho] /preparar-carril acme-billing 1
+[hecho] /coordinar acme-billing 1
+[hecho] /preparar-carril acme-billing 2
+[siguiente] /coordinar acme-billing 2
 [pendiente] /opsx-archive acme-billing
 ```
 
-`SECUENCIA` lista solo los comandos que teclea el usuario, con su estado: `[hecho]`, `[siguiente]` o `[pendiente]`. Los comandos de git, los gates y la PR los ejecuta el coordinador y no aparecen. Un cambio revisado y sin carril recomienda `/preparar-carril` antes de `/coordinar`; si el carril ya existe, ese paso aparece `[hecho]` y el siguiente es `/coordinar`.
+`SECUENCIA` se dibuja por bloque del plan —revisión de artefactos, carril e implementación de cada bloque, y archivo— y conserva los bloques cerrados: un bloque es `[hecho]` cuando lo están todas sus tareas y la revisión solo cuando la fila `artefactos` está en `APROBADO`. `[siguiente]` es el `COMANDO` recomendado, no una heurística; un cambio completo sin `APROBADO` vuelve a revisión en vez de recomendar el archivo. `MOTIVO` explica la recomendación. Los comandos de git, los gates y la PR los ejecuta el coordinador y no aparecen; `comandos.md` es auditoría y no se lee.
 
 `ESTADO` tiene cinco valores fijos: `completo`, `listo`, `aparcado`, `esperando` y `bloqueado`. Un cambio bloqueado por CI rojo, árbol sucio o CI en curso deja `COMANDO: —`: el humano decide el siguiente paso. Un cambio `completo` recomienda `/opsx-archive`: verificar y curar son pasos previos que se exigen al archivar. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`.
 

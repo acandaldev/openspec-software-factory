@@ -22,7 +22,7 @@ Tiene seis modos:
 node scripts/docs-sync.mjs                 # corrige
 node scripts/docs-sync.mjs --check         # valida; falla si algo no cuadra
 node scripts/docs-sync.mjs --plan <cambio> # imprime el plan en JSON
-node scripts/docs-sync.mjs --estado        # tabla, COMANDO y SECUENCIA
+node scripts/docs-sync.mjs --estado        # tabla, COMANDO/MOTIVO y SECUENCIA por bloques
 node scripts/docs-sync.mjs --siguiente     # solo SIGUIENTE y MOTIVO
 node scripts/docs-sync.mjs --registra <cambio> --comando "<comando>" \
   --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto>
