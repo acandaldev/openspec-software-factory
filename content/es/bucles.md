@@ -36,7 +36,7 @@ Es una unidad de producto con especificación propia: propuesta, requisitos, dis
 
 Es una fase entregable. Una rama, un worktree, varias tareas y una PR. Su pregunta es «¿qué se puede integrar junto sin romper nada?». El merge del bloque integra en `main`; el despliegue es del carril, no de cada bloque.
 
-El worktree se prepara con `/preparar-carril <cambio> <bloque>` antes de coordinar: crea la rama y el worktree del bloque, enlaza las dependencias e indexa. `/coordinar` no lo crea y se para si falta.
+El worktree se prepara con `/preparar-carril <cambio> <bloque>` antes de coordinar: crea la rama y el worktree del bloque, enlaza las dependencias e indexa si CodeGraph está activo. `/coordinar` no lo crea y se para si falta.
 
 ## Tarea
 

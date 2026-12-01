@@ -53,7 +53,7 @@ SECUENCIA acme-billing · 4/7
 
 ## What about the block worktree?
 
-`/coordinar` works in the block's worktree and stops if it is missing, dirty or behind. The state knows: if the exact lane (`feat/<change>-<block>`) is missing, it recommends `/preparar-carril <change> <block>`. That command creates the `paralelo/<change>-<block>` worktree from `main`, links the dependencies, indexes it with CodeGraph and moves the session. Only the lane of the current block is opened; never another one. If the previous block's lane exists and is not merged into `main`, the state leaves `COMANDO: —` with `MOTIVO: mergea el bloque N`: first merge the previous block's PR and the next lane comes from updated `main`.
+`/coordinar` works in the block's worktree and stops if it is missing, dirty or behind. The state knows: if the exact lane (`feat/<change>-<block>`) is missing, it recommends `/preparar-carril <change> <block>`. That command creates the `paralelo/<change>-<block>` worktree from `main`, links the dependencies, indexes it with CodeGraph when it is active and moves the session. Only the lane of the current block is opened; never another one. If the previous block's lane exists and is not merged into `main`, the state leaves `COMANDO: —` with `MOTIVO: mergea el bloque N`: first merge the previous block's PR and the next lane comes from updated `main`.
 
 ## Is `/coordinar` always first?
 

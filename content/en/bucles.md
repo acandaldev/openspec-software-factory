@@ -36,7 +36,7 @@ It is a product unit with its own specification: proposal, requirements, design 
 
 It is a deliverable phase. One branch, one worktree, several tasks and one PR. Its question is "what can be integrated together without breaking anything?". The block merge integrates into `main`; the deploy belongs to the lane, not to each block.
 
-The worktree is prepared with `/preparar-carril <change> <block>` before coordinating: it creates the block's branch and worktree, links the dependencies and indexes it. `/coordinar` does not create it and stops if it is missing.
+The worktree is prepared with `/preparar-carril <change> <block>` before coordinating: it creates the block's branch and worktree, links the dependencies and indexes it when CodeGraph is active. `/coordinar` does not create it and stops if it is missing.
 
 ## Task
 

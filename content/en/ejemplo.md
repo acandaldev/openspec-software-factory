@@ -74,7 +74,7 @@ This is the command sequence for the example, from start to finish:
 | 12 | Curate block 2 | `/curar notes 2` | Final harness batch for the change. |
 | 13 | Close the change | `/openspec-review`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | Review, verify, sync specs and archive. |
 
-**Between the review and the first block**, `/estado` recommends `/preparar-carril notas 1`: it creates the `paralelo/notas-1` worktree, links the dependencies, indexes it with CodeGraph and moves the session. Before block 2 it repeats with `/preparar-carril notas 2`, once block 1 is merged. If the lane already exists, the step shows `[hecho]` and is skipped.
+**Between the review and the first block**, `/estado` recommends `/preparar-carril notas 1`: it creates the `paralelo/notas-1` worktree, links the dependencies, indexes it with CodeGraph when the project has it active and moves the session. Before block 2 it repeats with `/preparar-carril notas 2`, once block 1 is merged. If the lane already exists, the step shows `[hecho]` and is skipped.
 
 ## Step by step
 
