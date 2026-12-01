@@ -111,6 +111,8 @@ An adapter translates the same source into each assistant's format. None is impl
 | Spec reviewer | `openspec-reviewer` subagent · `/openspec-review` |
 | Curator | main session · `/curar` |
 
+> `/estado` reads PR and CI with `gh`; without `gh`, those columns show `?` or `—`.
+
 ## Project fields
 
 | Field | Example |

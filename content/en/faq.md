@@ -49,7 +49,7 @@ SECUENCIA acme-billing · 4/7
 
 `SECUENCIA` is drawn per plan block —artifact review, lane and implementation of each block, plus archive— and keeps closed blocks: a block is `[hecho]` when all its tasks are done, and the review only when the `artefactos` row is `APROBADO`. `[siguiente]` is the recommended `COMANDO`, not a heuristic; a complete change without `APROBADO` goes back to review instead of recommending archive. `MOTIVO` explains the recommendation. Git commands, gates and the PR are run by the coordinator and do not appear; `comandos.md` is an audit trail and is not read.
 
-`ESTADO` has five fixed values: `completo`, `listo`, `aparcado`, `esperando` and `bloqueado`. A change blocked by red CI, a dirty tree or CI in progress leaves `COMANDO: —`: the human decides the next step. A `completo` change recommends `/opsx-archive`: verifying and curating are prior steps enforced at archive time. The table never uses the last `main` CI as if it were the lane's; without a PR, `CI` is `—`.
+`ESTADO` has five fixed values for active changes: `completo`, `listo`, `aparcado`, `esperando` and `bloqueado`. `--historial` adds archived changes with `ESTADO = archivado` and an `ARCHIVADOS: N` line; if curation is pending, it shows `CURACIÓN: …`. A change blocked by red CI, a dirty tree or CI in progress leaves `COMANDO: —`: the human decides the next step. A `completo` change recommends `/opsx-archive`: curation is enforced at archive time; verification is advisory and covered by review and CI. The table never uses the last `main` CI as if it were the lane's; without a PR, `CI` is `—`. PR and CI are read with `gh`; without `gh`, those columns show `?` or `—`.
 
 ## What about the block worktree?
 
@@ -83,7 +83,7 @@ If a coordinator could decide whether to review, it could skip the gate. That is
 
 ### Where do a review's `WARNING`s go?
 
-Into `tasks.md`, not into the conversation. `openspec-reviewer` closes with a findings table and the counters (`0 C · 7 W · 6 S`); the coordinator copies it to `## Hallazgos` with a disposition per row, taken from § Triage: `corregido`, `Ahora`, `Bloque N`, `Después` or `Fuera`. `APROBADO` requires no `CRITICAL` and no row left without a disposition: an `Ahora` is fixed before opening the lane, a `Bloque` becomes a task criterion, and `/curar` checks on archive that none is still open. The user is asked once per round, as a batch, only when the finding changes scope, touches the contract or the priority is unclear.
+Into `tasks.md`, not into the conversation. `openspec-reviewer` closes with a findings table and the counters (`0 C · 7 W · 6 S`); the coordinator copies it to `## Hallazgos` with a disposition per row, taken from § Triage: `corregido`, `Ahora`, `Bloque N`, `Después` or `Fuera`. `APROBADO` requires no `CRITICAL` and no row left without a disposition: an `Ahora` is fixed before opening the lane, a `Bloque` becomes a task criterion, and `/curar` checks on archive that none is still open. The user is asked once per round, as a batch, only when the finding changes scope, touches the contract, the priority is unclear or the fix forces rework of already written work.
 
 ### `/curar` vs `/revisar`
 

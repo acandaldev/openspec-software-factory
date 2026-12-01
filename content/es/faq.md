@@ -49,7 +49,7 @@ SECUENCIA acme-billing · 4/7
 
 `SECUENCIA` se dibuja por bloque del plan —revisión de artefactos, carril e implementación de cada bloque, y archivo— y conserva los bloques cerrados: un bloque es `[hecho]` cuando lo están todas sus tareas y la revisión solo cuando la fila `artefactos` está en `APROBADO`. `[siguiente]` es el `COMANDO` recomendado, no una heurística; un cambio completo sin `APROBADO` vuelve a revisión en vez de recomendar el archivo. `MOTIVO` explica la recomendación. Los comandos de git, los gates y la PR los ejecuta el coordinador y no aparecen; `comandos.md` es auditoría y no se lee.
 
-`ESTADO` tiene cinco valores fijos: `completo`, `listo`, `aparcado`, `esperando` y `bloqueado`. Un cambio bloqueado por CI rojo, árbol sucio o CI en curso deja `COMANDO: —`: el humano decide el siguiente paso. Un cambio `completo` recomienda `/opsx-archive`: verificar y curar son pasos previos que se exigen al archivar. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`.
+`ESTADO` tiene cinco valores fijos para los cambios activos: `completo`, `listo`, `aparcado`, `esperando` y `bloqueado`. `--historial` añade los archivados con `ESTADO = archivado` y una línea `ARCHIVADOS: N`; si hay curación pendiente, muestra `CURACIÓN: …`. Un cambio bloqueado por CI rojo, árbol sucio o CI en curso deja `COMANDO: —`: el humano decide el siguiente paso. Un cambio `completo` recomienda `/opsx-archive`: la curación se exige al archivar; la verificación es advisory y queda cubierta por la revisión y el CI. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`. PR y CI se leen con `gh`; sin `gh`, esas columnas muestran `?` o `—`.
 
 ## ¿Y el worktree del bloque?
 
@@ -83,7 +83,7 @@ Si un coordinador pudiera decidir si revisar, podría saltarse el gate. Por eso 
 
 ### ¿Dónde quedan los `WARNING` de una revisión?
 
-En `tasks.md`, no en la conversación. `openspec-reviewer` cierra con una tabla de hallazgos y los contadores (`0 C · 7 W · 6 S`); el coordinador la copia a `## Hallazgos` con una disposición por fila, tomada de § Triaje: `corregido`, `Ahora`, `Bloque N`, `Después` o `Fuera`. `APROBADO` exige que no haya `CRITICAL` y que ninguna fila quede sin disposición: un `Ahora` se corrige antes de abrir carril, un `Bloque` entra como criterio de la tarea y `/curar` comprueba al archivar que no quede ninguno abierto. Se pregunta al usuario en bloque, una vez por ronda, solo si el hallazgo cambia alcance, toca contrato o la prioridad no está clara.
+En `tasks.md`, no en la conversación. `openspec-reviewer` cierra con una tabla de hallazgos y los contadores (`0 C · 7 W · 6 S`); el coordinador la copia a `## Hallazgos` con una disposición por fila, tomada de § Triaje: `corregido`, `Ahora`, `Bloque N`, `Después` o `Fuera`. `APROBADO` exige que no haya `CRITICAL` y que ninguna fila quede sin disposición: un `Ahora` se corrige antes de abrir carril, un `Bloque` entra como criterio de la tarea y `/curar` comprueba al archivar que no quede ninguno abierto. Se pregunta al usuario en bloque, una vez por ronda, solo si el hallazgo cambia alcance, toca contrato, la prioridad no está clara o el arreglo obliga a rehacer trabajo ya escrito.
 
 ### `/curar` vs `/revisar`
 

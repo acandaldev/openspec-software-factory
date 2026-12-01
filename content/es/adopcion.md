@@ -111,6 +111,8 @@ Un adaptador traduce la misma fuente al formato de cada asistente. No se impleme
 | Revisor de specs | subagente `openspec-reviewer` · `/openspec-review` |
 | Curador | sesión principal · `/curar` |
 
+> `/estado` lee PR y CI con `gh`; sin `gh`, esas columnas muestran `?` o `—`.
+
 ## Los campos del proyecto
 
 | Campo | Ejemplo |

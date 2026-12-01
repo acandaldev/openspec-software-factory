@@ -100,7 +100,7 @@ CI does not replace local gates: it confirms them in a clean environment. A red 
 
 The wait is blocking: `gh run watch <id> --exit-status` on GitHub Actions, or the CI's equivalent command; do not poll with `sleep`.
 
-The mutation gate is local and only applies to production logic: `[HARD]` mutates during the task and in the review; NORMAL/`[FAST]` once in the block review. Always on a frozen copy. A mutation sweep in CI, if one exists, is informational: it observes, it does not approve.
+The mutation gate is local and only applies to production logic: `[HARD]` mutates during the task and the reviewer verifies those mutations in the review; NORMAL/`[FAST]` once in the block review. Always on a frozen copy. A mutation sweep in CI, if one exists, is informational: it observes, it does not approve.
 
 The table describes patterns from the reference implementation, not a contract: each project defines its workflows and paths. The template core is the documentation workflow and the secrets gate; PR and deployment gates are added per project.
 
