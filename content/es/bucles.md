@@ -36,7 +36,7 @@ Es una unidad de producto con especificación propia: propuesta, requisitos, dis
 
 Es una fase entregable. Una rama, un worktree, varias tareas y una PR. Su pregunta es «¿qué se puede integrar junto sin romper nada?». El merge del bloque integra en `main`; el despliegue es del carril, no de cada bloque.
 
-El worktree se prepara con `/preparar-carril <cambio> <bloque>` antes de coordinar: crea la rama y el worktree con validación y rollback, enlaza las dependencias e indexa si CodeGraph está activo. Tras mergear el bloque, `/cerrar-carril <cambio> <bloque>` lo retira. `/coordinar` no lo crea y se para si falta.
+El worktree se gestiona de forma automática y determinista: cuando `/coordinar <cambio> <bloque>` o `/implementar` arrancan un bloque cuyo carril no existe, ejecutan `worktree-deps.mjs open` (sincroniza la rama principal con `--ff-only`, retira automáticamente el carril del bloque anterior si ya está mergeado y limpio, valida artefactos aprobados y plan, enlaza dependencias en modo estricto, indexa si CodeGraph está activo y hace rollback si falla). Al cerrar el cambio, `/curar` y el paso previo a `/opsx-archive` retiran cualquier carril mergeado con `worktree-deps.mjs close <cambio>`. `/preparar-carril` y `/cerrar-carril` quedan como comandos opcionales de mantenimiento.
 
 ## Tarea
 

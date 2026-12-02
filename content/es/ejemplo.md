@@ -1,6 +1,6 @@
 # Ejemplo completo: acme-notes, de la idea al cambio archivado
 
-> **En 30 segundos.** Un cambio de `acme-notes` en dos bloques y once tareas: `/opsx-propose` → `/openspec-review` → `/preparar-carril` → `/implementar`/`/coordinar` → `/revisar` → `/cerrar-carril` → `/curar` → `/opsx-archive`. Aquí ves el orden exacto, qué deja cada paso y por qué.
+> **En 30 segundos.** Un cambio de `acme-notes` en dos bloques y once tareas: `/opsx-propose` → `/openspec-review` → `/implementar`/`/coordinar` → `/revisar` → `/curar` → `/opsx-archive`. Aquí ves el orden exacto, qué deja cada paso y por qué.
 
 > Este recorrido asume que ya creaste el repositorio desde el template y ejecutaste `node bootstrap.mjs`. Si todavía no lo has hecho, empieza por [Cómo se adopta](adopcion.html).
 
@@ -74,7 +74,7 @@ Esta es la secuencia de comandos del ejemplo, de principio a fin:
 | 12 | Curar el bloque 2 | `/curar notas 2` | Última tanda de mejoras del harness del cambio. |
 | 13 | Cerrar el cambio | `/openspec-review`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | Se revisa, se verifica, se sincronizan las specs y se archiva. |
 
-**Entre la revisión y el primer bloque**, `/estado` recomienda `/preparar-carril notas 1`: crea el worktree `paralelo/notas-1`, enlaza las dependencias, lo indexa con CodeGraph si el proyecto lo tiene activo y mueve la sesión. Antes del bloque 2 se repite con `/preparar-carril notas 2`, una vez mergeado el bloque 1 y retirado su carril. Si el carril ya existe, el paso aparece `[hecho]` y se salta. Al mergear cada bloque, `/cerrar-carril notas N` retira el worktree y la rama local; `/estado` lo recomienda antes de preparar el siguiente.
+**La apertura y retirada de carriles es automática**: al arrancar el bloque 1 con `/implementar` o `/coordinar`, se ejecuta `worktree-deps.mjs open notas 1` (crea `paralelo/notas-1`, enlaza dependencias con `--strict`, indexa con CodeGraph si está activo y hace rollback si falla). Al empezar el bloque 2 tras mergear el bloque 1, `worktree-deps.mjs open notas 2` sincroniza `main` con `--ff-only`, retira automáticamente el carril mergeado `paralelo/notas-1` y abre `paralelo/notas-2`. Al cerrar el cambio, `/curar` y el archivo retiran el último carril con `worktree-deps.mjs close notas`. (`/preparar-carril` y `/cerrar-carril` existen como comandos opcionales de mantenimiento si quieres abrir o retirar un carril por separado.)
 
 ## Paso a paso
 

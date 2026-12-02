@@ -8,21 +8,20 @@ If you do not know which command is next, run `/estado`. It runs `docs-sync --es
 |---|---|---|
 | Create the change and its artifacts | `/opsx-propose` | main session |
 | Know what is next | `/estado` | main session |
-| Prepare the block worktree | `/preparar-carril` | main session |
-| Close and retire the block lane | `/cerrar-carril` | main session |
 | Review the contract before coding | `/openspec-review` | `openspec-reviewer` |
 | Implement a task or a batch | `/implementar` | `implementer` |
 | Review code and tests | `/revisar` | `reviewer` |
-| Chain the ready tasks of a block | `/coordinar` | main session |
+| Chain the ready tasks of a block (and manage its lane) | `/coordinar` | main session |
 | Improve the harness from the trace | `/curar` | main session |
 | Close the change | `/opsx-verify` → `/opsx-sync` → `/opsx-archive` | main session |
+| Prepare or retire a lane separately (optional) | `/preparar-carril` · `/cerrar-carril` | main session |
 
 The commands do not compete: each has a different scope.
 
 | Scope | Commands | What they decide |
 |---|---|---|
 | Change | `/opsx-propose`, `/openspec-review` | what gets built and whether the contract is coherent |
-| Block | `/preparar-carril`, `/coordinar`, `/cerrar-carril` | which worktree is prepared, in what order the ready tasks run and when the lane is retired |
+| Block | `/coordinar` (and optional `/preparar-carril`, `/cerrar-carril`) | in what order the ready tasks run and automatic worktree management |
 | Task | `/implementar` | how a task is implemented |
 | Gate | `/revisar` | whether the evidence holds; it is not optional |
 | Closure | `/curar`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | which rule changes and when to archive |
@@ -41,22 +40,18 @@ MOTIVO: siguiente tarea lista del bloque 2
 
 SECUENCIA acme-billing · 4/7
 [hecho]     /openspec-review acme-billing
-[hecho]     /preparar-carril acme-billing 1
 [hecho]     /coordinar acme-billing 1
-[hecho]     /cerrar-carril acme-billing 1
-[hecho]     /preparar-carril acme-billing 2
 [siguiente] /coordinar acme-billing 2
-[pendiente] /cerrar-carril acme-billing 2
 [pendiente] /opsx-archive acme-billing
 ```
 
-`SECUENCIA` is drawn per plan block —artifact review, opening, implementation and closure of each block, plus archive— and keeps closed blocks: a block is `[hecho]` when all its tasks are done, and the review only when the `artefactos` row is `APROBADO`. `[siguiente]` is the recommended `COMANDO`, not a heuristic; a complete change without `APROBADO` goes back to review instead of recommending archive. `MOTIVO` explains the recommendation. Git commands, gates and the PR are run by the coordinator and do not appear; `comandos.md` is an audit trail and is not read.
+`SECUENCIA` is drawn per plan block —artifact review, implementation of each block, plus archive— and keeps closed blocks: a block is `[hecho]` when all its tasks are done, and the review only when the `artefactos` row is `APROBADO`. `[siguiente]` is the recommended `COMANDO`, not a heuristic; a complete change without `APROBADO` goes back to review instead of recommending archive. `MOTIVO` explains the recommendation (noting when the command will open a lane or retire a previous merged one). Git commands, lane plumbing, gates and the PR are run by the coordinator and do not appear; `comandos.md` is an audit trail and is not read.
 
-`ESTADO` has five fixed values for active changes: `completo`, `listo`, `aparcado`, `esperando` and `bloqueado`. `--historial` adds archived changes with `ESTADO = archivado` and an `ARCHIVADOS: N` line; if curation is pending, it shows `CURACIÓN: …`. A change blocked by red CI, a dirty tree or CI in progress leaves `COMANDO: —`: the human decides the next step. A `completo` change recommends `/opsx-archive`: curation is enforced at archive time; verification is advisory and covered by review and CI. If the lane is merged but its worktree is still open, it recommends `/cerrar-carril` before archiving. The table never uses the last `main` CI as if it were the lane's; without a PR, `CI` is `—`. PR and CI are read with `gh`; without `gh`, those columns show `?` or `—`.
+`ESTADO` has five fixed values for active changes: `completo`, `listo`, `aparcado`, `esperando` and `bloqueado`. `--historial` adds archived changes with `ESTADO = archivado` and an `ARCHIVADOS: N` line; if curation is pending, it shows `CURACIÓN: …`. A change blocked by red CI, a dirty tree or CI in progress leaves `COMANDO: —`: the human decides the next step. A `completo` change recommends `/opsx-archive` (which retires any open merged lane): curation is enforced at archive time; verification is advisory and covered by review and CI. The table never uses the last `main` CI as if it were the lane's; without a PR, `CI` is `—`. PR and CI are read with `gh`; without `gh`, those columns show `?` or `—`.
 
 ## What about the block worktree?
 
-`/coordinar` works in the block's worktree and stops if it is missing, dirty or behind. The state knows: if the exact lane (`feat/<change>-<block>`) is missing, it recommends `/preparar-carril <change> <block>`, which opens the `paralelo/<change>-<block>` worktree with deterministic checks (clean root, up-to-date main branch, approved artifacts, previous block merged and closed), links dependencies in strict mode, indexes it with CodeGraph when it is active and moves the session. After the block is merged, `/cerrar-carril <change> <block>` retires the worktree and the local branch; the state recommends it when the lane is merged and its worktree is still open. Only the lane of the current block is opened; never another one. If the previous block's lane exists and is not merged into `main`, the state leaves `COMANDO: —` with `MOTIVO: mergea el bloque N`: first merge the previous block's PR and the next lane comes from updated `main`.
+`/coordinar` and `/implementar` manage the worktree automatically through `scripts/worktree-deps.mjs open`: when `paralelo/<change>-<block>` does not exist yet, they fast-forward the main branch with `--ff-only`, automatically retire any previous merged and clean lane, verify a clean root and approved artifacts, link dependencies in strict mode, index with CodeGraph when installed, roll back on failure and move the session. At change closure, `/curar` and the step before `/opsx-archive` retire the final merged lane with `worktree-deps.mjs close <change>`. `/preparar-carril` and `/cerrar-carril` still exist as optional maintenance commands if you ever want to open or retire a lane manually. If the previous block's lane exists and is **not** merged into `main`, the state leaves `COMANDO: —` with `MOTIVO: mergea el bloque N`: first merge the previous block's PR and the next lane comes from updated `main`.
 
 ## Is `/coordinar` always first?
 

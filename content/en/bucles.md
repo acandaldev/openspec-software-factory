@@ -36,7 +36,7 @@ It is a product unit with its own specification: proposal, requirements, design 
 
 It is a deliverable phase. One branch, one worktree, several tasks and one PR. Its question is "what can be integrated together without breaking anything?". The block merge integrates into `main`; the deploy belongs to the lane, not to each block.
 
-The worktree is prepared with `/preparar-carril <change> <block>` before coordinating: it creates the block's branch and worktree with validation and rollback, links the dependencies and indexes it when CodeGraph is active. After the block is merged, `/cerrar-carril <change> <block>` retires it. `/coordinar` does not create it and stops if it is missing.
+The worktree is managed automatically and deterministically: when `/coordinar <change> <block>` or `/implementar` starts a block whose lane does not exist yet, it runs `worktree-deps.mjs open` (fast-forwards the main branch with `--ff-only`, automatically retires any previous merged and clean lane, validates approved artifacts and plan, links dependencies in strict mode, indexes with CodeGraph when installed and rolls back on failure). At change closure, `/curar` and the step before `/opsx-archive` retire any open merged lanes with `worktree-deps.mjs close <change>`. `/preparar-carril` and `/cerrar-carril` remain as optional maintenance commands.
 
 ## Task
 

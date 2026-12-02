@@ -68,7 +68,7 @@ This route sets up the OpenCode adapter for v0.1. Setting up the harness takes 2
 5. **Verify**: `docs-sync --check`, `check-secrets` and the tests.
 6. **Start the method**: `/opsx-propose "<description>"` → `/implementar` → `/revisar`.
 
-`/coordinar` and `/curar` come later; those three commands are enough to start. If you do not know what is next, `/estado` tells you; when the change is reviewed and there is no worktree yet, it recommends `/preparar-carril <change> <block>`; once the block is merged, `/cerrar-carril <change> <block>` retires the worktree and the local branch. Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html).
+`/coordinar` and `/curar` come later; those three commands are enough to start. If you do not know what is next, `/estado` tells you: once the change is reviewed, it recommends `/coordinar <change> <block>` directly (or `/implementar` if the first task is `[HARD]`), which opens the lane automatically and retires the previous merged block; on closure, `/curar` and archiving retire the last merged lane. (`/preparar-carril` and `/cerrar-carril` remain as optional maintenance commands.) Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html).
 
 ## Requirements
 

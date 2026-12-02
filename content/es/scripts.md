@@ -28,7 +28,7 @@ node scripts/docs-sync.mjs --registra <cambio> --comando "<comando>" \
   --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto>
 ```
 
-`--estado` y `--siguiente` leen la traza real: la fila `artefactos` de `## Revisiones`, las tareas, el carril exacto del próximo bloque y la PR. La tabla `## Hallazgos` es la auditoría de la revisión y no forma parte de la secuencia. `--estado --historial` añade los archivados con `ESTADO = archivado`; sin el flag, una línea `ARCHIVADOS: N` recuerda cuántos hay. Si falta el carril, recomiendan `/preparar-carril`; si la revisión no está aprobada, `/openspec-review`; si el carril está mergeado y su worktree sigue abierto, `/cerrar-carril`. Si el carril del bloque anterior (al preparar el siguiente) o el del bloque en curso (con el cambio completo) no está mergeado en `main`, no proponen nada: `SIGUIENTE: —` y `MOTIVO: mergea el bloque N`; `/opsx-archive` solo aparece con el carril en `main`. No ejecutan la recomendación.
+`--estado` y `--siguiente` leen la traza real: la fila `artefactos` de `## Revisiones`, las tareas, el carril del bloque y la PR. La tabla `## Hallazgos` es la auditoría de la revisión y no forma parte de la secuencia. `--estado --historial` añade los archivados con `ESTADO = archivado`; sin el flag, una línea `ARCHIVADOS: N` recuerda cuántos hay. Si la revisión no está aprobada, recomiendan `/openspec-review`; una vez aprobada, recomiendan directamente `/coordinar` (o `/implementar` si empieza por `[HARD]`), avisando en `MOTIVO` si se abrirá el carril o se retirará el anterior ya mergeado. Si el carril del bloque anterior o el del bloque en curso (con el cambio completo) no está mergeado en `main`, no proponen nada: `SIGUIENTE: —` y `MOTIVO: mergea el bloque N`; `/opsx-archive` solo aparece con el carril en `main`. No ejecutan la recomendación.
 
 `--registra` mantiene la traza de comandos del cambio en `openspec/changes/<cambio>/comandos.md`: una fila por comando con fecha, estado, origen y nota. `/opsx-propose` crea el archivo, la recomendación de `--siguiente` se apunta `pendiente` y el comando que la ejecuta la actualiza; una propuesta nueva marca `omitido` la pendiente anterior. Es auditoría: `--estado` no la lee y `--check` solo exige que exista y sea válida.
 
@@ -56,11 +56,11 @@ La lista pública (`data/forbidden.json`) solo lleva ejemplos. Los términos del
 
 ### `worktree-deps.mjs`
 
-Gestiona el ciclo de vida del carril y los directorios compartidos. `open` comprueba raíz limpia, rama principal al día, artefactos aprobados y bloque anterior mergeado y cerrado; crea el worktree, enlaza `worktree.sharedDirs` en modo estricto, indexa CodeGraph si está instalado y hace rollback si algo falla. `close` exige un carril mergeado sin squash, árbol limpio y cero junctions antes de retirar el worktree, borrar la rama local y actualizar la rama principal si la sesión está en ella. `link` y `unlink` enlazan por SHA-256 del lockfile y limpian `.codegraph/`; `--strict` convierte un `SKIP` en fallo. Sus tests corren en CI.
+Gestiona el ciclo de vida del carril y los directorios compartidos. `open` comprueba raíz limpia, sincroniza `docs.mainBranch` con `--ff-only`, verifica artefactos aprobados y retira automáticamente carriles anteriores ya mergeados y limpios; luego crea el worktree, enlaza `worktree.sharedDirs` en modo estricto, indexa CodeGraph si está instalado y hace rollback si algo falla. `close <cambio> [bloque]` exige un carril mergeado sin squash, árbol limpio y cero junctions antes de retirar el worktree, borrar la rama local y actualizar la rama principal (sin `<bloque>`, retira todos los carriles mergeados del cambio y es idempotente). `link` y `unlink` enlazan por SHA-256 del lockfile y limpian `.codegraph/`; `--strict` convierte un `SKIP` en fallo. Sus tests corren en CI.
 
 ```bash
 node scripts/worktree-deps.mjs open <cambio> <bloque>
-node scripts/worktree-deps.mjs close <cambio> <bloque>
+node scripts/worktree-deps.mjs close <cambio> [bloque]
 node scripts/worktree-deps.mjs link paralelo/<cambio>-<bloque>
 node scripts/worktree-deps.mjs unlink paralelo/<cambio>-<bloque>
 ```

@@ -8,21 +8,20 @@ Si no sabes qué comando toca, ejecuta `/estado`. Ejecuta `docs-sync --estado` y
 |---|---|---|
 | Crear el cambio y sus artefactos | `/opsx-propose` | sesión principal |
 | Saber qué toca ahora | `/estado` | sesión principal |
-| Preparar el worktree del bloque | `/preparar-carril` | sesión principal |
-| Cerrar y retirar el carril del bloque | `/cerrar-carril` | sesión principal |
 | Revisar el contrato antes de codificar | `/openspec-review` | `openspec-reviewer` |
 | Implementar una tarea o un lote | `/implementar` | `implementer` |
 | Revisar código y tests | `/revisar` | `reviewer` |
-| Encadenar las tareas listas de un bloque | `/coordinar` | sesión principal |
+| Encadenar las tareas listas de un bloque (y gestionar su carril) | `/coordinar` | sesión principal |
 | Mejorar el harness con la traza | `/curar` | sesión principal |
 | Cerrar el cambio | `/opsx-verify` → `/opsx-sync` → `/opsx-archive` | sesión principal |
+| Preparar o retirar un carril por separado (opcional) | `/preparar-carril` · `/cerrar-carril` | sesión principal |
 
 Los comandos no compiten: cada uno tiene un ámbito distinto.
 
 | Ámbito | Comandos | Qué deciden |
 |---|---|---|
 | Cambio | `/opsx-propose`, `/openspec-review` | qué se construye y si el contrato es coherente |
-| Bloque | `/preparar-carril`, `/coordinar`, `/cerrar-carril` | qué worktree se prepara, en qué orden se ejecutan las tareas listas y cuándo se retira el carril |
+| Bloque | `/coordinar` (y opcionales `/preparar-carril`, `/cerrar-carril`) | en qué orden se ejecutan las tareas listas y la gestión automática del worktree |
 | Tarea | `/implementar` | cómo se implementa |
 | Gate | `/revisar` | si la evidencia cumple; no es opcional |
 | Cierre | `/curar`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | qué regla cambia y cuándo se archiva |
@@ -41,22 +40,18 @@ MOTIVO: siguiente tarea lista del bloque 2
 
 SECUENCIA acme-billing · 4/7
 [hecho]     /openspec-review acme-billing
-[hecho]     /preparar-carril acme-billing 1
 [hecho]     /coordinar acme-billing 1
-[hecho]     /cerrar-carril acme-billing 1
-[hecho]     /preparar-carril acme-billing 2
 [siguiente] /coordinar acme-billing 2
-[pendiente] /cerrar-carril acme-billing 2
 [pendiente] /opsx-archive acme-billing
 ```
 
-`SECUENCIA` se dibuja por bloque del plan —revisión de artefactos, apertura, implementación y cierre de cada bloque, y archivo— y conserva los bloques cerrados: un bloque es `[hecho]` cuando lo están todas sus tareas y la revisión solo cuando la fila `artefactos` está en `APROBADO`. `[siguiente]` es el `COMANDO` recomendado, no una heurística; un cambio completo sin `APROBADO` vuelve a revisión en vez de recomendar el archivo. `MOTIVO` explica la recomendación. Los comandos de git, los gates y la PR los ejecuta el coordinador y no aparecen; `comandos.md` es auditoría y no se lee.
+`SECUENCIA` se dibuja por bloque del plan —revisión de artefactos, implementación de cada bloque y archivo— y conserva los bloques cerrados: un bloque es `[hecho]` cuando lo están todas sus tareas y la revisión solo cuando la fila `artefactos` está en `APROBADO`. `[siguiente]` es el `COMANDO` recomendado, no una heurística; un cambio completo sin `APROBADO` vuelve a revisión en vez de recomendar el archivo. `MOTIVO` explica la recomendación (avisando si el comando abrirá un carril o retirará uno anterior ya mergeado). Los comandos de git, carril, gates y PR los ejecuta el coordinador y no aparecen; `comandos.md` es auditoría y no se lee.
 
-`ESTADO` tiene cinco valores fijos para los cambios activos: `completo`, `listo`, `aparcado`, `esperando` y `bloqueado`. `--historial` añade los archivados con `ESTADO = archivado` y una línea `ARCHIVADOS: N`; si hay curación pendiente, muestra `CURACIÓN: …`. Un cambio bloqueado por CI rojo, árbol sucio o CI en curso deja `COMANDO: —`: el humano decide el siguiente paso. Un cambio `completo` recomienda `/opsx-archive`: la curación se exige al archivar; la verificación es advisory y queda cubierta por la revisión y el CI. Si el carril está mergeado pero su worktree sigue abierto, recomienda `/cerrar-carril` antes de archivar. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`. PR y CI se leen con `gh`; sin `gh`, esas columnas muestran `?` o `—`.
+`ESTADO` tiene cinco valores fijos para los cambios activos: `completo`, `listo`, `aparcado`, `esperando` y `bloqueado`. `--historial` añade los archivados con `ESTADO = archivado` y una línea `ARCHIVADOS: N`; si hay curación pendiente, muestra `CURACIÓN: …`. Un cambio bloqueado por CI rojo, árbol sucio o CI en curso deja `COMANDO: —`: el humano decide el siguiente paso. Un cambio `completo` recomienda `/opsx-archive` (que retira cualquier carril mergeado pendiente): la curación se exige al archivar; la verificación es advisory y queda cubierta por la revisión y el CI. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`. PR y CI se leen con `gh`; sin `gh`, esas columnas muestran `?` o `—`.
 
 ## ¿Y el worktree del bloque?
 
-`/coordinar` trabaja en el worktree del bloque y se para si no existe, está sucio o desfasado. El estado lo sabe: si falta el carril exacto (`feat/<cambio>-<bloque>`), recomienda `/preparar-carril <cambio> <bloque>`, que abre el worktree `paralelo/<cambio>-<bloque>` con comprobaciones deterministas (raíz limpia, rama principal al día, artefactos aprobados, bloque anterior mergeado y cerrado), enlaza dependencias en modo estricto, indexa con CodeGraph si está activo y mueve la sesión. Tras mergear el bloque, `/cerrar-carril <cambio> <bloque>` retira el worktree y la rama local; el estado lo recomienda si el carril está mergeado y su worktree sigue abierto. Solo se abre el carril del bloque que toca; nunca otro. Si el carril del bloque anterior existe y no está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR del bloque anterior y el siguiente carril sale de `main` actualizado.
+`/coordinar` e `/implementar` gestionan el worktree automáticamente con `scripts/worktree-deps.mjs open`: si el carril `paralelo/<cambio>-<bloque>` no existe, sincronizan la rama principal con `--ff-only`, retiran automáticamente cualquier carril anterior ya mergeado y limpio, comprueban raíz limpia y artefactos aprobados, enlazan dependencias en modo estricto, indexan con CodeGraph si está instalado, hacen rollback si algo falla y mueven la sesión. Al terminar el cambio, `/curar` y el paso previo a `/opsx-archive` retiran el último carril mergeado con `worktree-deps.mjs close <cambio>`. `/preparar-carril` y `/cerrar-carril` siguen existiendo como comandos opcionales de mantenimiento por si quieres abrir o retirar un carril manualmente. Si el carril del bloque anterior existe y **no** está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR del bloque anterior y el siguiente carril sale de `main` actualizado.
 
 ## ¿`/coordinar` es siempre el primero?
 

@@ -28,7 +28,7 @@ node scripts/docs-sync.mjs --registra <change> --comando "<command>" \
   --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto>
 ```
 
-`--estado` and `--siguiente` read the real trace: the `artefactos` row in `## Revisiones`, the tasks, the exact lane of the next block and the PR. The `## Hallazgos` table is the review's audit trail and is not part of the sequence. `--estado --historial` adds archived changes with `ESTADO = archivado`; without the flag, an `ARCHIVADOS: N` line reminds you how many exist. If the lane is missing, they recommend `/preparar-carril`; if the review is not approved, `/openspec-review`; if the lane is merged and its worktree is still open, `/cerrar-carril`. If the previous block's lane (when preparing the next one) or the current block's lane (when the change is complete) is not merged into `main`, they propose nothing: `SIGUIENTE: —` and `MOTIVO: mergea el bloque N`; `/opsx-archive` only appears once the lane is in `main`. They do not execute the recommendation.
+`--estado` and `--siguiente` read the real trace: the `artefactos` row in `## Revisiones`, the tasks, the block lane and the PR. The `## Hallazgos` table is the review's audit trail and is not part of the sequence. `--estado --historial` adds archived changes with `ESTADO = archivado`; without the flag, an `ARCHIVADOS: N` line reminds you how many exist. If the review is not approved, they recommend `/openspec-review`; once approved, they recommend `/coordinar` directly (or `/implementar` if the next task is `[HARD]`), noting in `MOTIVO` whether it will open the lane or retire the previous merged one. If the previous block's lane or the current block's lane (when the change is complete) is not merged into `main`, they propose nothing: `SIGUIENTE: —` and `MOTIVO: mergea el bloque N`; `/opsx-archive` only appears once the lane is in `main`. They do not execute the recommendation.
 
 `--registra` keeps the change's command trace in `openspec/changes/<change>/comandos.md`: one row per command with date, state, origin and note. `/opsx-propose` creates the file, the `--siguiente` recommendation is recorded as `pendiente` and the command that runs it updates it; a new proposal marks the previous pending row as `omitido`. It is audit only: `--estado` does not read it and `--check` just requires it to exist and be valid.
 
@@ -56,11 +56,11 @@ The public list (`data/forbidden.json`) only holds examples. The terms for the c
 
 ### `worktree-deps.mjs`
 
-It manages the lane lifecycle and the shared directories. `open` checks for a clean root, an up-to-date main branch, approved artifacts and a merged and closed previous block; it creates the worktree, links `worktree.sharedDirs` in strict mode, indexes CodeGraph when installed and rolls back if anything fails. `close` requires a merged lane without squash, a clean tree and zero junctions before removing the worktree, deleting the local branch and updating the main branch when the session is on it. `link` and `unlink` link by lockfile SHA-256 and clean `.codegraph/`; `--strict` turns a `SKIP` into a failure. Its test suite runs in CI.
+It manages the lane lifecycle and the shared directories. `open` checks for a clean root, fast-forwards `docs.mainBranch` with `--ff-only`, verifies approved artifacts and automatically retires previous merged and clean lanes; then it creates the worktree, links `worktree.sharedDirs` in strict mode, indexes CodeGraph when installed and rolls back if anything fails. `close <change> [block]` requires a merged lane without squash, a clean tree and zero junctions before removing the worktree, deleting the local branch and updating the main branch (without `<block>`, it retires all merged lanes of the change idempotently). `link` and `unlink` link by lockfile SHA-256 and clean `.codegraph/`; `--strict` turns a `SKIP` into a failure. Its test suite runs in CI.
 
 ```bash
 node scripts/worktree-deps.mjs open <change> <block>
-node scripts/worktree-deps.mjs close <change> <block>
+node scripts/worktree-deps.mjs close <change> [block]
 node scripts/worktree-deps.mjs link paralelo/<change>-<block>
 node scripts/worktree-deps.mjs unlink paralelo/<change>-<block>
 ```
