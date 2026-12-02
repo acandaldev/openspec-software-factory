@@ -100,3 +100,7 @@ In the **scenario → evidence** matrix of the report, in the `## Revisiones` se
 ## What is a block and a level?
 
 The **block** is the `## N.` heading in `tasks.md`; the **level** is each task's label (`[HARD]`, NORMAL or `[FAST]`). Both are written during planning, not while coordinating. The level decides the model and the review cadence. [See the method](metodo.html#level-and-review).
+
+## Who chooses architectural decisions in `/opsx-propose`?
+
+The human, never the agent in silence. When `design.md` requires a structural decision not already settled in the repository —concurrency model, persistence, queues, new dependencies or module boundaries—, the coordinator presents 2–3 options with their trade-offs and waits for a choice before generating the artifacts. When the pattern already exists in the codebase, it follows it without asking and records the chosen option and the discarded ones in `design.md`.

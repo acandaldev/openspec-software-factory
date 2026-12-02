@@ -100,3 +100,7 @@ En la matriz **escenario → evidencia** del informe, en la sección `## Revisio
 ## ¿Qué es un bloque y un nivel?
 
 El **bloque** es el encabezado `## N.` de `tasks.md`; el **nivel** es la etiqueta de cada tarea (`[HARD]`, NORMAL o `[FAST]`). Ambos se escriben al planificar, no al coordinar. El nivel decide el modelo y la cadencia de revisión. [Ver el método](metodo.html#nivel-y-revision).
+
+## ¿Quién elige las decisiones de arquitectura en `/opsx-propose`?
+
+El humano, nunca el agente en silencio. Si `design.md` requiere una decisión estructural no fijada ya por el repositorio —modelo de concurrencia, persistencia, colas, dependencias nuevas o fronteras entre módulos—, el coordinador presenta 2–3 opciones con sus *trade-offs* y espera elección antes de generar los artefactos. Si el patrón ya existe en el código, lo sigue sin preguntar y deja en `design.md` la opción elegida y las descartadas.
