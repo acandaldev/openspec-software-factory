@@ -24,7 +24,7 @@ OpenSpec already solves specification: proposal, requirements, scenarios and tas
 
 - **`/opsx-apply` runs in a single continuous session.** It walks `tasks.md` from start to finish carrying context from earlier tasks, ticks `[x]` without requiring a clean build or test run first, leaves no traceable commit per delivery and uses the same model for a trivial tweak (`[FAST]`) as for a critical path (`[HARD]`).
 - **`/opsx-verify` is advisory and static.** Its own specification defines it as *advisory*: it looks for matches by reading code, without compiling, without running tests and without checking via mutations whether a test catches real defects. It also runs at the end, once code is already written, and never audits the plan upfront.
-- **In OpenSpec, `## N.` headings are decorative.** OpenSpec treats a change as a flat list. The factory turns every `## N.` block into the real integration unit (`1 block = 1 worktree = 1 branch = 1 PR`), preventing giant PRs and allowing independent blocks to move forward in parallel without stepping on each other.
+- **In OpenSpec, `## N.` headings are decorative.** OpenSpec treats a change as a flat list. The factory turns every `## N.` block into the real integration unit (`1 block = 1 worktree = 1 branch = 1 PR`), preventing giant PRs and allowing **independent changes** to move forward in parallel without stepping on each other; blocks of the same change integrate in series, one PR per block.
 
 ## What each part adds
 
