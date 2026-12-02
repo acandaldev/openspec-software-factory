@@ -68,7 +68,7 @@ Esta ruta monta el adaptador OpenCode de la v0.1. Montar el harness lleva 20–3
 5. **Verifica**: `docs-sync --check`, `check-secrets` y los tests.
 6. **Estrena el método**: `/opsx-propose "<descripción>"` → `/implementar` → `/revisar`.
 
-`/coordinar` y `/curar` llegan después; para empezar bastan esos tres comandos. Si no sabes qué toca, `/estado` te lo dice; cuando el cambio está revisado y aún no hay worktree, recomienda `/preparar-carril <cambio> <bloque>`. La operación continua —documentos, scripts y curador— está en [Cómo se opera](operacion.html).
+`/coordinar` y `/curar` llegan después; para empezar bastan esos tres comandos. Si no sabes qué toca, `/estado` te lo dice; cuando el cambio está revisado y aún no hay worktree, recomienda `/preparar-carril <cambio> <bloque>`; una vez mergeado el bloque, `/cerrar-carril <cambio> <bloque>` retira el worktree y la rama local. La operación continua —documentos, scripts y curador— está en [Cómo se opera](operacion.html).
 
 ## Requisitos
 

@@ -1,6 +1,6 @@
 # Ejemplo completo: acme-notes, de la idea al cambio archivado
 
-> **En 30 segundos.** Un cambio de `acme-notes` en dos bloques y once tareas: `/opsx-propose` → `/openspec-review` → `/preparar-carril` → `/implementar`/`/coordinar` → `/revisar` → `/curar` → `/opsx-archive`. Aquí ves el orden exacto, qué deja cada paso y por qué.
+> **En 30 segundos.** Un cambio de `acme-notes` en dos bloques y once tareas: `/opsx-propose` → `/openspec-review` → `/preparar-carril` → `/implementar`/`/coordinar` → `/revisar` → `/cerrar-carril` → `/curar` → `/opsx-archive`. Aquí ves el orden exacto, qué deja cada paso y por qué.
 
 > Este recorrido asume que ya creaste el repositorio desde el template y ejecutaste `node bootstrap.mjs`. Si todavía no lo has hecho, empieza por [Cómo se adopta](adopcion.html).
 
@@ -74,7 +74,7 @@ Esta es la secuencia de comandos del ejemplo, de principio a fin:
 | 12 | Curar el bloque 2 | `/curar notas 2` | Última tanda de mejoras del harness del cambio. |
 | 13 | Cerrar el cambio | `/openspec-review`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | Se revisa, se verifica, se sincronizan las specs y se archiva. |
 
-**Entre la revisión y el primer bloque**, `/estado` recomienda `/preparar-carril notas 1`: crea el worktree `paralelo/notas-1`, enlaza las dependencias, lo indexa con CodeGraph si el proyecto lo tiene activo y mueve la sesión. Antes del bloque 2 se repite con `/preparar-carril notas 2`, una vez mergeado el bloque 1. Si el carril ya existe, el paso aparece `[hecho]` y se salta.
+**Entre la revisión y el primer bloque**, `/estado` recomienda `/preparar-carril notas 1`: crea el worktree `paralelo/notas-1`, enlaza las dependencias, lo indexa con CodeGraph si el proyecto lo tiene activo y mueve la sesión. Antes del bloque 2 se repite con `/preparar-carril notas 2`, una vez mergeado el bloque 1 y retirado su carril. Si el carril ya existe, el paso aparece `[hecho]` y se salta. Al mergear cada bloque, `/cerrar-carril notas N` retira el worktree y la rama local; `/estado` lo recomienda antes de preparar el siguiente.
 
 ## Paso a paso
 

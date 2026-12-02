@@ -9,6 +9,7 @@ Si no sabes qué comando toca, ejecuta `/estado`. Ejecuta `docs-sync --estado` y
 | Crear el cambio y sus artefactos | `/opsx-propose` | sesión principal |
 | Saber qué toca ahora | `/estado` | sesión principal |
 | Preparar el worktree del bloque | `/preparar-carril` | sesión principal |
+| Cerrar y retirar el carril del bloque | `/cerrar-carril` | sesión principal |
 | Revisar el contrato antes de codificar | `/openspec-review` | `openspec-reviewer` |
 | Implementar una tarea o un lote | `/implementar` | `implementer` |
 | Revisar código y tests | `/revisar` | `reviewer` |
@@ -21,7 +22,7 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 | Ámbito | Comandos | Qué deciden |
 |---|---|---|
 | Cambio | `/opsx-propose`, `/openspec-review` | qué se construye y si el contrato es coherente |
-| Bloque | `/preparar-carril`, `/coordinar` | qué worktree se prepara y en qué orden se ejecutan las tareas listas |
+| Bloque | `/preparar-carril`, `/coordinar`, `/cerrar-carril` | qué worktree se prepara, en qué orden se ejecutan las tareas listas y cuándo se retira el carril |
 | Tarea | `/implementar` | cómo se implementa |
 | Gate | `/revisar` | si la evidencia cumple; no es opcional |
 | Cierre | `/curar`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | qué regla cambia y cuándo se archiva |
@@ -42,18 +43,20 @@ SECUENCIA acme-billing · 4/7
 [hecho]     /openspec-review acme-billing
 [hecho]     /preparar-carril acme-billing 1
 [hecho]     /coordinar acme-billing 1
+[hecho]     /cerrar-carril acme-billing 1
 [hecho]     /preparar-carril acme-billing 2
 [siguiente] /coordinar acme-billing 2
+[pendiente] /cerrar-carril acme-billing 2
 [pendiente] /opsx-archive acme-billing
 ```
 
-`SECUENCIA` se dibuja por bloque del plan —revisión de artefactos, carril e implementación de cada bloque, y archivo— y conserva los bloques cerrados: un bloque es `[hecho]` cuando lo están todas sus tareas y la revisión solo cuando la fila `artefactos` está en `APROBADO`. `[siguiente]` es el `COMANDO` recomendado, no una heurística; un cambio completo sin `APROBADO` vuelve a revisión en vez de recomendar el archivo. `MOTIVO` explica la recomendación. Los comandos de git, los gates y la PR los ejecuta el coordinador y no aparecen; `comandos.md` es auditoría y no se lee.
+`SECUENCIA` se dibuja por bloque del plan —revisión de artefactos, apertura, implementación y cierre de cada bloque, y archivo— y conserva los bloques cerrados: un bloque es `[hecho]` cuando lo están todas sus tareas y la revisión solo cuando la fila `artefactos` está en `APROBADO`. `[siguiente]` es el `COMANDO` recomendado, no una heurística; un cambio completo sin `APROBADO` vuelve a revisión en vez de recomendar el archivo. `MOTIVO` explica la recomendación. Los comandos de git, los gates y la PR los ejecuta el coordinador y no aparecen; `comandos.md` es auditoría y no se lee.
 
-`ESTADO` tiene cinco valores fijos para los cambios activos: `completo`, `listo`, `aparcado`, `esperando` y `bloqueado`. `--historial` añade los archivados con `ESTADO = archivado` y una línea `ARCHIVADOS: N`; si hay curación pendiente, muestra `CURACIÓN: …`. Un cambio bloqueado por CI rojo, árbol sucio o CI en curso deja `COMANDO: —`: el humano decide el siguiente paso. Un cambio `completo` recomienda `/opsx-archive`: la curación se exige al archivar; la verificación es advisory y queda cubierta por la revisión y el CI. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`. PR y CI se leen con `gh`; sin `gh`, esas columnas muestran `?` o `—`.
+`ESTADO` tiene cinco valores fijos para los cambios activos: `completo`, `listo`, `aparcado`, `esperando` y `bloqueado`. `--historial` añade los archivados con `ESTADO = archivado` y una línea `ARCHIVADOS: N`; si hay curación pendiente, muestra `CURACIÓN: …`. Un cambio bloqueado por CI rojo, árbol sucio o CI en curso deja `COMANDO: —`: el humano decide el siguiente paso. Un cambio `completo` recomienda `/opsx-archive`: la curación se exige al archivar; la verificación es advisory y queda cubierta por la revisión y el CI. Si el carril está mergeado pero su worktree sigue abierto, recomienda `/cerrar-carril` antes de archivar. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`. PR y CI se leen con `gh`; sin `gh`, esas columnas muestran `?` o `—`.
 
 ## ¿Y el worktree del bloque?
 
-`/coordinar` trabaja en el worktree del bloque y se para si no existe, está sucio o desfasado. El estado lo sabe: si falta el carril exacto (`feat/<cambio>-<bloque>`), recomienda `/preparar-carril <cambio> <bloque>`. Ese comando crea el worktree `paralelo/<cambio>-<bloque>` desde `main`, enlaza las dependencias, indexa con CodeGraph si está activo y mueve la sesión. Solo se abre el carril del bloque que toca; nunca otro. Si el carril del bloque anterior existe y no está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR del bloque anterior y el siguiente carril sale de `main` actualizado.
+`/coordinar` trabaja en el worktree del bloque y se para si no existe, está sucio o desfasado. El estado lo sabe: si falta el carril exacto (`feat/<cambio>-<bloque>`), recomienda `/preparar-carril <cambio> <bloque>`, que abre el worktree `paralelo/<cambio>-<bloque>` con comprobaciones deterministas (raíz limpia, rama principal al día, artefactos aprobados, bloque anterior mergeado y cerrado), enlaza dependencias en modo estricto, indexa con CodeGraph si está activo y mueve la sesión. Tras mergear el bloque, `/cerrar-carril <cambio> <bloque>` retira el worktree y la rama local; el estado lo recomienda si el carril está mergeado y su worktree sigue abierto. Solo se abre el carril del bloque que toca; nunca otro. Si el carril del bloque anterior existe y no está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR del bloque anterior y el siguiente carril sale de `main` actualizado.
 
 ## ¿`/coordinar` es siempre el primero?
 
