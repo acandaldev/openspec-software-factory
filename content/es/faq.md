@@ -12,23 +12,25 @@ Si no sabes qué comando toca, ejecuta `/estado`: lanza `docs-sync --estado` y d
 |---|---|---|
 | Crear el cambio y sus artefactos | `/opsx-propose` | sesión principal |
 | Saber qué toca ahora | `/estado` | sesión principal |
-| Revisar el contrato antes de codificar | `/openspec-review` | `openspec-reviewer` |
-| Implementar una tarea o un lote | `/implementar` | `implementer` |
+| Revisar el contrato antes de codificar (y si cambian los artefactos) | `/openspec-review` | `openspec-reviewer` |
+| Implementar una tarea o un lote, o encadenar un bloque | `/coordinar` | `implementer` |
 | Revisar código y tests | `/revisar` | `reviewer` |
-| Encadenar las tareas listas de un bloque (y gestionar su carril) | `/coordinar` | sesión principal |
-| Mejorar el harness con la traza | `/curar` | sesión principal |
-| Cerrar el cambio | `/opsx-verify` → `/opsx-sync` → `/opsx-archive` | sesión principal |
+| Encadenar las tareas listas de un bloque (y gestionar su carril) | `/coordinar <cambio> <bloque>` | sesión principal |
+| Mejorar el harness con la traza del cambio | `/curar` | sesión principal |
+| Cerrar el cambio | `/curar` → `/opsx-sync` → `/opsx-archive` | sesión principal |
 | Preparar o retirar un carril por separado (opcional) | `/preparar-carril` · `/cerrar-carril` | sesión principal |
+
+`/opsx-verify` es opcional y advisory; no forma parte de la secuencia estándar.
 
 Los comandos no compiten: cada uno tiene un ámbito distinto.
 
 | Ámbito | Comandos | Qué deciden |
 |---|---|---|
 | Cambio | `/opsx-propose`, `/openspec-review` | qué se construye y si el contrato es coherente |
-| Bloque | `/coordinar` (y opcionales `/preparar-carril`, `/cerrar-carril`) | en qué orden se ejecutan las tareas listas y la gestión automática del worktree |
-| Tarea | `/implementar` | cómo se implementa |
+| Bloque | `/coordinar <cambio> <bloque>` (y opcionales `/preparar-carril`, `/cerrar-carril`) | en qué orden se ejecutan las tareas listas y la gestión automática del worktree |
+| Tarea | `/coordinar <cambio> <tarea>` | cómo se implementa |
 | Gate | `/revisar` | si la evidencia cumple; no es opcional |
-| Cierre | `/curar`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | qué regla cambia y cuándo se archiva |
+| Cierre | `/curar`, `/opsx-sync`, `/opsx-archive` | qué regla cambia y cuándo se archiva; `/opsx-verify` es opcional |
 
 
 </details>
@@ -138,7 +140,7 @@ SECUENCIA acme-notes · 6/6
 <summary>Ver cómo se abre y retira el carril</summary>
 
 
-`/coordinar` e `/implementar` gestionan el carril automáticamente: `worktree-deps.mjs open` sincroniza `main` con `--ff-only`, retira carriles anteriores ya mergeados y limpios, comprueba raíz limpia y artefactos aprobados, enlaza dependencias y mueve la sesión. `/curar` y el archivo retiran el último carril mergeado con `close <cambio>`. Si el carril del bloque anterior existe y **no** está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR anterior y el siguiente carril sale de `main` actualizado.
+`/coordinar` gestiona el carril automáticamente: `worktree-deps.mjs open` sincroniza `main` con `--ff-only`, retira carriles anteriores ya mergeados y limpios, comprueba raíz limpia y artefactos aprobados, enlaza dependencias y mueve la sesión. `/curar` y el archivo retiran el último carril mergeado con `close <cambio>`. Si el carril del bloque anterior existe y **no** está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR anterior y el siguiente carril sale de `main` actualizado.
 
 `/preparar-carril` y `/cerrar-carril` siguen existiendo como mantenimiento opcional. El detalle de `worktree-deps` está en [Cómo se opera](operacion.html#worktree-deps).
 
@@ -168,9 +170,26 @@ No. La decisión no es suya:
 
 - **Implementar** lo decide el plan: la tarea está pendiente y sus dependencias están hechas.
 - **Revisar** lo decide el nivel: `[HARD]` por tarea; NORMAL y `[FAST]` por bloque. No es opcional.
-- **Curar** es del cierre del bloque o del cambio, no del bucle de tarea, y propone sin cambiar reglas.
+- **Curar** es del cierre del cambio, no del bucle de tarea ni de cada bloque, y propone sin cambiar reglas.
 
 Si un coordinador pudiera decidir si revisar, podría saltarse el gate. Por eso `/estado` recomienda y `/coordinar` ejecuta, pero ninguno sustituye al plan ni al nivel.
+
+
+</details>
+
+## ¿Pueden trabajar varias personas a la vez?
+
+<details class="deep-dive">
+<summary>Ver los límites del multiusuario</summary>
+
+
+Sí, con límites claros: 2–4 personas, cambios independientes y un dueño por bloque.
+
+- Los bloques de un mismo cambio son seriales: el siguiente sale de `main` con el anterior mergeado.
+- No hay claims ni merge queue. La rama remota y la PR abierta son la única señal compartida; si dos clones abren el mismo bloque, el segundo lo descubre al empujar.
+- `Dominios` es una convención de revisión: el script no detecta colisiones entre carriles. Si dos carriles tocan los mismos ficheros, se para y se decide el orden.
+- `docs/index.md` y `MEMORY.md` solo se escriben en `main`; en un carril se validan con `--check`.
+- `comandos.md` registra el autor de cada comando y `/estado` lee también las ramas de `origin`; un carril sin empujar sigue siendo invisible.
 
 
 </details>
@@ -181,13 +200,13 @@ Si un coordinador pudiera decidir si revisar, podría saltarse el gate. Por eso 
 <summary>Ver las diferencias</summary>
 
 
-### `/implementar` vs `/coordinar`
+### `/coordinar` con tarea vs con bloque
 
-`/implementar` hace una tarea o un lote concreto. `/coordinar` encadena las tareas listas de un bloque y para en las paradas. Para una tarea `[HARD]`, lo normal es `/implementar` y `/revisar`; `/coordinar` puede empezar por ella, pero parará después de su revisión.
+`/coordinar <cambio> <tarea>` ejecuta una sola tarea y para. `/coordinar <cambio> <bloque>` encadena las tareas listas del bloque y para en las paradas. Para una tarea `[HARD]`, lo normal es `/coordinar <cambio> <tarea>` y `/revisar`; el bloque puede empezar por ella, pero parará después de su revisión.
 
 ### `/revisar` vs `/openspec-review`
 
-`/revisar` mira código y tests después de implementar. `/openspec-review` mira proposal, specs, design y tasks antes de codificar o al cerrar el cambio. Uno comprueba la evidencia; el otro, el contrato.
+`/revisar` mira código y tests después de implementar. `/openspec-review` mira proposal, specs, design y tasks antes de codificar; solo se repite si cambian los artefactos. Uno comprueba la evidencia; el otro, el contrato.
 
 ### `/curar` vs `/revisar`
 

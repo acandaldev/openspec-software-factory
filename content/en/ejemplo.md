@@ -20,16 +20,16 @@ A minimal change, `greetings`: one block and three tasks. It is the same loop as
 ```text
 /opsx-propose "greetings by name"
 /openspec-review greetings
-/implementar greetings 1.1
+/coordinar greetings 1.1
 /revisar greetings 1.1
 /coordinar greetings 1
 # open the PR, wait for CI and merge
-/curar greetings 1
-/openspec-review greetings
-/opsx-verify greetings
+/curar greetings
 /opsx-sync greetings
 /opsx-archive greetings
 ```
+
+`/curar` runs at change closure. `/openspec-review` only repeats if the artifacts changed, and `/opsx-verify` is optional.
 
 <div class="story quick-flow" data-reveal>
   <div class="story-step">
@@ -47,7 +47,7 @@ A minimal change, `greetings`: one block and three tasks. It is the same loop as
   <div class="story-step">
     <span class="story-label">Build</span>
     <strong>Implement</strong>
-    <p><code>/implementar</code> and <code>/revisar</code> close <code>1.1</code>; <code>/coordinar</code> does the rest.</p>
+    <p><code>/coordinar</code> and <code>/revisar</code> close <code>1.1</code>; <code>/coordinar</code> with the block does the rest.</p>
   </div>
   <div class="story-arrow" aria-hidden="true">→</div>
   <div class="story-step">
@@ -100,7 +100,7 @@ Levels decide the model, the batch size and when the review happens; the canonic
 
 Blocks and levels are **written during planning**, normally with `/opsx-propose` and human review. The coordinator does not invent them: it reads the requested block and copies the task level. If a label is missing, the task is treated as `NORMAL`.
 
-> **Lane opening and retirement.** When block 1 starts with `/implementar` or `/coordinar`, it runs `worktree-deps.mjs open notes 1` (creates `paralelo/notes-1`, links dependencies with `--strict`, indexes with CodeGraph when active and rolls back on failure). When block 2 starts after block 1 is merged, `worktree-deps.mjs open notes 2` fast-forwards `main`, automatically retires the merged `paralelo/notes-1` lane and opens `paralelo/notes-2`. At change closure, `/curar` and archiving retire the final lane with `worktree-deps.mjs close notes`. (`/preparar-carril` and `/cerrar-carril` exist as optional maintenance commands if you ever want to open or retire a lane separately.)
+> **Lane opening and retirement.** When block 1 starts with `/coordinar`, it runs `worktree-deps.mjs open notes 1` (creates `paralelo/notes-1`, links dependencies with `--strict`, indexes with CodeGraph when active and rolls back on failure). When block 2 starts after block 1 is merged, `worktree-deps.mjs open notes 2` fast-forwards `main`, automatically retires the merged `paralelo/notes-1` lane and opens `paralelo/notes-2`. At change closure, `/curar` and archiving retire the final lane with `worktree-deps.mjs close notes`. (`/preparar-carril` and `/cerrar-carril` exist as optional maintenance commands if you ever want to open or retire a lane separately.)
 
 ## Step by step
 
@@ -135,7 +135,7 @@ Ten steps; expand the one you need. The quick example above already shows the or
 <details class="deep-dive">
 <summary><span class="step-index">3</span> Implement the <code>[HARD]</code> task of block 1</summary>
 
-**Command:** `/implementar notes 1.1`
+**Command:** `/coordinar notes 1.1`
 
 **What happens:** the coordinator creates the block worktree (`paralelo/notes-1`) and branch (`feat/notes-1`). It then writes the brief for `1.1` and launches the `implementer` with the `[HARD]` model. The implementer writes the model, migration and repository, adds tests, runs the gates, deliberately breaks the code to check that the test fails and reverts it. At the end it commits.
 
@@ -169,7 +169,7 @@ Ten steps; expand the one you need. The quick example above already shows the or
 
 **Why now:** it is the shortcut for tasks that are not `[HARD]`. If you run `/coordinar notes 1` from the start, it would do `1.1` and stop after its `[HARD]` review; that is why the example does `1.1` by hand and leaves the rest to the coordinator.
 
-If you prefer to control each batch, use `/implementar notes 1.2-1.3`, `/implementar notes 1.4-1.6` and close with `/revisar notes 1.2-1.6` (also reviewing the first batch when opening a new lane with it). It is the same work with more calls.
+If you prefer to control each task, run `/coordinar notes <task>` one at a time and close with `/revisar notes 1.2-1.6` (also reviewing the first batch when opening a new lane with it). It is the same work with more calls.
 
 </details>
 
@@ -183,22 +183,20 @@ If you prefer to control each batch, use `/implementar notes 1.2-1.3`, `/impleme
 </details>
 
 <details class="deep-dive">
-<summary><span class="step-index">7</span> Curate block 1</summary>
+<summary><span class="step-index">7</span> Close block 1</summary>
 
-**Command:** `/curar notes 1`
+**Command:** none for curation. The lane is retired when block 2 opens; if you want to bring it forward, `/cerrar-carril notes 1`.
 
-**What happens:** the curator does not review code. It reads the block trace: reviews, causes, stops and reopened tasks. It proposes up to three rows for `docs/harness.md`, each with the gap, decision, destination and commit. The human approves or rejects.
+**What happens:** the merge leaves `main` with block 1. When block 2 starts, `/coordinar notes 2` runs `worktree-deps.mjs open notes 2`, which retires the merged `paralelo/notes-1` lane and opens `paralelo/notes-2`. Curation (`/curar notes`) happens at change closure, not per block.
 
-**What you look at:** a short proposal. If there is not enough evidence, it must say "nothing to curate". No rule changes without approval.
-
-**Why now:** you just closed a block and the trace is fresh. Curating per task would be noise; curating at the end of the change would be too late.
+**What you look at:** `main` green, the lane retired and the block trace. There are no new `docs/harness.md` rows yet.
 
 </details>
 
 <details class="deep-dive">
 <summary><span class="step-index">8</span> Implement the <code>[HARD]</code> task of block 2</summary>
 
-**Commands:** `/implementar notes 2.1` and then `/revisar notes 2.1`
+**Commands:** `/coordinar notes 2.1` and then `/revisar notes 2.1`
 
 **What happens:** the pattern of `1.1` repeats, now in worktree `paralelo/notes-2` and branch `feat/notes-2`. `2.1` edits a note without losing changes: it is `[HARD]` because a mistake can overwrite data.
 
@@ -218,20 +216,21 @@ If you prefer to control each batch, use `/implementar notes 1.2-1.3`, `/impleme
 </details>
 
 <details class="deep-dive">
-<summary><span class="step-index">10</span> Curate block 2 and close the change</summary>
+<summary><span class="step-index">10</span> Curate and close the change</summary>
 
-**Command:** `/curar notes 2`
+**Command:** `/curar notes`
 
 Then, with the change implemented, merged and deployed to pre:
 
 ```text
-/openspec-review notes
-/opsx-verify notes
+/curar notes
 /opsx-sync notes
 /opsx-archive notes
 ```
 
-**What happens:** `/openspec-review` checks that specs, design and tasks still tell the same story. `/opsx-verify` verifies that the implementation matches. `/opsx-sync` updates the living specs. `/opsx-archive` archives the change.
+`/openspec-review` only repeats if the artifacts changed; `/opsx-verify` is optional and advisory. `--estado` does not recommend archiving without `APROBADO`.
+
+**What happens:** `/curar` reads the full change trace and proposes 0–3 rows for `docs/harness.md`; the human approves or rejects. `/opsx-sync` updates the living specs. `/opsx-archive` archives the change.
 
 **What you look at:** the change under `openspec/changes/archive/`, the updated specs and synchronized documentation. If the trace left something important, `/curar notes` may propose one last batch before archiving.
 
@@ -244,21 +243,21 @@ During block 1, the reviewer finds that `1.2` returns `200` when validation fail
 1. The verdict is `CAMBIOS NECESARIOS` and the cause is recorded as `test`: the test did not cover the status code.
 2. Task `1.2` is reopened (`[ ]`), the endpoint and the test are fixed, and it is marked again.
 3. The review of the fix is recorded as `1.2 (delta)`. No new requirements are added; the same thing is checked, better.
-4. In `/curar notes 1`, the question is: "which rule allowed the brief not to specify the status code?"
+4. In `/curar notes`, the question is: "which rule allowed the brief not to specify the status code?"
 
 The answer may be a row:
 
 | Date | Origin | Gap | Decision | Where | Commit |
 |---|---|---|---|---|---|
-| 24-nov | Incident | The brief did not specify the validation status code | Add the HTTP contract to the acceptance criterion | `implementar` | `pending` |
+| 24-nov | Incident | The brief did not specify the validation status code | Add the HTTP contract to the acceptance criterion | `coordinar` | `pending` |
 
 That is curation: not patching the symptom, closing the gap that made it possible.
 
 ## What you would not do in this example
 
-- **Do not start with `/implementar`** before creating and reading `tasks.md`.
+- **Do not start with `/coordinar`** before creating and reading `tasks.md`.
 - **Do not run `/coordinar notes 1` expecting it to skip the `[HARD]` stop**: it will stop after reviewing `1.1`.
-- **Do not run `/curar` for every task**: it runs at block or change close; `--semana` is an optional sweep.
+- **Do not run `/curar` for every task or block**: it runs at change closure; `--semana` is an optional sweep.
 - **Do not merge with red CI** or with a pending review.
 - **Do not fix a finding by weakening the test** or changing the rule so the verdict passes.
 - **Do not mix two blocks in the same PR**: each block has its branch; the deploy is a lane window.

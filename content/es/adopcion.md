@@ -119,9 +119,9 @@ Esta ruta monta el adaptador OpenCode de la v0.1; los detalles de instalación e
 4. **Ejecuta el bootstrap**: `node bootstrap.mjs` (interactivo —filtra y elige desde `opencode models`— o con flags).
 5. **Revisa el contrato**: `AGENTS.md`, agentes y comandos sin placeholders.
 6. **Verifica**: `docs-sync --check`, `check-secrets` y los tests.
-7. **Estrena el método**: `/opsx-propose "<descripción>"` → `/implementar` → `/revisar`.
+7. **Estrena el método**: `/opsx-propose "<descripción>"` → `/coordinar <cambio> <tarea>` → `/revisar`.
 
-`/coordinar` y `/curar` llegan después; para empezar bastan esos tres comandos. Si no sabes qué toca, `/estado` te lo dice: cuando el cambio está revisado, recomienda directamente `/coordinar <cambio> <bloque>` (o `/implementar` si empieza por `[HARD]`), que abre el carril automáticamente y retira el del bloque anterior ya mergeado; al terminar, `/curar` y el archivo retiran el último carril mergeado. (`/preparar-carril` y `/cerrar-carril` quedan como comandos opcionales de mantenimiento.) La operación continua —documentos, scripts y curador— está en [Cómo se opera](operacion.html). Si quieres saber qué añade a OpenSpec, [ver la comparación](metodo.html#comparativa-contenido).
+El bloque completo y `/curar` llegan después; para empezar basta con proponer, coordinar una tarea y revisarla. Si no sabes qué toca, `/estado` te lo dice: cuando el cambio está revisado, recomienda directamente `/coordinar <cambio> <bloque>` (o `/coordinar <cambio> <tarea>` si empieza por `[HARD]`), que abre el carril automáticamente y retira el del bloque anterior ya mergeado; al terminar, `/curar` y el archivo retiran el último carril mergeado. (`/preparar-carril` y `/cerrar-carril` quedan como comandos opcionales de mantenimiento.) La operación continua —documentos, scripts y curador— está en [Cómo se opera](operacion.html). Si quieres saber qué añade a OpenSpec, [ver la comparación](metodo.html#comparativa-contenido).
 
 ## Varios usuarios
 
@@ -172,7 +172,7 @@ Un adaptador traduce la misma fuente al formato de cada asistente. No se impleme
 | Rol del método | En OpenCode |
 |---|---|
 | Coordinador | sesión principal · `/coordinar` |
-| Implementador | subagente `implementer` · `/implementar` |
+| Implementador | subagente `implementer` · `/coordinar` |
 | Revisor | subagente `reviewer` · `/revisar` |
 | Revisor de specs | subagente `openspec-reviewer` · `/openspec-review` |
 | Curador | sesión principal · `/curar` |

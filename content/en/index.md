@@ -47,8 +47,8 @@ node bootstrap.mjs
 
 # Open OpenCode and run the method
 /opsx-propose "notes with tags"
-/implementar
-/revisar
+/coordinar notes 1.1
+/revisar notes 1.1
 ```
 
 <p class="actions"><a class="cta" href="adopcion.html">Get started</a><a class="cta ghost" href="metodo.html">See the method</a><a class="cta ghost" href="ejemplo.html">See the example</a></p>

@@ -55,13 +55,13 @@ Separar quién lee de quién escribe evita que un agente reescriba el contrato p
 |---|---|---|
 | `harness.config.json` | Global | `bootstrap.mjs` y el humano al configurar el proyecto |
 | `AGENTS.md` | Global | `/curar`, siempre con aprobación humana |
-| `MEMORY.md` | Global | Sesión principal (estado y pendientes) y `docs-sync.mjs` (cifras `hechas/total`) |
-| `docs/index.md` | Global | Solo `docs-sync.mjs` a partir del frontmatter (nunca a mano) |
+| `MEMORY.md` | Global | Sesión principal (estado y pendientes) y `docs-sync.mjs` (cifras `hechas/total`); solo se escribe en `main` |
+| `docs/index.md` | Global | Solo `docs-sync.mjs` a partir del frontmatter (nunca a mano); solo se escribe en `main` |
 | `docs/harness.md` | Global | `/curar`, con aprobación humana |
 | `proposal.md`, `specs/`, `design.md` | Cambio | `/opsx-propose` y pases de corrección en la sesión principal |
 | `tasks.md` | Cambio | Sesión principal (plan, `## Hallazgos` y `## Revisiones`) e `implementer` (solo `[x]` y `Resultado`) |
 | `tasks-history.md` | Cambio | Solo `docs-sync.mjs` (archiva resultados de más de 240 caracteres) |
-| `comandos.md` | Cambio | Solo `docs-sync.mjs --registra` (traza auditable de comandos) |
+| `comandos.md` | Cambio | Solo `docs-sync.mjs --registra` (traza auditable de comandos, con autor) |
 
 `openspec-reviewer` y `reviewer` tienen **cero escrituras** en el repositorio: devuelven su informe al coordinador y nunca editan código ni artefactos.
 

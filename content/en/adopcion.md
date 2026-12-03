@@ -119,9 +119,9 @@ This route sets up the OpenCode adapter for v0.1; installation details are in [R
 4. **Run bootstrap**: `node bootstrap.mjs` (interactive —filters and picks from `opencode models`— or with flags).
 5. **Review the contract**: `AGENTS.md`, agents and commands with no placeholders.
 6. **Verify**: `docs-sync --check`, `check-secrets` and the tests.
-7. **Start the method**: `/opsx-propose "<description>"` → `/implementar` → `/revisar`.
+7. **Start the method**: `/opsx-propose "<description>"` → `/coordinar <change> <task>` → `/revisar`.
 
-`/coordinar` and `/curar` come later; those three commands are enough to start. If you do not know what is next, `/estado` tells you: once the change is reviewed, it recommends `/coordinar <change> <block>` directly (or `/implementar` if the first task is `[HARD]`), which opens the lane automatically and retires the previous merged block; on closure, `/curar` and archiving retire the last merged lane. (`/preparar-carril` and `/cerrar-carril` remain as optional maintenance commands.) Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html). To see what it adds to OpenSpec, [see the comparison](metodo.html#comparison-content).
+The full block and `/curar` come later; those three commands are enough to start. If you do not know what is next, `/estado` tells you: once the change is reviewed, it recommends `/coordinar <change> <block>` directly (or `/coordinar <change> <task>` if the first task is `[HARD]`), which opens the lane automatically and retires the previous merged block; on closure, `/curar` and archiving retire the last merged lane. (`/preparar-carril` and `/cerrar-carril` remain as optional maintenance commands.) Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html). To see what it adds to OpenSpec, [see the comparison](metodo.html#comparison-content).
 
 ## Multiple users
 
@@ -172,7 +172,7 @@ An adapter translates the same source into each assistant's format. None is impl
 | Role in the method | In OpenCode |
 |---|---|
 | Coordinator | main session · `/coordinar` |
-| Implementer | `implementer` subagent · `/implementar` |
+| Implementer | `implementer` subagent · `/coordinar` |
 | Reviewer | `reviewer` subagent · `/revisar` |
 | Spec reviewer | `openspec-reviewer` subagent · `/openspec-review` |
 | Curator | main session · `/curar` |

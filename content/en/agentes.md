@@ -8,7 +8,7 @@ The method separates five responsibilities that a single agent mixes: coordinate
 
 > The **coordinator** and the **curator** are the **main session**, not subagents: they are the only ones that can ask for permissions and talk to the user. The subagents are `implementer`, `reviewer` and `openspec-reviewer`.
 
-The names `implementer`, `reviewer` and `openspec-reviewer`, and the `/implementar` and `/revisar` commands, are those of the **OpenCode adapter for v0.1**. The roles —coordinate, implement, review and curate— are part of the method; another harness would have to translate the names and commands. [See the adapter](adopcion.html#opencode-adapter).
+The names `implementer`, `reviewer` and `openspec-reviewer`, and the `/coordinar` and `/revisar` commands, are those of the **OpenCode adapter for v0.1**. The roles —coordinate, implement, review and curate— are part of the method; another harness would have to translate the names and commands. [See the adapter](adopcion.html#opencode-adapter).
 
 <svg class="diagram" viewBox="0 0 760 330" role="img" aria-label="Sequence: coordinator, implementer, gates and reviewer">
   <defs>
@@ -46,7 +46,7 @@ The names `implementer`, `reviewer` and `openspec-reviewer`, and the `/implement
   <circle id="task-dot" r="4" fill="#6ee7a8" opacity="0" aria-hidden="true"/>
 </svg>
 
-> The spec reviewer and the curator do not appear in the task flow: the former is used before coding, when closing a change or when a specification changes; the latter when closing a block or change; `--semana` is optional.
+> The spec reviewer and the curator do not appear in the task flow: the former is used before coding or when a specification changes; the latter when closing the change; `--semana` is optional.
 
 ## Coordinator
 
@@ -74,11 +74,11 @@ Its report includes the **scenario → task** matrix: a scenario with no task an
 |---|---|---|---|
 | Before coding, spec change or closure | `/openspec-review` | Is the contract coherent? | Verdict with counters, scenario → task matrix and findings table with disposition |
 | Task or block | `/revisar` | Does the implementation meet the contract? | Verdict and scenario → evidence matrix |
-| Block or change closure; `--semana` optional | `/curar` | Which harness rule should change? | 0–3 proposals for `docs/harness.md` |
+| Change closure; `--semana` optional | `/curar` | Which harness rule should change? | 0–3 proposals for `docs/harness.md` |
 
 ## Curator
 
-Not a subagent: the main session runs it with `/curar`. It turns the trace of a block or change, or the last 7 days with `--semana`, into 0–3 proposals for `docs/harness.md`. It does not review code, does not change rules without approval and does not run per task. Cadence: block or change close; `--semana` is optional.
+Not a subagent: the main session runs it with `/curar`. It turns the trace of a change, or the last 7 days with `--semana`, into 0–3 proposals for `docs/harness.md`. It does not review code, does not change rules without approval and does not run per task or block. Cadence: change closure; `--semana` is optional.
 
 ## Who assigns the level and the block
 

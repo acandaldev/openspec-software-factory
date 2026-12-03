@@ -8,7 +8,7 @@ El método separa cinco responsabilidades que un agente único mezcla: coordinar
 
 > El **coordinador** y el **curador** son **sesión principal**, no subagentes: son los únicos que pueden pedir permisos y hablar con el usuario. Los subagentes son `implementer`, `reviewer` y `openspec-reviewer`.
 
-Los nombres `implementer`, `reviewer` y `openspec-reviewer`, y los comandos `/implementar` y `/revisar`, son los del **adaptador OpenCode de la v0.1**. Los roles —coordinar, implementar, revisar y curar— son del método; otro harness tendría que traducir nombres y comandos. [Ver adaptador](adopcion.html#adaptador-opencode).
+Los nombres `implementer`, `reviewer` y `openspec-reviewer`, y los comandos `/coordinar` y `/revisar`, son los del **adaptador OpenCode de la v0.1**. Los roles —coordinar, implementar, revisar y curar— son del método; otro harness tendría que traducir nombres y comandos. [Ver adaptador](adopcion.html#adaptador-opencode).
 
 <svg class="diagram" viewBox="0 0 760 330" role="img" aria-label="Secuencia: coordinador, implementer, gates y reviewer">
   <defs>
@@ -46,7 +46,7 @@ Los nombres `implementer`, `reviewer` y `openspec-reviewer`, y los comandos `/im
   <circle id="task-dot" r="4" fill="#6ee7a8" opacity="0" aria-hidden="true"/>
 </svg>
 
-> El reviewer de specs y el curador no aparecen en el flujo de tarea: el primero se usa antes de codificar, al cerrar un cambio o cuando cambia una especificación; el segundo, al cerrar un bloque o cambio; `--semana` es opcional.
+> El reviewer de specs y el curador no aparecen en el flujo de tarea: el primero se usa antes de codificar o cuando cambia una especificación; el segundo, al cerrar el cambio; `--semana` es opcional.
 
 ## Coordinador
 
@@ -74,11 +74,11 @@ Su informe incluye la matriz **escenario → tarea**: un escenario sin tarea ni 
 |---|---|---|---|
 | Antes de codificar, cambio de spec o cierre | `/openspec-review` | ¿El contrato es coherente? | Veredicto con contadores, matriz escenario → tarea y tabla de hallazgos con disposición |
 | Tarea o bloque | `/revisar` | ¿La implementación cumple el contrato? | Veredicto y matriz escenario → evidencia |
-| Cierre de bloque o cambio; `--semana` opcional | `/curar` | ¿Qué regla del harness debe cambiar? | 0–3 propuestas para `docs/harness.md` |
+| Cierre de cambio; `--semana` opcional | `/curar` | ¿Qué regla del harness debe cambiar? | 0–3 propuestas para `docs/harness.md` |
 
 ## Curador
 
-No es un subagente: lo ejecuta la sesión principal con `/curar`. Convierte la traza de un bloque o cambio, o de los últimos 7 días con `--semana`, en 0–3 propuestas para `docs/harness.md`. No revisa código, no cambia reglas sin aprobación y no se ejecuta por tarea. Cadencia: al cerrar un bloque o cambio; `--semana` es opcional.
+No es un subagente: lo ejecuta la sesión principal con `/curar`. Convierte la traza de un cambio, o de los últimos 7 días con `--semana`, en 0–3 propuestas para `docs/harness.md`. No revisa código, no cambia reglas sin aprobación y no se ejecuta por tarea ni por bloque. Cadencia: al cerrar el cambio; `--semana` es opcional.
 
 ## Quién asigna el nivel y el bloque
 

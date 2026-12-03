@@ -12,23 +12,25 @@ If you do not know which command is next, run `/estado`: it runs `docs-sync --es
 |---|---|---|
 | Create the change and its artifacts | `/opsx-propose` | main session |
 | Know what is next | `/estado` | main session |
-| Review the contract before coding | `/openspec-review` | `openspec-reviewer` |
-| Implement a task or a batch | `/implementar` | `implementer` |
+| Review the contract before coding (and if the artifacts change) | `/openspec-review` | `openspec-reviewer` |
+| Implement a task or a batch, or chain a block | `/coordinar` | `implementer` |
 | Review code and tests | `/revisar` | `reviewer` |
-| Chain the ready tasks of a block (and manage its lane) | `/coordinar` | main session |
-| Improve the harness from the trace | `/curar` | main session |
-| Close the change | `/opsx-verify` → `/opsx-sync` → `/opsx-archive` | main session |
+| Chain the ready tasks of a block (and manage its lane) | `/coordinar <change> <block>` | main session |
+| Improve the harness from the change trace | `/curar` | main session |
+| Close the change | `/curar` → `/opsx-sync` → `/opsx-archive` | main session |
 | Prepare or retire a lane separately (optional) | `/preparar-carril` · `/cerrar-carril` | main session |
+
+`/opsx-verify` is optional and advisory; it is not part of the standard sequence.
 
 The commands do not compete: each has a different scope.
 
 | Scope | Commands | What they decide |
 |---|---|---|
 | Change | `/opsx-propose`, `/openspec-review` | what gets built and whether the contract is coherent |
-| Block | `/coordinar` (and optional `/preparar-carril`, `/cerrar-carril`) | in what order the ready tasks run and automatic worktree management |
-| Task | `/implementar` | how a task is implemented |
+| Block | `/coordinar <change> <block>` (and optional `/preparar-carril`, `/cerrar-carril`) | in what order the ready tasks run and automatic worktree management |
+| Task | `/coordinar <change> <task>` | how a task is implemented |
 | Gate | `/revisar` | whether the evidence holds; it is not optional |
-| Closure | `/curar`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | which rule changes and when to archive |
+| Closure | `/curar`, `/opsx-sync`, `/opsx-archive` | which rule changes and when to archive; `/opsx-verify` is optional |
 
 
 </details>
@@ -138,7 +140,7 @@ SECUENCIA acme-notes · 6/6
 <summary>See how the lane is opened and retired</summary>
 
 
-`/coordinar` and `/implementar` manage the lane automatically: `worktree-deps.mjs open` fast-forwards `main` with `--ff-only`, retires previous merged and clean lanes, verifies a clean root and approved artifacts, links dependencies and moves the session. `/curar` and archiving retire the final merged lane with `close <change>`. If the previous block's lane exists and is **not** merged into `main`, the state leaves `COMANDO: —` with `MOTIVO: mergea el bloque N`: first merge the previous PR and the next lane comes from updated `main`.
+`/coordinar` manages the lane automatically: `worktree-deps.mjs open` fast-forwards `main` with `--ff-only`, retires previous merged and clean lanes, verifies a clean root and approved artifacts, links dependencies and moves the session. `/curar` and archiving retire the final merged lane with `close <change>`. If the previous block's lane exists and is **not** merged into `main`, the state leaves `COMANDO: —` with `MOTIVO: mergea el bloque N`: first merge the previous PR and the next lane comes from updated `main`.
 
 `/preparar-carril` and `/cerrar-carril` still exist as optional maintenance. The detail of `worktree-deps` is in [How it runs](operacion.html#worktree-deps).
 
@@ -168,9 +170,26 @@ No. That decision is not its own:
 
 - **Implement** is decided by the plan: the task is pending and its dependencies are done.
 - **Review** is decided by the level: `[HARD]` per task; NORMAL and `[FAST]` per block. It is not optional.
-- **Curate** belongs to block or change closure, not the task loop, and it proposes without changing rules.
+- **Curate** belongs to change closure, not the task loop or each block, and it proposes without changing rules.
 
 If a coordinator could decide whether to review, it could skip the gate. That is why `/estado` recommends and `/coordinar` executes, but neither replaces the plan or the level.
+
+
+</details>
+
+## Can several people work at the same time?
+
+<details class="deep-dive">
+<summary>See the multi-user limits</summary>
+
+
+Yes, with clear limits: 2–4 people, independent changes and one owner per block.
+
+- Blocks of the same change are serial: the next one starts from `main` with the previous one merged.
+- There are no claims or merge queue. The remote branch and the open PR are the only shared signal; if two clones open the same block, the second one finds out when pushing.
+- `Dominios` is a review convention: the script does not detect collisions between lanes. If two lanes touch the same files, stop and decide the order.
+- `docs/index.md` and `MEMORY.md` are only written on `main`; in a lane they are validated with `--check`.
+- `comandos.md` records the author of each command and `/estado` also reads `origin` branches; an unpushed lane remains invisible.
 
 
 </details>
@@ -181,13 +200,13 @@ If a coordinator could decide whether to review, it could skip the gate. That is
 <summary>See the differences</summary>
 
 
-### `/implementar` vs `/coordinar`
+### `/coordinar` with a task vs with a block
 
-`/implementar` does one specific task or batch. `/coordinar` chains the ready tasks of a block and stops at the checkpoints. For a `[HARD]` task, the usual path is `/implementar` and `/revisar`; `/coordinar` can start with it, but it will stop after its review.
+`/coordinar <change> <task>` runs one task and stops. `/coordinar <change> <block>` chains the ready tasks of the block and stops at the checkpoints. For a `[HARD]` task, the usual path is `/coordinar <change> <task>` and `/revisar`; the block can start with it, but it will stop after its review.
 
 ### `/revisar` vs `/openspec-review`
 
-`/revisar` looks at code and tests after implementation. `/openspec-review` looks at proposal, specs, design and tasks before coding or when closing the change. One checks the evidence; the other checks the contract.
+`/revisar` looks at code and tests after implementation. `/openspec-review` looks at proposal, specs, design and tasks before coding; it only repeats if the artifacts change. One checks the evidence; the other checks the contract.
 
 ### `/curar` vs `/revisar`
 

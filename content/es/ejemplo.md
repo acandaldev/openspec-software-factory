@@ -20,16 +20,16 @@ Un cambio mínimo, `saludos`: un bloque y tres tareas. Es el mismo bucle que el 
 ```text
 /opsx-propose "saludos por nombre"
 /openspec-review saludos
-/implementar saludos 1.1
+/coordinar saludos 1.1
 /revisar saludos 1.1
 /coordinar saludos 1
 # abre la PR, espera el CI y mergea
-/curar saludos 1
-/openspec-review saludos
-/opsx-verify saludos
+/curar saludos
 /opsx-sync saludos
 /opsx-archive saludos
 ```
+
+`/curar` se ejecuta al cerrar el cambio. `/openspec-review` solo se repite si cambian los artefactos y `/opsx-verify` es opcional.
 
 <div class="story quick-flow" data-reveal>
   <div class="story-step">
@@ -47,7 +47,7 @@ Un cambio mínimo, `saludos`: un bloque y tres tareas. Es el mismo bucle que el 
   <div class="story-step">
     <span class="story-label">Implementación</span>
     <strong>Implementar</strong>
-    <p><code>/implementar</code> y <code>/revisar</code> cierran <code>1.1</code>; <code>/coordinar</code> hace el resto.</p>
+    <p><code>/coordinar</code> y <code>/revisar</code> cierran <code>1.1</code>; <code>/coordinar</code> con el bloque hace el resto.</p>
   </div>
   <div class="story-arrow" aria-hidden="true">→</div>
   <div class="story-step">
@@ -100,7 +100,7 @@ Los niveles deciden el modelo, el tamaño del lote y cuándo se revisa; la tabla
 
 Los bloques y los niveles **los escribe la planificación**, normalmente con `/opsx-propose` y revisión humana. El coordinador no los inventa: lee el bloque que se le pide y copia el nivel de la tarea. Si una etiqueta falta, la tarea se trata como `NORMAL`.
 
-> **Apertura y retirada de carriles.** Al arrancar el bloque 1 con `/implementar` o `/coordinar`, se ejecuta `worktree-deps.mjs open notas 1` (crea `paralelo/notas-1`, enlaza dependencias con `--strict`, indexa con CodeGraph si está activo y hace rollback si falla). Al empezar el bloque 2 tras mergear el bloque 1, `worktree-deps.mjs open notas 2` sincroniza `main` con `--ff-only`, retira automáticamente el carril mergeado `paralelo/notas-1` y abre `paralelo/notas-2`. Al cerrar el cambio, `/curar` y el archivo retiran el último carril con `worktree-deps.mjs close notas`. (`/preparar-carril` y `/cerrar-carril` existen como comandos opcionales de mantenimiento si quieres abrir o retirar un carril por separado.)
+> **Apertura y retirada de carriles.** Al arrancar el bloque 1 con `/coordinar`, se ejecuta `worktree-deps.mjs open notas 1` (crea `paralelo/notas-1`, enlaza dependencias con `--strict`, indexa con CodeGraph si está activo y hace rollback si falla). Al empezar el bloque 2 tras mergear el bloque 1, `worktree-deps.mjs open notas 2` sincroniza `main` con `--ff-only`, retira automáticamente el carril mergeado `paralelo/notas-1` y abre `paralelo/notas-2`. Al cerrar el cambio, `/curar` y el archivo retiran el último carril con `worktree-deps.mjs close notas`. (`/preparar-carril` y `/cerrar-carril` existen como comandos opcionales de mantenimiento si quieres abrir o retirar un carril por separado.)
 
 ## Paso a paso
 
@@ -135,7 +135,7 @@ Diez pasos; despliega el que te interese. El ejemplo rápido de arriba ya muestr
 <details class="deep-dive">
 <summary><span class="step-index">3</span> Implementar la tarea <code>[HARD]</code> del bloque 1</summary>
 
-**Comando:** `/implementar notas 1.1`
+**Comando:** `/coordinar notas 1.1`
 
 **Qué pasa:** el coordinador crea el worktree del bloque (`paralelo/notas-1`) y la rama (`feat/notas-1`). Después escribe el brief de `1.1` y lanza al `implementer` con el modelo de `[HARD]`. El implementer escribe el modelo, la migración y el repositorio, añade tests, ejecuta los gates, rompe el código a propósito para comprobar que el test falla y lo revierte. Al final commitea.
 
@@ -169,7 +169,7 @@ Diez pasos; despliega el que te interese. El ejemplo rápido de arriba ya muestr
 
 **Por qué ahora:** es el atajo para las tareas que no son `[HARD]`. Si lanzas `/coordinar notas 1` desde el principio, haría `1.1` y pararía después de su revisión `[HARD]`; por eso el ejemplo hace `1.1` a mano y deja el resto al coordinador.
 
-Si prefieres controlar cada lote, puedes usar `/implementar notas 1.2-1.3`, `/implementar notas 1.4-1.6` y cerrar con `/revisar notas 1.2-1.6` (revisando también el primer lote si estrenas el carril con él). Es el mismo trabajo con más llamadas.
+Si prefieres controlar cada tarea, ejecuta `/coordinar notas <tarea>` una a una y cierra con `/revisar notas 1.2-1.6` (revisando también el primer lote si estrenas el carril con él). Es el mismo trabajo con más llamadas.
 
 </details>
 
@@ -183,22 +183,20 @@ Si prefieres controlar cada lote, puedes usar `/implementar notas 1.2-1.3`, `/im
 </details>
 
 <details class="deep-dive">
-<summary><span class="step-index">7</span> Curar el bloque 1</summary>
+<summary><span class="step-index">7</span> Cerrar el bloque 1</summary>
 
-**Comando:** `/curar notas 1`
+**Comando:** ninguno de curación. El carril se retira al abrir el bloque 2; si quieres adelantarlo, `/cerrar-carril notas 1`.
 
-**Qué pasa:** el curador no revisa código. Lee la traza del bloque: revisiones, causas, paradas y tareas reabiertas. Propone hasta tres filas para `docs/harness.md`, cada una con el hueco, la decisión, el destino y el commit. El humano aprueba o rechaza.
+**Qué pasa:** el merge deja `main` con el bloque 1. Al arrancar el bloque 2, `/coordinar notas 2` ejecuta `worktree-deps.mjs open notas 2`, que retira el carril mergeado `paralelo/notas-1` y abre `paralelo/notas-2`. La curación (`/curar notas`) se hace al cerrar el cambio, no por bloque.
 
-**Qué miras:** una propuesta corta. Si no hay evidencia suficiente, debe decir «no hay nada que curar». No se cambia una regla sin aprobación.
-
-**Por qué ahora:** acabas de cerrar un bloque y la traza está fresca. Curar por tarea sería ruido; curar al final del cambio, demasiado tarde.
+**Qué miras:** `main` verde, el carril retirado y la traza del bloque. Todavía no hay filas nuevas en `docs/harness.md`.
 
 </details>
 
 <details class="deep-dive">
 <summary><span class="step-index">8</span> Implementar la tarea <code>[HARD]</code> del bloque 2</summary>
 
-**Comandos:** `/implementar notas 2.1` y después `/revisar notas 2.1`
+**Comandos:** `/coordinar notas 2.1` y después `/revisar notas 2.1`
 
 **Qué pasa:** se repite el patrón de `1.1`, ahora en el worktree `paralelo/notas-2` y la rama `feat/notas-2`. `2.1` edita una nota sin perder cambios: es `[HARD]` porque un error puede pisar datos.
 
@@ -218,20 +216,21 @@ Si prefieres controlar cada lote, puedes usar `/implementar notas 1.2-1.3`, `/im
 </details>
 
 <details class="deep-dive">
-<summary><span class="step-index">10</span> Curar el bloque 2 y cerrar el cambio</summary>
+<summary><span class="step-index">10</span> Curar y cerrar el cambio</summary>
 
-**Comando:** `/curar notas 2`
+**Comando:** `/curar notas`
 
 Después, con el cambio ya implementado, mergeado y desplegado en pre:
 
 ```text
-/openspec-review notas
-/opsx-verify notas
+/curar notas
 /opsx-sync notas
 /opsx-archive notas
 ```
 
-**Qué pasa:** `/openspec-review` comprueba que las specs, el diseño y las tareas siguen contando lo mismo. `/opsx-verify` verifica que lo implementado coincide. `/opsx-sync` actualiza las specs vivas. `/opsx-archive` archiva el cambio.
+`/openspec-review` solo se repite si los artefactos cambiaron; `/opsx-verify` es opcional y advisory. `--estado` no recomienda el archivo sin `APROBADO`.
+
+**Qué pasa:** `/curar` lee la traza del cambio completo y propone 0–3 filas para `docs/harness.md`; el humano aprueba o rechaza. `/opsx-sync` actualiza las specs vivas. `/opsx-archive` archiva el cambio.
 
 **Qué miras:** el cambio en `openspec/changes/archive/`, las specs actualizadas y la documentación sincronizada. Si la traza dejó algo importante, `/curar notas` puede proponer una última tanda antes de archivar.
 
@@ -244,21 +243,21 @@ Durante el bloque 1, el reviewer descubre que `1.2` devuelve `200` cuando la val
 1. El veredicto es `CAMBIOS NECESARIOS` y la causa queda registrada como `test`: el test no cubría el código de estado.
 2. Se reabre `1.2` (`[ ]`), se corrige el endpoint y el test, y se vuelve a marcar.
 3. La revisión del arreglo se registra como `1.2 (delta)`. No se añaden requisitos nuevos; se comprueba lo mismo, mejor.
-4. En `/curar notas 1`, la pregunta es: «¿qué regla permitió que el brief no fijara el código de estado?».
+4. En `/curar notas`, la pregunta es: «¿qué regla permitió que el brief no fijara el código de estado?».
 
 La respuesta puede ser una fila:
 
 | Fecha | Origen | Hueco | Decisión | Dónde | Commit |
 |---|---|---|---|---|---|
-| 24-nov | Incidente | El brief no fijaba el código de estado de validación | Añadir el contrato HTTP al criterio de aceptación | `implementar` | `pendiente` |
+| 24-nov | Incidente | El brief no fijaba el código de estado de validación | Añadir el contrato HTTP al criterio de aceptación | `coordinar` | `pendiente` |
 
 Eso es curar: no parchear el síntoma, cerrar el hueco que lo hizo posible.
 
 ## Qué no harías en este ejemplo
 
-- **No empezar por `/implementar`** sin haber creado y leído `tasks.md`.
+- **No empezar por `/coordinar`** sin haber creado y leído `tasks.md`.
 - **No lanzar `/coordinar notas 1` esperando que salte la parada `[HARD]`**: parará después de revisar `1.1`.
-- **No ejecutar `/curar` por cada tarea**: se ejecuta al cerrar bloque o cambio; `--semana` es un barrido opcional.
+- **No ejecutar `/curar` por cada tarea ni por bloque**: se ejecuta al cerrar el cambio; `--semana` es un barrido opcional.
 - **No mergear con el CI en rojo** ni con la revisión pendiente.
 - **No arreglar un hallazgo debilitando el test** o cambiando la regla para que el veredicto pase.
 - **No mezclar dos bloques en la misma PR**: cada bloque tiene su rama; el despliegue es una ventana de carril.

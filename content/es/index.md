@@ -47,8 +47,8 @@ node bootstrap.mjs
 
 # Abre OpenCode y estrena el método
 /opsx-propose "notas con etiquetas"
-/implementar
-/revisar
+/coordinar notas 1.1
+/revisar notas 1.1
 ```
 
 <p class="actions"><a class="cta" href="adopcion.html">Cómo empezar</a><a class="cta ghost" href="metodo.html">Ver el método</a><a class="cta ghost" href="ejemplo.html">Ver el ejemplo</a></p>
