@@ -63,10 +63,11 @@ Esta ruta monta el adaptador OpenCode de la v0.1. Montar el harness lleva 20–3
 
 1. **Crea el repositorio** desde el template.
 2. **Inicializa OpenSpec** si el proyecto aún no lo tiene (`openspec init`).
-3. **Ejecuta el bootstrap**: `node bootstrap.mjs` (interactivo o con flags).
-4. **Revisa el contrato**: `AGENTS.md`, agentes y comandos sin placeholders.
-5. **Verifica**: `docs-sync --check`, `check-secrets` y los tests.
-6. **Estrena el método**: `/opsx-propose "<descripción>"` → `/implementar` → `/revisar`.
+3. **Conecta tus modelos en OpenCode**: abre `opencode`, ejecuta `/connect` (p. ej. suscripción de **GitHub Copilot** sin API keys, OpenRouter o Anthropic) y verifica con `opencode models`.
+4. **Ejecuta el bootstrap**: `node bootstrap.mjs` (interactivo —filtra y elige desde `opencode models`— o con flags).
+5. **Revisa el contrato**: `AGENTS.md`, agentes y comandos sin placeholders.
+6. **Verifica**: `docs-sync --check`, `check-secrets` y los tests.
+7. **Estrena el método**: `/opsx-propose "<descripción>"` → `/implementar` → `/revisar`.
 
 `/coordinar` y `/curar` llegan después; para empezar bastan esos tres comandos. Si no sabes qué toca, `/estado` te lo dice: cuando el cambio está revisado, recomienda directamente `/coordinar <cambio> <bloque>` (o `/implementar` si empieza por `[HARD]`), que abre el carril automáticamente y retira el del bloque anterior ya mergeado; al terminar, `/curar` y el archivo retiran el último carril mergeado. (`/preparar-carril` y `/cerrar-carril` quedan como comandos opcionales de mantenimiento.) La operación continua —documentos, scripts y curador— está en [Cómo se opera](operacion.html).
 
@@ -92,7 +93,7 @@ La v0.1 se construye y se prueba sobre **OpenCode**. No es una dependencia del m
 | **OpenCode** | Instalar: [opencode.ai/docs](https://opencode.ai/docs/) · Windows: binario standalone | Harness: subagentes, permisos y comandos. |
 | **Node.js 22+** | Instalar: [nodejs.org](https://nodejs.org/) (LTS 22) | Solo el harness y el CI: bootstrap, `docs-sync`, `worktree-deps`, plan y tests. El producto generado no lo necesita. |
 | **Bash** | Tener ya: Git Bash (incluido en Git for Windows) o `wsl --install` | Los agentes ejecutan ahí los gates. |
-| **Modelos de OpenCode** | Configurar: `/connect` en OpenCode · [providers](https://opencode.ai/docs/providers) | Los seis IDs de modelo del bootstrap deben existir en tu instalación. |
+| **Modelos de OpenCode** | Conectar con `/connect` en OpenCode (p. ej. **GitHub Copilot**, OpenRouter, Anthropic) y listar con `opencode models` · [providers](https://opencode.ai/docs/providers) | `bootstrap.mjs` filtra y valida los seis IDs contra `opencode models`. |
 
 | Harness | Estado en la v0.1 |
 |---|---|
@@ -121,7 +122,7 @@ Un adaptador traduce la misma fuente al formato de cada asistente. No se impleme
 | Descripción y stack | notas internas; Node + TypeScript |
 | Directorios de código | `src/` |
 | Comandos | build, test y formato |
-| Modelos por nivel | implementar y revisar `[HARD]`, NORMAL y `[FAST]` |
+| Modelos por nivel | implementar y revisar `[HARD]`, NORMAL y `[FAST]` (ej. `github-copilot/claude-sonnet-5.5#high`, filtrados y validados contra `opencode models`) |
 | Copias de revisión | `.review` |
 | Rama principal | `main` |
 
