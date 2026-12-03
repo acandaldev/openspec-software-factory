@@ -31,6 +31,8 @@ OpenSpec defines what must be true. The factory turns it into an executable plan
   <p class="story-loop"><span aria-hidden="true">↺</span> The curator turns the trace into a rule.</p>
 </div>
 
+> **Is it for me?** Yes, if you have recurring changes, CI and someone who reviews. No, if it is a one-afternoon script or there are no specs. [See the full filter](adopcion.html#is-it-for-me).
+
 <p class="section-kicker">Start here</p>
 <p class="section-title">From repo to first task</p>
 

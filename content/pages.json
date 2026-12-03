@@ -3,10 +3,32 @@
     "slug": "index",
     "nav": null,
     "description": {
-      "es": "De la especificación al commit: qué es la fábrica, cómo funciona una tarea y cómo empezar en 20 minutos.",
-      "en": "From specification to commit: what the factory is, how one task works and how to start in 20 minutes."
+      "es": "De la especificación al commit: qué es la fábrica, cómo funciona una tarea y cómo empezar en 30–45 minutos.",
+      "en": "From specification to commit: what the factory is, how one task works and how to start in 30–45 minutes."
     },
     "intro": "index",
+    "sources": [],
+    "redirects": []
+  },
+  {
+    "slug": "adopcion",
+    "nav": { "es": "Adoptar", "en": "Adopt" },
+    "description": {
+      "es": "¿Es para ti? Qué necesitas, cuánto cuesta, cómo se adopta en un proyecto y cómo verificar que controla de verdad.",
+      "en": "Is it for you? What you need, what it costs, how to adopt it in a project and how to verify it really controls."
+    },
+    "intro": "adopcion",
+    "sources": [],
+    "redirects": []
+  },
+  {
+    "slug": "ejemplo",
+    "nav": { "es": "Ejemplo", "en": "Example" },
+    "description": {
+      "es": "Un ejemplo rápido de cinco minutos y el caso completo de acme-notes: dos bloques, once tareas y el orden exacto de los comandos.",
+      "en": "A five-minute quick example and the full acme-notes case: two blocks, eleven tasks and the exact command order."
+    },
+    "intro": "ejemplo",
     "sources": [],
     "redirects": []
   },
@@ -14,27 +36,16 @@
     "slug": "metodo",
     "nav": { "es": "Método", "en": "Method" },
     "description": {
-      "es": "El problema, las cuatro piezas, los cuatro bucles, los agentes y los gates: la referencia completa del método.",
-      "en": "The problem, the four parts, the four loops, the agents and the gates: the complete reference of the method."
+      "es": "El problema, las cuatro piezas, los cuatro bucles, los agentes, los gates, la comparación con OpenSpec y el glosario: la referencia completa.",
+      "en": "The problem, the four parts, the four loops, the agents, the gates, the comparison with OpenSpec and the glossary: the complete reference."
     },
     "intro": "metodo",
-    "sources": ["problema", "arquitectura", "bucles", "agentes", "gates"],
-    "redirects": ["problema", "arquitectura", "bucles", "agentes", "gates"]
-  },
-  {
-    "slug": "ejemplo",
-    "nav": { "es": "Ejemplo", "en": "Example" },
-    "description": {
-      "es": "Un cambio completo de acme-notes: dos bloques, once tareas y el orden exacto de los comandos.",
-      "en": "A complete acme-notes change: two blocks, eleven tasks and the exact command order."
-    },
-    "intro": "ejemplo",
-    "sources": [],
-    "redirects": []
+    "sources": ["problema", "arquitectura", "bucles", "agentes", "gates", "comparativa", "glosario"],
+    "redirects": ["problema", "arquitectura", "bucles", "agentes", "gates", "comparativa"]
   },
   {
     "slug": "operacion",
-    "nav": null,
+    "nav": { "es": "Operación", "en": "Operation" },
     "description": {
       "es": "Documentos, scripts, curador y una capa wiki opcional: cómo se mantiene el método sin que se pudra.",
       "en": "Documents, scripts, curator and an optional wiki layer: how the method is kept from rotting."
@@ -42,17 +53,6 @@
     "intro": "operacion",
     "sources": ["documentos", "scripts", "curador", "wiki"],
     "redirects": ["documentos", "scripts", "curador", "wiki"]
-  },
-  {
-    "slug": "adopcion",
-    "nav": { "es": "Adoptar", "en": "Adopt" },
-    "description": {
-      "es": "Cómo se adopta en un proyecto, qué añade a OpenSpec y cómo verificar que controla de verdad.",
-      "en": "How to adopt it in a project, what it adds to OpenSpec and how to verify it really controls."
-    },
-    "intro": "adopcion",
-    "sources": ["comparativa"],
-    "redirects": ["comparativa"]
   },
   {
     "slug": "faq",

@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-If you do not know which command is next, run `/estado`. It runs `docs-sync --estado` and returns a fixed table per change, the change's command sequence and the next command. Each change's history lives in `openspec/changes/<change>/comandos.md`: what was proposed, executed, blocked or skipped.
+If you do not know which command is next, run `/estado`: it runs `docs-sync --estado` and returns a fixed table per change, the change's command sequence and the next command. Each change's history lives in `openspec/changes/<change>/comandos.md`: what was proposed, executed, blocked or skipped.
 
 ## Which command should I use?
 
@@ -30,30 +30,44 @@ The commands do not compete: each has a different scope.
 
 `/estado` runs `node scripts/docs-sync.mjs --estado` and shows its output **verbatim**. It does not interpret the state or execute the recommendation.
 
-| CAMBIO         | TAREAS | BLOQUE | CARRIL                | PR | CI | ESTADO | MOTIVO |
-|----------------|--------|--------|-----------------------|----|----|--------|--------|
-| `acme-billing` | 4/7    | 2      | `feat/acme-billing-2` | —  | —  | listo  | —      |
+| CAMBIO         | TAREAS | BLOQUE | CARRIL                | PR  | CI | ESTADO  | MOTIVO              |
+|----------------|--------|--------|-----------------------|-----|----|---------|---------------------|
+| `acme-billing` | 4/7    | 2      | `feat/acme-billing-2` | —   | —  | listo   | —                   |
+| `acme-notes`   | 6/6    | 1      | `feat/acme-notes-1`   | #42 | ✓  | mergear | mergea el bloque 1  |
 
 ```text
-COMANDO: /coordinar acme-billing 2
-MOTIVO: siguiente tarea lista del bloque 2
+COMANDO: —
+MOTIVO: mergea el bloque 1
 
-SECUENCIA acme-billing · 4/7
-[hecho]     /openspec-review acme-billing
-[hecho]     /coordinar acme-billing 1
-[hecho]     mergear bloque 1
-[siguiente] /coordinar acme-billing 2
-[pendiente] mergear bloque 2
-[pendiente] /opsx-archive acme-billing
+SECUENCIA acme-notes · 6/6
+[hecho]     /openspec-review acme-notes
+[hecho]     /coordinar acme-notes 1
+[siguiente] mergear bloque 1 (#42)
+[pendiente] /opsx-archive acme-notes
 ```
 
-`SECUENCIA` is drawn per plan block —artifact review, implementation and `mergear bloque N` of each block, plus archive— and keeps closed blocks: a block is `[hecho]` when all its tasks are done, its merge once it reaches `main`, and the review only when the `artefactos` row is `APROBADO`. `[siguiente]` highlights the recommended `COMANDO` or `mergear bloque N` when `ESTADO = mergear`; a complete change without `APROBADO` goes back to review instead of recommending archive. When an unmerged active worktree exists, it reads that worktree's `tasks.md` so progress stays accurate even when `/estado` runs from `main`. `MOTIVO` explains the recommendation (noting when the command will open a lane or retire a previous merged one). Git commands, lane plumbing, gates and the PR are run by the coordinator and do not appear; `comandos.md` is an audit trail and is not read.
+`SECUENCIA` is drawn per plan block —artifact review, implementation and `mergear bloque N` of each block, plus archive—. A block's implementation is `[hecho]` when all its tasks are done; `mergear bloque N`, when the merge has reached `main`; artifact review, when the `artefactos` row is `APROBADO`. `[siguiente]` highlights the recommended `COMANDO` or `mergear bloque N` when `ESTADO = mergear`.
 
-`ESTADO` has six fixed values for active changes: `completo`, `listo`, `mergear`, `aparcado`, `esperando` and `bloqueado`. `--historial` adds archived changes with `ESTADO = archivado` and an `ARCHIVADOS: N` line; if curation is pending, it shows `CURACIÓN: …`. A real failure (red CI or a dirty tree) leaves `ESTADO = bloqueado` and `COMANDO: —` with no `[siguiente]`; when a block is finished and clean waiting for your PR merge, it shows `ESTADO = mergear` and marks `[siguiente] mergear bloque N (#PR)`. A `completo` change recommends `/opsx-archive` (which retires any open merged lane): curation is enforced at archive time; verification is advisory and covered by review and CI. The table never uses the last `main` CI as if it were the lane's; without a PR, `CI` is `—`. PR and CI are read with `gh` (with a REST fallback to `gh run list` when a fine-grained PAT restricts GraphQL); without `gh`, those columns show `?` or `—`.
+`COMANDO: —` with `[siguiente] mergear bloque N` is intentional: the next step is not a harness command, it is a human action. Git commands, lane plumbing, gates and the PR are run by the coordinator and do not appear.
+
+`ESTADO` has six values for active changes:
+
+| State | What it means | What you do |
+|---|---|---|
+| `listo` | a task is ready or a lane is open | follow the recommendation |
+| `mergear` | block finished and clean, PR not merged | merge the PR |
+| `bloqueado` | red CI or dirty tree | fix the failure |
+| `esperando` | CI running | wait |
+| `aparcado` | no task ready | check dependencies or split |
+| `completo` | everything done and merged | archive |
+
+`--historial` adds archived changes with `ESTADO = archivado` and an `ARCHIVADOS: N` line; if curation is pending, it shows `CURACIÓN: …`. PR and CI are read with `gh`; without `gh`, those columns show `?` or `—`. The detail of the sequence, the worktree read and the REST fallback is in [How it runs](operacion.html#docs-sync).
 
 ## What about the block worktree?
 
-`/coordinar` and `/implementar` manage the worktree automatically through `scripts/worktree-deps.mjs open`: when `paralelo/<change>-<block>` does not exist yet, they fast-forward the main branch with `--ff-only`, automatically retire any previous merged and clean lane, verify a clean root and approved artifacts, link dependencies in strict mode, index with CodeGraph when installed, roll back on failure and move the session. At change closure, `/curar` and the step before `/opsx-archive` retire the final merged lane with `worktree-deps.mjs close <change>`. `/preparar-carril` and `/cerrar-carril` still exist as optional maintenance commands if you ever want to open or retire a lane manually. If the previous block's lane exists and is **not** merged into `main`, the state leaves `COMANDO: —` with `MOTIVO: mergea el bloque N`: first merge the previous block's PR and the next lane comes from updated `main`.
+`/coordinar` and `/implementar` manage the lane automatically: `worktree-deps.mjs open` fast-forwards `main` with `--ff-only`, retires previous merged and clean lanes, verifies a clean root and approved artifacts, links dependencies and moves the session. `/curar` and archiving retire the final merged lane with `close <change>`. If the previous block's lane exists and is **not** merged into `main`, the state leaves `COMANDO: —` with `MOTIVO: mergea el bloque N`: first merge the previous PR and the next lane comes from updated `main`.
+
+`/preparar-carril` and `/cerrar-carril` still exist as optional maintenance. The detail of `worktree-deps` is in [How it runs](operacion.html#worktree-deps).
 
 ## Is `/coordinar` always first?
 
@@ -71,7 +85,7 @@ No. That decision is not its own:
 
 If a coordinator could decide whether to review, it could skip the gate. That is why `/estado` recommends and `/coordinar` executes, but neither replaces the plan or the level.
 
-## The three usual confusions
+## The usual confusions
 
 ### `/implementar` vs `/coordinar`
 
@@ -81,13 +95,13 @@ If a coordinator could decide whether to review, it could skip the gate. That is
 
 `/revisar` looks at code and tests after implementation. `/openspec-review` looks at proposal, specs, design and tasks before coding or when closing the change. One checks the evidence; the other checks the contract.
 
-### Where do a review's `WARNING`s go?
-
-Into `tasks.md`, not into the conversation. `openspec-reviewer` closes with a findings table and the counters (`0 C · 7 W · 6 S`); the coordinator copies it to `## Hallazgos` with a disposition per row, taken from § Triage: `corregido`, `Ahora`, `Bloque N`, `Después` or `Fuera`. `APROBADO` requires no `CRITICAL` and no row left without a disposition: an `Ahora` is fixed before opening the lane, a `Bloque` becomes a task criterion, and `/curar` checks on archive that none is still open. The user is asked once per round, as a batch, only when the finding changes scope, touches the contract, the priority is unclear or the fix forces rework of already written work.
-
 ### `/curar` vs `/revisar`
 
 `/curar` does not review code: it reads the trace and proposes 0–3 rows for `docs/harness.md`. It does not change a rule without approval. `/revisar` issues a verdict on the implemented scope.
+
+## Where do a review's `WARNING`s go?
+
+Into `tasks.md`, not into the conversation. `openspec-reviewer` closes with a findings table and the counters (`0 C · 7 W · 6 S`); the coordinator copies it to `## Hallazgos` with a disposition per row, taken from § Triage: `corregido`, `Ahora`, `Bloque N`, `Después` or `Fuera`. `APROBADO` requires no `CRITICAL` and no row left without a disposition: an `Ahora` is fixed before opening the lane, a `Bloque` becomes a task criterion, and `/curar` checks on archive that none is still open. The user is asked once per round, as a batch, only when the finding changes scope, touches the contract, the priority is unclear or the fix forces rework of already written work.
 
 ## What if `/revisar` returns `CAMBIOS NECESARIOS`?
 

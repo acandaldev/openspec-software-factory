@@ -1,6 +1,6 @@
 # Preguntas frecuentes
 
-Si no sabes qué comando toca, ejecuta `/estado`. Ejecuta `docs-sync --estado` y te devuelve una tabla fija por cambio, la secuencia de comandos del cambio y el siguiente comando. El histórico de cada cambio está en `openspec/changes/<cambio>/comandos.md`: qué se propuso, qué se ejecutó, qué se bloqueó y qué se omitió.
+Si no sabes qué comando toca, ejecuta `/estado`: lanza `docs-sync --estado` y devuelve una tabla fija por cambio, la secuencia de comandos del cambio y el siguiente comando. El histórico de cada cambio está en `openspec/changes/<cambio>/comandos.md`: qué se propuso, qué se ejecutó, qué se bloqueó y qué se omitió.
 
 ## ¿Qué comando uso?
 
@@ -30,30 +30,44 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 
 `/estado` ejecuta `node scripts/docs-sync.mjs --estado` y muestra su salida **tal cual**. No interpreta el estado ni ejecuta la recomendación.
 
-| CAMBIO         | TAREAS | BLOQUE | CARRIL                | PR | CI | ESTADO | MOTIVO |
-|----------------|--------|--------|-----------------------|----|----|--------|--------|
-| `acme-billing` | 4/7    | 2      | `feat/acme-billing-2` | —  | —  | listo  | —      |
+| CAMBIO         | TAREAS | BLOQUE | CARRIL                | PR  | CI | ESTADO  | MOTIVO              |
+|----------------|--------|--------|-----------------------|-----|----|---------|---------------------|
+| `acme-billing` | 4/7    | 2      | `feat/acme-billing-2` | —   | —  | listo   | —                   |
+| `acme-notes`   | 6/6    | 1      | `feat/acme-notes-1`   | #42 | ✓  | mergear | mergea el bloque 1  |
 
 ```text
-COMANDO: /coordinar acme-billing 2
-MOTIVO: siguiente tarea lista del bloque 2
+COMANDO: —
+MOTIVO: mergea el bloque 1
 
-SECUENCIA acme-billing · 4/7
-[hecho]     /openspec-review acme-billing
-[hecho]     /coordinar acme-billing 1
-[hecho]     mergear bloque 1
-[siguiente] /coordinar acme-billing 2
-[pendiente] mergear bloque 2
-[pendiente] /opsx-archive acme-billing
+SECUENCIA acme-notes · 6/6
+[hecho]     /openspec-review acme-notes
+[hecho]     /coordinar acme-notes 1
+[siguiente] mergear bloque 1 (#42)
+[pendiente] /opsx-archive acme-notes
 ```
 
-`SECUENCIA` se dibuja por bloque del plan —revisión de artefactos, implementación y `mergear bloque N` de cada bloque, y archivo— y conserva los bloques cerrados: un bloque es `[hecho]` cuando lo están todas sus tareas, su merge al entrar en `main`, y la revisión solo cuando la fila `artefactos` está en `APROBADO`. `[siguiente]` marca el `COMANDO` recomendado o `mergear bloque N` cuando `ESTADO = mergear`; un cambio completo sin `APROBADO` vuelve a revisión en vez de recomendar el archivo. Si hay un worktree activo sin mergear, lee su `tasks.md` para reflejar el avance real incluso si lanzas `/estado` desde `main`. `MOTIVO` explica la recomendación (avisando si el comando abrirá un carril o retirará uno anterior ya mergeado). Los comandos de git, carril, gates y PR los ejecuta el coordinador y no aparecen; `comandos.md` es auditoría y no se lee.
+`SECUENCIA` se dibuja por bloque del plan —revisión de artefactos, implementación y `mergear bloque N` de cada bloque, y archivo—. La implementación de un bloque consta como `[hecho]` cuando todas sus tareas están hechas; `mergear bloque N`, cuando el merge ha entrado en `main`; la revisión de artefactos, cuando la fila `artefactos` está en `APROBADO`. `[siguiente]` marca el `COMANDO` recomendado o `mergear bloque N` cuando `ESTADO = mergear`.
 
-`ESTADO` tiene seis valores fijos para los cambios activos: `completo`, `listo`, `mergear`, `aparcado`, `esperando` y `bloqueado`. `--historial` añade los archivados con `ESTADO = archivado` y una línea `ARCHIVADOS: N`; si hay curación pendiente, muestra `CURACIÓN: …`. Un fallo real (CI rojo o árbol sucio) deja `ESTADO = bloqueado` y `COMANDO: —` sin marcar `[siguiente]`; cuando un bloque está terminado y limpio esperando tu merge de la PR, muestra `ESTADO = mergear` y marca `[siguiente] mergear bloque N (#PR)`. Un cambio `completo` recomienda `/opsx-archive` (que retira cualquier carril mergeado pendiente): la curación se exige al archivar; la verificación es advisory y queda cubierta por la revisión y el CI. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`. PR y CI se leen con `gh` (con *fallback* REST a `gh run list` si el token restringe GraphQL); sin `gh`, esas columnas muestran `?` o `—`.
+`COMANDO: —` con `[siguiente] mergear bloque N` es intencionado: el siguiente paso no es un comando del harness, es una acción humana. Los comandos de git, carril, gates y PR los ejecuta el coordinador y no aparecen.
+
+`ESTADO` tiene seis valores para los cambios activos:
+
+| Estado | Qué significa | Qué haces |
+|---|---|---|
+| `listo` | hay una tarea lista o un carril en curso | sigue la recomendación |
+| `mergear` | bloque terminado y limpio, PR sin mergear | mergea la PR |
+| `bloqueado` | CI rojo o árbol sucio | corrige el fallo |
+| `esperando` | CI en curso | espera |
+| `aparcado` | sin tarea lista | revisa dependencias o divide |
+| `completo` | todo hecho y mergeado | archiva |
+
+`--historial` añade los archivados con `ESTADO = archivado` y una línea `ARCHIVADOS: N`; si hay curación pendiente, muestra `CURACIÓN: …`. PR y CI se leen con `gh`; sin `gh`, esas columnas muestran `?` o `—`. El detalle de la secuencia, la lectura del worktree y el fallback REST está en [Cómo se opera](operacion.html#docs-sync).
 
 ## ¿Y el worktree del bloque?
 
-`/coordinar` e `/implementar` gestionan el worktree automáticamente con `scripts/worktree-deps.mjs open`: si el carril `paralelo/<cambio>-<bloque>` no existe, sincronizan la rama principal con `--ff-only`, retiran automáticamente cualquier carril anterior ya mergeado y limpio, comprueban raíz limpia y artefactos aprobados, enlazan dependencias en modo estricto, indexan con CodeGraph si está instalado, hacen rollback si algo falla y mueven la sesión. Al terminar el cambio, `/curar` y el paso previo a `/opsx-archive` retiran el último carril mergeado con `worktree-deps.mjs close <cambio>`. `/preparar-carril` y `/cerrar-carril` siguen existiendo como comandos opcionales de mantenimiento por si quieres abrir o retirar un carril manualmente. Si el carril del bloque anterior existe y **no** está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR del bloque anterior y el siguiente carril sale de `main` actualizado.
+`/coordinar` e `/implementar` gestionan el carril automáticamente: `worktree-deps.mjs open` sincroniza `main` con `--ff-only`, retira carriles anteriores ya mergeados y limpios, comprueba raíz limpia y artefactos aprobados, enlaza dependencias y mueve la sesión. `/curar` y el archivo retiran el último carril mergeado con `close <cambio>`. Si el carril del bloque anterior existe y **no** está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR anterior y el siguiente carril sale de `main` actualizado.
+
+`/preparar-carril` y `/cerrar-carril` siguen existiendo como mantenimiento opcional. El detalle de `worktree-deps` está en [Cómo se opera](operacion.html#worktree-deps).
 
 ## ¿`/coordinar` es siempre el primero?
 
@@ -71,7 +85,7 @@ No. La decisión no es suya:
 
 Si un coordinador pudiera decidir si revisar, podría saltarse el gate. Por eso `/estado` recomienda y `/coordinar` ejecuta, pero ninguno sustituye al plan ni al nivel.
 
-## Las tres confusiones típicas
+## Las confusiones típicas
 
 ### `/implementar` vs `/coordinar`
 
@@ -81,13 +95,13 @@ Si un coordinador pudiera decidir si revisar, podría saltarse el gate. Por eso 
 
 `/revisar` mira código y tests después de implementar. `/openspec-review` mira proposal, specs, design y tasks antes de codificar o al cerrar el cambio. Uno comprueba la evidencia; el otro, el contrato.
 
-### ¿Dónde quedan los `WARNING` de una revisión?
-
-En `tasks.md`, no en la conversación. `openspec-reviewer` cierra con una tabla de hallazgos y los contadores (`0 C · 7 W · 6 S`); el coordinador la copia a `## Hallazgos` con una disposición por fila, tomada de § Triaje: `corregido`, `Ahora`, `Bloque N`, `Después` o `Fuera`. `APROBADO` exige que no haya `CRITICAL` y que ninguna fila quede sin disposición: un `Ahora` se corrige antes de abrir carril, un `Bloque` entra como criterio de la tarea y `/curar` comprueba al archivar que no quede ninguno abierto. Se pregunta al usuario en bloque, una vez por ronda, solo si el hallazgo cambia alcance, toca contrato, la prioridad no está clara o el arreglo obliga a rehacer trabajo ya escrito.
-
 ### `/curar` vs `/revisar`
 
 `/curar` no revisa código: lee la traza y propone 0–3 filas para `docs/harness.md`. No cambia una regla sin aprobación. `/revisar` emite un veredicto sobre el alcance implementado.
+
+## ¿Dónde quedan los `WARNING` de una revisión?
+
+En `tasks.md`, no en la conversación. `openspec-reviewer` cierra con una tabla de hallazgos y los contadores (`0 C · 7 W · 6 S`); el coordinador la copia a `## Hallazgos` con una disposición por fila, tomada de § Triaje: `corregido`, `Ahora`, `Bloque N`, `Después` o `Fuera`. `APROBADO` exige que no haya `CRITICAL` y que ninguna fila quede sin disposición: un `Ahora` se corrige antes de abrir carril, un `Bloque` entra como criterio de la tarea y `/curar` comprueba al archivar que no quede ninguno abierto. Se pregunta al usuario en bloque, una vez por ronda, solo si el hallazgo cambia alcance, toca contrato, la prioridad no está clara o el arreglo obliga a rehacer trabajo ya escrito.
 
 ## ¿Qué hago si `/revisar` devuelve `CAMBIOS NECESARIOS`?
 

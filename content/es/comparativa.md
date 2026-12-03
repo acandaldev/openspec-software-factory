@@ -1,6 +1,6 @@
 # Qué añade la fábrica a OpenSpec
 
-OpenSpec ya resuelve la especificación: propuesta, requisitos, escenarios y tareas. La fábrica no compite con eso; lo ejecuta. Esta página separa lo que aporta cada capa, sin vender humo.
+OpenSpec ya resuelve la especificación: propuesta, requisitos, escenarios y tareas. La fábrica no compite con eso; lo ejecuta. Esta sección separa lo que aporta cada capa, sin vender humo.
 
 ## Comparación honesta
 

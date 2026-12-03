@@ -8,6 +8,8 @@ La tentación es automatizar con scripts. El método hace lo contrario: escribe 
 
 ## Los que sostienen el método
 
+<a id="docs-sync"></a>
+
 ### `docs-sync.mjs`
 
 Mantiene tres cosas en sincronía:
@@ -53,6 +55,8 @@ node scripts/check-secrets.mjs   # falla con el hallazgo y su línea
 ```
 
 La lista pública (`data/forbidden.json`) solo lleva ejemplos. Los términos del proyecto concreto se leen de `~/.config/openspec-software-factory/forbidden.json` (o de `OPENSPEC_FORBIDDEN_FILE`), fuera del repositorio: el gate no publica los datos que vigila.
+
+<a id="worktree-deps"></a>
 
 ### `worktree-deps.mjs`
 

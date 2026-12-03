@@ -1,27 +1,53 @@
-# Full example: acme-notes, from idea to archived change
+# Example: from idea to archived change
 
-> **In 30 seconds.** One `acme-notes` change in two blocks and eleven tasks: `/opsx-propose` → `/openspec-review` → `/implementar`/`/coordinar` → `/revisar` → `/curar` → `/opsx-archive`. Here you see the exact order, what each step leaves behind and why.
+> **In 30 seconds.** The full `acme-notes` case: two blocks and eleven tasks, from `/opsx-propose` to `/opsx-archive`. If you only want to see the loop, start with the [quick example](#quick-example-5-minutes).
 
 > This walkthrough assumes you already created the repository from the template and ran `node bootstrap.mjs`. If you have not, start with [How to adopt it](adopcion.html).
+
+## Quick example (5 minutes)
+
+A minimal change, `greetings`: one block and three tasks. It is the same loop as the full case, without the ceremony.
+
+```md
+## 1. Greet by name
+> Entrega: end-to-end personalized greeting · Dominios: api, ui
+
+- [ ] 1.1 [HARD] GET /hello?name= endpoint
+- [ ] 1.2 NORMAL Validation and 400 error
+- [ ] 1.3 [FAST] Form in the UI
+```
+
+```text
+/opsx-propose "greetings by name"
+/openspec-review greetings
+/implementar greetings 1.1
+/revisar greetings 1.1
+/coordinar greetings 1
+# open the PR, wait for CI and merge
+/curar greetings 1
+/openspec-review greetings
+/opsx-verify greetings
+/opsx-sync greetings
+/opsx-archive greetings
+```
+
+What each step leaves behind:
+
+- `/opsx-propose` creates proposal, spec, design and `tasks.md`; the change is called `greetings`.
+- `/openspec-review` approves the contract or leaves the findings with their disposition.
+- `/implementar` and `/revisar` close `1.1` with its commit and verdict.
+- `/coordinar` chains `1.2` and `1.3`, reviews the block and stops before the PR.
+- The merge closes the block; `/curar` proposes rules and closure (`/openspec-review`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive`) archives the change.
+
+> The full example, with two blocks and eleven tasks, follows below. The terms —change, block, lane, task, level, gate, mutation— are in the [glossary](metodo.html#glossary).
+
+## The full case: acme-notes
 
 `acme-notes` is a small notes app: an API, a UI and a two-person team. It is not a real case; it is an imaginary project to show the full sequence without domain noise.
 
 > The commands in this walkthrough are those of the OpenCode adapter for v0.1. The method —spec, gates and trace— is the same with another harness.
 
 The change is called `notes`. It has **two blocks** and **eleven tasks**. A block is a phase that can be integrated on its own; a task is a small piece with its own commit. The example shows when each command is called and what each step leaves behind before moving on; the deploy is decided when the lane closes.
-
-## The pieces you will see
-
-| Piece | What it is | In this example |
-|---|---|---|
-| **Change** | The whole job, with its proposal, specs, design and tasks. | `notes` |
-| **Block** | A deliverable phase. It ends in a branch and a PR. | 1 and 2 |
-| **Task** | An observable step inside the block. | `1.1`, `1.2`… |
-| **Level** | The difficulty and risk of the task. | `[HARD]`, `NORMAL`, `[FAST]` |
-| **Worktree** | A separate working copy so the block does not mix with `main`. | `paralelo/notes-1` |
-| **Brief** | The closed instruction the coordinator hands to the implementer. | Change, task, level, model and criterion |
-| **Gates** | The checks that must pass before committing. | Build, tests, format and spec |
-| **Mutation** | Deliberately breaking the code to check that the test fails. | Two per task in `[HARD]`; one per block for the rest |
 
 ## The plan is written before coding
 
@@ -56,27 +82,7 @@ Levels decide the model, the batch size and when the review happens; the canonic
 
 Blocks and levels are **written during planning**, normally with `/opsx-propose` and human review. The coordinator does not invent them: it reads the requested block and copies the task level. If a label is missing, the task is treated as `NORMAL`.
 
-## The full chronology
-
-This is the command sequence for the example, from start to finish:
-
-| # | Moment | Command | What happens |
-|---|---|---|---|
-| 1 | Plan | `/opsx-propose "a notes app with tags, search and archive"` | Proposal, spec, design and `tasks.md` are born; the change is called `notes`. |
-| 2 | Review the contract | `/openspec-review notes` | The plan pieces are checked for coherence and the findings stay in `tasks.md` with their disposition. |
-| 3 | Block 1, `[HARD]` task | `/implementar notes 1.1` | The first task is implemented and committed. |
-| 4 | Review `1.1` | `/revisar notes 1.1` | An independent reviewer issues the verdict for that task. |
-| 5 | Rest of block 1 | `/coordinar notes 1` | `1.2` to `1.6` run, with the block review, and stop before the PR. |
-| 6 | Close block 1 | Open the PR and merge | Green CI and merge; the deploy waits for the lane close. |
-| 7 | Curate block 1 | `/curar notes 1` | The block trace is turned into harness improvements. |
-| 8 | Block 2, `[HARD]` task | `/implementar notes 2.1` | Editing without losing changes is implemented. |
-| 9 | Review `2.1` | `/revisar notes 2.1` | Verdict for the data task. |
-| 10 | Rest of block 2 | `/coordinar notes 2` | `2.2` to `2.5` run and stop before the PR. |
-| 11 | Close block 2 and the lane | Open the PR, merge and launch the lane deploy | Green CI, merge and a single deploy at lane close. |
-| 12 | Curate block 2 | `/curar notes 2` | Final harness batch for the change. |
-| 13 | Close the change | `/openspec-review`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | Review, verify, sync specs and archive. |
-
-**Lane opening and retirement are automatic**: when block 1 starts with `/implementar` or `/coordinar`, it runs `worktree-deps.mjs open notes 1` (creates `paralelo/notes-1`, links dependencies with `--strict`, indexes with CodeGraph when active and rolls back on failure). When block 2 starts after block 1 is merged, `worktree-deps.mjs open notes 2` fast-forwards `main`, automatically retires the merged `paralelo/notes-1` lane and opens `paralelo/notes-2`. At change closure, `/curar` and archiving retire the final lane with `worktree-deps.mjs close notes`. (`/preparar-carril` and `/cerrar-carril` exist as optional maintenance commands if you ever want to open or retire a lane separately.)
+> **Lane opening and retirement.** When block 1 starts with `/implementar` or `/coordinar`, it runs `worktree-deps.mjs open notes 1` (creates `paralelo/notes-1`, links dependencies with `--strict`, indexes with CodeGraph when active and rolls back on failure). When block 2 starts after block 1 is merged, `worktree-deps.mjs open notes 2` fast-forwards `main`, automatically retires the merged `paralelo/notes-1` lane and opens `paralelo/notes-2`. At change closure, `/curar` and archiving retire the final lane with `worktree-deps.mjs close notes`. (`/preparar-carril` and `/cerrar-carril` exist as optional maintenance commands if you ever want to open or retire a lane separately.)
 
 ## Step by step
 
@@ -206,20 +212,3 @@ That is curation: not patching the symptom, closing the gap that made it possibl
 - **Do not merge with red CI** or with a pending review.
 - **Do not fix a finding by weakening the test** or changing the rule so the verdict passes.
 - **Do not mix two blocks in the same PR**: each block has its branch; the deploy is a lane window.
-
-## Minimal glossary
-
-| Term | What it means |
-|---|---|
-| **Change** | The whole job that starts as a proposal and ends archived. |
-| **Block** | A deliverable phase of the change. It integrates on its own and ends in a PR; the deploy belongs to the lane. |
-| **Task** | A small, observable step inside a block. |
-| **Level** | `[HARD]`, `NORMAL` or `[FAST]`; it decides model, batch size and review cadence. |
-| **Brief** | The closed instruction the implementer receives. |
-| **Worktree** | A separate working copy for the block, without touching `main`. |
-| **Gate** | A mandatory check: build, tests, format or spec. |
-| **Mutation** | Deliberately breaking the code to verify that the test catches the failure. |
-| **Verdict** | The reviewer's decision: `APROBADO` or `CAMBIOS NECESARIOS`. |
-| **Delta** | The fix of a task after a verdict with findings. |
-| **Trace** | The record of what was done, with which agent, cost and result. |
-| **Curator** | The role that turns the trace into proposals to improve the harness. |

@@ -1,27 +1,53 @@
-# Ejemplo completo: acme-notes, de la idea al cambio archivado
+# Ejemplo: de la idea al cambio archivado
 
-> **En 30 segundos.** Un cambio de `acme-notes` en dos bloques y once tareas: `/opsx-propose` → `/openspec-review` → `/implementar`/`/coordinar` → `/revisar` → `/curar` → `/opsx-archive`. Aquí ves el orden exacto, qué deja cada paso y por qué.
+> **En 30 segundos.** El caso completo de `acme-notes`: dos bloques y once tareas, de `/opsx-propose` a `/opsx-archive`. Si solo quieres ver el bucle, empieza por el [ejemplo rápido](#ejemplo-rapido-5-minutos).
 
 > Este recorrido asume que ya creaste el repositorio desde el template y ejecutaste `node bootstrap.mjs`. Si todavía no lo has hecho, empieza por [Cómo se adopta](adopcion.html).
+
+## Ejemplo rápido (5 minutos)
+
+Un cambio mínimo, `saludos`: un bloque y tres tareas. Es el mismo bucle que el caso completo, sin ceremonia.
+
+```md
+## 1. Saludar por nombre
+> Entrega: saludo personalizado de extremo a extremo · Dominios: api, ui
+
+- [ ] 1.1 [HARD] Endpoint GET /hello?name=
+- [ ] 1.2 NORMAL Validación y error 400
+- [ ] 1.3 [FAST] Formulario en la interfaz
+```
+
+```text
+/opsx-propose "saludos por nombre"
+/openspec-review saludos
+/implementar saludos 1.1
+/revisar saludos 1.1
+/coordinar saludos 1
+# abre la PR, espera el CI y mergea
+/curar saludos 1
+/openspec-review saludos
+/opsx-verify saludos
+/opsx-sync saludos
+/opsx-archive saludos
+```
+
+Qué deja cada paso:
+
+- `/opsx-propose` crea proposal, spec, design y `tasks.md`; el cambio se llama `saludos`.
+- `/openspec-review` aprueba el contrato o deja los hallazgos con su disposición.
+- `/implementar` y `/revisar` cierran `1.1` con su commit y su veredicto.
+- `/coordinar` encadena `1.2` y `1.3`, revisa el bloque y para antes de la PR.
+- El merge cierra el bloque; `/curar` propone reglas y el cierre (`/openspec-review`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive`) archiva el cambio.
+
+> El ejemplo completo, con dos bloques y once tareas, sigue debajo. Los términos —cambio, bloque, carril, tarea, nivel, gate, mutación— están en el [glosario](metodo.html#glosario).
+
+## El caso completo: acme-notes
 
 `acme-notes` es una aplicación pequeña de notas: una API, una interfaz y un equipo de dos personas. No es un caso real; es un proyecto imaginario para ver la secuencia completa sin ruido de dominio.
 
 > Los comandos de este recorrido son los del adaptador OpenCode de la v0.1. El método —spec, gates y traza— es el mismo con otro harness.
 
 El cambio se llama `notas`. Tiene **dos bloques** y **once tareas**. Un bloque es una fase que se puede integrar sola; una tarea es un trozo pequeño con su propio commit. El ejemplo enseña cuándo se llama a cada comando y qué deja cada paso antes de pasar al siguiente; el deploy se decide al cerrar el carril.
-
-## Las piezas que vas a ver
-
-| Pieza | Qué es | En este ejemplo |
-|---|---|---|
-| **Cambio** | El trabajo completo, con su propuesta, specs, diseño y tareas. | `notas` |
-| **Bloque** | Una fase entregable. Termina en una rama y una PR. | 1 y 2 |
-| **Tarea** | Un paso observable dentro del bloque. | `1.1`, `1.2`… |
-| **Nivel** | La dificultad y el riesgo de la tarea. | `[HARD]`, `NORMAL`, `[FAST]` |
-| **Worktree** | Una copia de trabajo aparte para no mezclar el bloque con `main`. | `paralelo/notas-1` |
-| **Brief** | La instrucción cerrada que el coordinador pasa al implementer. | Cambio, tarea, nivel, modelo y criterio |
-| **Gates** | Las comprobaciones que deben pasar antes de commitear. | Build, tests, formato y spec |
-| **Mutación** | Romper el código a propósito para comprobar que el test falla. | Dos por tarea en `[HARD]`; una por bloque en el resto |
 
 ## El plan se escribe antes de programar
 
@@ -56,27 +82,7 @@ Los niveles deciden el modelo, el tamaño del lote y cuándo se revisa; la tabla
 
 Los bloques y los niveles **los escribe la planificación**, normalmente con `/opsx-propose` y revisión humana. El coordinador no los inventa: lee el bloque que se le pide y copia el nivel de la tarea. Si una etiqueta falta, la tarea se trata como `NORMAL`.
 
-## La cronología completa
-
-Esta es la secuencia de comandos del ejemplo, de principio a fin:
-
-| # | Momento | Comando | Qué ocurre |
-|---|---|---|---|
-| 1 | Planificar | `/opsx-propose "una app de notas con etiquetas, búsqueda y archivo"` | Nacen proposal, spec, design y `tasks.md`; el cambio se llama `notas`. |
-| 2 | Revisar el contrato | `/openspec-review notas` | Se comprueba que las piezas del plan cuentan lo mismo y los hallazgos quedan en `tasks.md` con su disposición. |
-| 3 | Bloque 1, tarea `[HARD]` | `/implementar notas 1.1` | Se implementa y se commitea la primera tarea. |
-| 4 | Revisar `1.1` | `/revisar notas 1.1` | Un revisor independiente da el veredicto de esa tarea. |
-| 5 | Resto del bloque 1 | `/coordinar notas 1` | Se ejecutan `1.2` a `1.6`, con la revisión del bloque, y se para antes de la PR. |
-| 6 | Cerrar el bloque 1 | Abrir la PR y mergear | CI verde y merge; el deploy espera al cierre del carril. |
-| 7 | Curar el bloque 1 | `/curar notas 1` | Se propone mejorar el harness con la traza del bloque. |
-| 8 | Bloque 2, tarea `[HARD]` | `/implementar notas 2.1` | Se implementa la edición sin perder cambios. |
-| 9 | Revisar `2.1` | `/revisar notas 2.1` | Veredicto de la tarea de datos. |
-| 10 | Resto del bloque 2 | `/coordinar notas 2` | Se ejecutan `2.2` a `2.5` y se para antes de la PR. |
-| 11 | Cerrar el bloque 2 y el carril | Abrir la PR, mergear y lanzar el deploy del carril | CI verde, merge y un único deploy al cerrar el carril. |
-| 12 | Curar el bloque 2 | `/curar notas 2` | Última tanda de mejoras del harness del cambio. |
-| 13 | Cerrar el cambio | `/openspec-review`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | Se revisa, se verifica, se sincronizan las specs y se archiva. |
-
-**La apertura y retirada de carriles es automática**: al arrancar el bloque 1 con `/implementar` o `/coordinar`, se ejecuta `worktree-deps.mjs open notas 1` (crea `paralelo/notas-1`, enlaza dependencias con `--strict`, indexa con CodeGraph si está activo y hace rollback si falla). Al empezar el bloque 2 tras mergear el bloque 1, `worktree-deps.mjs open notas 2` sincroniza `main` con `--ff-only`, retira automáticamente el carril mergeado `paralelo/notas-1` y abre `paralelo/notas-2`. Al cerrar el cambio, `/curar` y el archivo retiran el último carril con `worktree-deps.mjs close notas`. (`/preparar-carril` y `/cerrar-carril` existen como comandos opcionales de mantenimiento si quieres abrir o retirar un carril por separado.)
+> **Apertura y retirada de carriles.** Al arrancar el bloque 1 con `/implementar` o `/coordinar`, se ejecuta `worktree-deps.mjs open notas 1` (crea `paralelo/notas-1`, enlaza dependencias con `--strict`, indexa con CodeGraph si está activo y hace rollback si falla). Al empezar el bloque 2 tras mergear el bloque 1, `worktree-deps.mjs open notas 2` sincroniza `main` con `--ff-only`, retira automáticamente el carril mergeado `paralelo/notas-1` y abre `paralelo/notas-2`. Al cerrar el cambio, `/curar` y el archivo retiran el último carril con `worktree-deps.mjs close notas`. (`/preparar-carril` y `/cerrar-carril` existen como comandos opcionales de mantenimiento si quieres abrir o retirar un carril por separado.)
 
 ## Paso a paso
 
@@ -206,20 +212,3 @@ Eso es curar: no parchear el síntoma, cerrar el hueco que lo hizo posible.
 - **No mergear con el CI en rojo** ni con la revisión pendiente.
 - **No arreglar un hallazgo debilitando el test** o cambiando la regla para que el veredicto pase.
 - **No mezclar dos bloques en la misma PR**: cada bloque tiene su rama; el despliegue es una ventana de carril.
-
-## Glosario mínimo
-
-| Término | Qué significa |
-|---|---|
-| **Cambio** | El trabajo completo que empieza en una propuesta y termina archivado. |
-| **Bloque** | Una fase entregable del cambio. Se integra sola y termina en una PR; el deploy es del carril. |
-| **Tarea** | Un paso pequeño y observable dentro de un bloque. |
-| **Nivel** | `[HARD]`, `NORMAL` o `[FAST]`; decide modelo, tamaño del lote y cadencia de revisión. |
-| **Brief** | La instrucción cerrada que recibe el implementer. |
-| **Worktree** | Una copia de trabajo separada para el bloque, sin tocar `main`. |
-| **Gate** | Una comprobación obligatoria: build, tests, formato o spec. |
-| **Mutación** | Romper el código a propósito para verificar que el test detecta el fallo. |
-| **Veredicto** | La decisión del reviewer: `APROBADO` o `CAMBIOS NECESARIOS`. |
-| **Delta** | La corrección de una tarea después de un veredicto con hallazgos. |
-| **Traza** | El registro de qué se hizo, con qué agente, coste y resultado. |
-| **Curador** | El rol que convierte la traza en propuestas para mejorar el harness. |

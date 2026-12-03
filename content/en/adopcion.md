@@ -4,9 +4,44 @@
 
 Adoption consists in creating the project from the template, configuring it with a few values and verifying it. It is not a platform install: it is a repository with rules and gates.
 
-<a id="un-ejemplo-completo-acme-notes"></a>
+<!-- TOC -->
 
-> The full walkthrough, with two blocks and eleven tasks, has its own page: [Full example](ejemplo.html). This page stays focused on adoption.
+## Is it for me?
+
+The method is not a shortcut to write faster: it is a way to execute specifications with evidence. It is worth it when the work is recurring and there is someone willing to review.
+
+**Yes, if…**
+
+- you have recurring changes and a contract to maintain, not a one-afternoon script;
+- you use agents to implement and want to know what they did, with which model and at what cost;
+- you have CI and tests, or you are willing to set them up;
+- there is a person who really reviews and can stop a PR;
+- you need a trace: what was decided, what broke and why.
+
+**No, if…**
+
+- the work is a one-afternoon script or a prototype without specs;
+- there are no tests or CI and you are not going to invest in them;
+- nobody will review: the method without a gate is decoration;
+- you want an agent to write alone and without a contract;
+- you cannot maintain the harness: rules and scripts rot too.
+
+> If in doubt, look at the [quick example](ejemplo.html#quick-example-5-minutes) and decide afterwards. Setting up the harness is not irreversible; using it without discipline is expensive.
+
+If a term does not click, the [glossary](metodo.html#glossary) defines it in one line.
+
+## What it costs
+
+| Cost | What it means |
+|---|---|
+| **Time** | 15–30 minutes to set up the harness and 15 for the first change; the rest depends on the product. |
+| **Tokens** | Every task goes through implementer and reviewer; cost grows with the number of tasks, not with repository size. |
+| **Discipline** | Mandatory review, mutations, gates and one owner per block. If you will not respect them, do not adopt it. |
+| **Maintenance** | The harness is updated by hand on every release; the curator proposes rules and the human approves. |
+
+## Minimal route
+
+This route sets up the OpenCode adapter for v0.1; installation details are in [Requirements](#requirements). Setting up the harness takes 15–30 minutes; the first change, another 15.
 
 <svg class="diagram" viewBox="0 20 760 90" role="img" aria-label="Six steps to set up and start the method">
   <line x1="50" y1="50" x2="710" y2="50" stroke="#22303a" stroke-width="2"/>
@@ -55,12 +90,6 @@ Adoption consists in creating the project from the template, configuring it with
   </g>
 </svg>
 
-<!-- TOC -->
-
-## Minimal route
-
-This route sets up the OpenCode adapter for v0.1. Setting up the harness takes 20–30 minutes; the first change, another 15.
-
 1. **Create the repository** from the template.
 2. **Initialize OpenSpec** if the project does not use it yet (`openspec init`).
 3. **Connect your models in OpenCode**: open `opencode`, run `/connect` (e.g. **GitHub Copilot** subscription without API keys, OpenRouter or Anthropic) and check with `opencode models`.
@@ -69,7 +98,17 @@ This route sets up the OpenCode adapter for v0.1. Setting up the harness takes 2
 6. **Verify**: `docs-sync --check`, `check-secrets` and the tests.
 7. **Start the method**: `/opsx-propose "<description>"` → `/implementar` → `/revisar`.
 
-`/coordinar` and `/curar` come later; those three commands are enough to start. If you do not know what is next, `/estado` tells you: once the change is reviewed, it recommends `/coordinar <change> <block>` directly (or `/implementar` if the first task is `[HARD]`), which opens the lane automatically and retires the previous merged block; on closure, `/curar` and archiving retire the last merged lane. (`/preparar-carril` and `/cerrar-carril` remain as optional maintenance commands.) Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html).
+`/coordinar` and `/curar` come later; those three commands are enough to start. If you do not know what is next, `/estado` tells you: once the change is reviewed, it recommends `/coordinar <change> <block>` directly (or `/implementar` if the first task is `[HARD]`), which opens the lane automatically and retires the previous merged block; on closure, `/curar` and archiving retire the last merged lane. (`/preparar-carril` and `/cerrar-carril` remain as optional maintenance commands.) Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html). To see what it adds to OpenSpec, [see the comparison](metodo.html#what-the-factory-adds-to-openspec).
+
+## Multiple users
+
+The template is team-ready by convention, not by infrastructure:
+
+- **One owner per block.** The lane and the PR have an owner; two people do not share the same worktree.
+- **Independent changes in parallel.** Each change has its lane and its PR; blocks of the same change integrate in series, one PR per block.
+- **Declared collisions, not guessed ones.** Each block declares `> Entrega: … · Dominios: …`; the coordinator checks the domain before opening the lane.
+- **No claims or merge queue.** Coordination is the plan, the lane and the PR; there is no server handing out work.
+- **Same block, same lane.** If two people work on the same block, they split tasks or serialize; two lanes are not opened for the same block.
 
 ## Requirements
 
@@ -134,6 +173,14 @@ Bootstrap asks for those values once and writes them to `harness.config.json` an
 - Personal diagnostic tools.
 - Credentials, domains and concrete paths.
 - The decision history: each project writes its own.
+
+## Updating the template
+
+The site and the template are versioned separately. `data/template.json` fixes the version this website documents; `npm run check:template` fails if the published manifest and the local copy diverge.
+
+Updating is not an automatic merge: each release is compared and ported by hand. Review `docs/harness.md` (which rule changed and why), `AGENTS.md`, the commands under `.opencode/` and the scripts; then run `docs-sync --check`, `check-secrets` and the tests. If the change touches the contract, update `template.json` and the website version too.
+
+The detail is in the template [README](https://github.com/acandaldev/openspec-software-factory-template#actualizar-el-template).
 
 ## How to know it works
 

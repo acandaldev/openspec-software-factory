@@ -1,6 +1,6 @@
 # What the factory adds to OpenSpec
 
-OpenSpec already solves specification: proposal, requirements, scenarios and tasks. The factory does not compete with that; it executes it. This page separates what each layer contributes, without hype.
+OpenSpec already solves specification: proposal, requirements, scenarios and tasks. The factory does not compete with that; it executes it. This section separates what each layer contributes, without hype.
 
 ## Honest comparison
 

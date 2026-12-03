@@ -4,9 +4,44 @@
 
 La adopción consiste en crear el proyecto desde el template, configurarlo con unos pocos datos y verificarlo. No es una instalación de plataforma: es un repositorio con reglas y gates.
 
-<a id="un-ejemplo-completo-acme-notes"></a>
+<!-- TOC -->
 
-> El recorrido completo, con dos bloques y once tareas, tiene su propia página: [Ejemplo completo](ejemplo.html). Esta página se queda con la adopción.
+## ¿Es para mí?
+
+El método no es un atajo para escribir más rápido: es una forma de ejecutar especificaciones con evidencia. Merece la pena si el trabajo es recurrente y hay alguien dispuesto a revisar.
+
+**Sí, si…**
+
+- tienes cambios recurrentes y un contrato que mantener, no un script de una tarde;
+- usas agentes para implementar y quieres saber qué hicieron, con qué modelo y a qué coste;
+- tienes CI y tests, o estás dispuesto a montarlos;
+- hay una persona que revisa de verdad y puede parar una PR;
+- necesitas traza: qué se decidió, qué se rompió y por qué.
+
+**No, si…**
+
+- el trabajo es un script de una tarde o un prototipo sin specs;
+- no hay tests ni CI y no vas a invertir en ellos;
+- nadie va a revisar: el método sin gate es decoración;
+- buscas que un agente escriba solo y sin contrato;
+- no puedes mantener el harness: las reglas y los scripts también se pudren.
+
+> Si dudas, mira el [ejemplo rápido](ejemplo.html#ejemplo-rapido-5-minutos) y decide después. Montar el harness no es irreversible; usarlo sin disciplina, sí es caro.
+
+Si un término no te cuadra, el [glosario](metodo.html#glosario) lo define en una línea.
+
+## Cuánto cuesta
+
+| Coste | Qué significa |
+|---|---|
+| **Tiempo** | 15–30 minutos para montar el harness y 15 para el primer cambio; el resto depende del producto. |
+| **Tokens** | Cada tarea pasa por implementer y reviewer; el coste crece con el número de tareas, no con el tamaño del repositorio. |
+| **Disciplina** | Revisión obligatoria, mutaciones, gates y un dueño por bloque. Si no vas a respetarlos, no lo adoptes. |
+| **Mantenimiento** | El harness se actualiza a mano en cada release; el curador propone reglas y el humano aprueba. |
+
+## Ruta mínima
+
+Esta ruta monta el adaptador OpenCode de la v0.1; los detalles de instalación están en [Requisitos](#requisitos). Montar el harness lleva 15–30 minutos; el primer cambio, otros 15.
 
 <svg class="diagram" viewBox="0 20 760 90" role="img" aria-label="Seis pasos para montar y estrenar el método">
   <line x1="50" y1="50" x2="710" y2="50" stroke="#22303a" stroke-width="2"/>
@@ -55,12 +90,6 @@ La adopción consiste en crear el proyecto desde el template, configurarlo con u
   </g>
 </svg>
 
-<!-- TOC -->
-
-## Ruta mínima
-
-Esta ruta monta el adaptador OpenCode de la v0.1. Montar el harness lleva 20–30 minutos; el primer cambio, otros 15.
-
 1. **Crea el repositorio** desde el template.
 2. **Inicializa OpenSpec** si el proyecto aún no lo tiene (`openspec init`).
 3. **Conecta tus modelos en OpenCode**: abre `opencode`, ejecuta `/connect` (p. ej. suscripción de **GitHub Copilot** sin API keys, OpenRouter o Anthropic) y verifica con `opencode models`.
@@ -69,7 +98,17 @@ Esta ruta monta el adaptador OpenCode de la v0.1. Montar el harness lleva 20–3
 6. **Verifica**: `docs-sync --check`, `check-secrets` y los tests.
 7. **Estrena el método**: `/opsx-propose "<descripción>"` → `/implementar` → `/revisar`.
 
-`/coordinar` y `/curar` llegan después; para empezar bastan esos tres comandos. Si no sabes qué toca, `/estado` te lo dice: cuando el cambio está revisado, recomienda directamente `/coordinar <cambio> <bloque>` (o `/implementar` si empieza por `[HARD]`), que abre el carril automáticamente y retira el del bloque anterior ya mergeado; al terminar, `/curar` y el archivo retiran el último carril mergeado. (`/preparar-carril` y `/cerrar-carril` quedan como comandos opcionales de mantenimiento.) La operación continua —documentos, scripts y curador— está en [Cómo se opera](operacion.html).
+`/coordinar` y `/curar` llegan después; para empezar bastan esos tres comandos. Si no sabes qué toca, `/estado` te lo dice: cuando el cambio está revisado, recomienda directamente `/coordinar <cambio> <bloque>` (o `/implementar` si empieza por `[HARD]`), que abre el carril automáticamente y retira el del bloque anterior ya mergeado; al terminar, `/curar` y el archivo retiran el último carril mergeado. (`/preparar-carril` y `/cerrar-carril` quedan como comandos opcionales de mantenimiento.) La operación continua —documentos, scripts y curador— está en [Cómo se opera](operacion.html). Si quieres saber qué añade a OpenSpec, [ver la comparación](metodo.html#que-anade-la-fabrica-a-openspec).
+
+## Varios usuarios
+
+El template es team-ready por convención, no por infraestructura:
+
+- **Un dueño por bloque.** El carril y la PR tienen un responsable; dos personas no comparten el mismo worktree.
+- **Cambios independientes en paralelo.** Cada cambio tiene su carril y su PR; los bloques de un mismo cambio se integran en serie, uno por PR.
+- **Colisión declarada, no adivinada.** Cada bloque declara `> Entrega: … · Dominios: …`; el coordinador comprueba el dominio antes de abrir el carril.
+- **Sin claims ni merge queue.** La coordinación es el plan, el carril y la PR; no hay un servidor que reparta trabajo.
+- **Mismo bloque, mismo carril.** Si dos personas trabajan en el mismo bloque, se reparten tareas o se serializa; no se abren dos carriles para el mismo bloque.
 
 ## Requisitos
 
@@ -134,6 +173,14 @@ El bootstrap pide esos datos una sola vez y los escribe en `harness.config.json`
 - Las herramientas de diagnóstico personal.
 - Las credenciales, los dominios y las rutas concretas.
 - La historia de decisiones: cada proyecto escribe la suya.
+
+## Actualizar el template
+
+El sitio y el template se versionan por separado. `data/template.json` fija la versión que documenta esta web; `npm run check:template` falla si el manifiesto publicado y la copia local no coinciden.
+
+Actualizar no es un merge automático: cada release se compara y se porta a mano. Revisa `docs/harness.md` (qué regla cambió y por qué), `AGENTS.md`, los comandos de `.opencode/` y los scripts; después ejecuta `docs-sync --check`, `check-secrets` y los tests. Si el cambio toca el contrato, actualiza también `template.json` y la versión de la web.
+
+El detalle está en el [README del template](https://github.com/acandaldev/openspec-software-factory-template#actualizar-el-template).
 
 ## Cómo saber que está bien
 

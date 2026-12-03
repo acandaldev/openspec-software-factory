@@ -242,7 +242,7 @@ ${pageBadge}${mainBody}
   ${desktopToc}
 </div>
 <footer>
-  <p>MIT · <a href="${TEMPLATE.repository}">GitHub</a> · ${lang === "es" ? "Documentación viva del método" : "Living documentation of the method"}</p>
+  <p>MIT · <a href="${TEMPLATE.repository}">GitHub</a> · <a href="metodo.html#${lang === "es" ? "glosario" : "glossary"}">${lang === "es" ? "Glosario" : "Glossary"}</a> · ${lang === "es" ? "Documentación viva del método" : "Living documentation of the method"}</p>
 </footer>
 <script src="../assets/vendor/gsap.min.js" defer></script>
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>

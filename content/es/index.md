@@ -31,6 +31,8 @@ OpenSpec define qué debe ser verdad. La fábrica lo convierte en un plan ejecut
   <p class="story-loop"><span aria-hidden="true">↺</span> El curador convierte la traza en regla.</p>
 </div>
 
+> **¿Es para mí?** Sí, si tienes cambios recurrentes, CI y alguien que revise. No, si es un script de una tarde o no hay specs. [Ver el filtro completo](adopcion.html#es-para-mi).
+
 <p class="section-kicker">Empieza aquí</p>
 <p class="section-title">Del repo a la primera tarea</p>
 
