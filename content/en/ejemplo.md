@@ -31,6 +31,7 @@ The `tasks.md` for the example looks like this:
 
 ```md
 ## 1. Create and list notes
+> Entrega: end-to-end note creation and listing · Dominios: migrations, notes-api, notes-ui
 
 - [ ] 1.1 [HARD] Note model, migration and repository
 - [ ] 1.2 NORMAL POST /notes with validation
@@ -40,6 +41,7 @@ The `tasks.md` for the example looks like this:
 - [ ] 1.6 [FAST] Empty state and error messages
 
 ## 2. Edit and archive
+> Entrega: conflict-safe editing and archive filter · Dominios: migrations, notes-api, notes-ui
 
 - [ ] 2.1 [HARD] Edit a note without losing changes
 - [ ] 2.2 NORMAL Archive a note

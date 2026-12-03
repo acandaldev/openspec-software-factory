@@ -34,7 +34,15 @@ Es una unidad de producto con especificación propia: propuesta, requisitos, dis
 
 ## Bloque
 
-Es una fase entregable. Una rama, un worktree, varias tareas y una PR. Su pregunta es «¿qué se puede integrar junto sin romper nada?». El merge del bloque integra en `main`; el despliegue es del carril, no de cada bloque.
+Es una fase entregable. Una rama, un worktree, varias tareas y una PR. Su pregunta es «¿qué se puede integrar junto sin romper nada?». El merge del bloque integra en `main` dejándola siempre verde y desplegable por sí sola; el despliegue es del carril, no de cada bloque.
+
+Cada bloque agrupa tareas de **un mismo resultado verificable** (nunca mezcla dos flujos independientes) y declara bajo su encabezado `## N.`:
+
+```md
+> Entrega: <resultado verificable> · Dominios: <áreas o ficheros de colisión>
+```
+
+Orientación: **2–6 tareas** por bloque (con aviso si supera **8** totales o **6** `NORMAL`/`[FAST]` acumuladas en una sola revisión de cierre) y a lo sumo **una migración**. Las dependencias entre bloques no se escriben dos veces: `docs-sync --plan` las deduce de `dep:` y falla si una tarea apunta hacia un bloque posterior.
 
 El worktree se gestiona de forma automática y determinista: cuando `/coordinar <cambio> <bloque>` o `/implementar` arrancan un bloque cuyo carril no existe, ejecutan `worktree-deps.mjs open` (sincroniza la rama principal con `--ff-only`, retira automáticamente el carril del bloque anterior si ya está mergeado y limpio, valida artefactos aprobados y plan, enlaza dependencias en modo estricto, indexa si CodeGraph está activo y hace rollback si falla). Al cerrar el cambio, `/curar` y el paso previo a `/opsx-archive` retiran cualquier carril mergeado con `worktree-deps.mjs close <cambio>`. `/preparar-carril` y `/cerrar-carril` quedan como comandos opcionales de mantenimiento.
 

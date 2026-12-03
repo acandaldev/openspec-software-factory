@@ -67,13 +67,19 @@ node scripts/worktree-deps.mjs unlink paralelo/<change>-<block>
 
 ### `--plan`
 
-Turns tasks into something a machine can query:
+Turns tasks and blocks into something a machine and `openspec-reviewer` can query:
 
 ```json
-{ "id": "1.2", "bloque": 1, "nivel": "NORMAL", "estado": "pendiente", "deps": ["1.1"] }
+{
+  "bloques": [
+    { "numero": 2, "entrega": "edit and archive notes", "dominios": ["notes-api", "ui"], "totalTareas": 5, "tareasRevisionBloque": 4, "dependeDeBloques": [1] }
+  ],
+  "siguientes": [{ "id": "1.2", "bloque": 1, "nivel": "NORMAL" }],
+  "avisos": []
+}
 ```
 
-It answers "what is next?" without interpreting prose.
+It fails on cycles, empty or duplicate blocks and **inverted dependencies** pointing forward to a later block, and emits `avisos` when `> Entrega: … · Dominios: …` is missing or a block exceeds the load threshold (>8 tasks or >6 `NORMAL`/`[FAST]`). It answers "what is next and are blocks cleanly sliced?" without interpreting prose.
 
 ## The ones that do not belong in the template
 

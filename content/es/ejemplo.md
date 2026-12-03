@@ -31,6 +31,7 @@ El `tasks.md` del ejemplo queda así:
 
 ```md
 ## 1. Crear y listar notas
+> Entrega: alta y listado de notas de extremo a extremo · Dominios: migraciones, notes-api, notes-ui
 
 - [ ] 1.1 [HARD] Modelo, migración y repositorio de notas
 - [ ] 1.2 NORMAL POST /notes con validación
@@ -40,6 +41,7 @@ El `tasks.md` del ejemplo queda así:
 - [ ] 1.6 [FAST] Estado vacío y mensajes de error
 
 ## 2. Editar y archivar
+> Entrega: edición segura y filtro de archivo · Dominios: notes-api, notes-ui
 
 - [ ] 2.1 [HARD] Editar una nota sin perder cambios
 - [ ] 2.2 NORMAL Archivar una nota

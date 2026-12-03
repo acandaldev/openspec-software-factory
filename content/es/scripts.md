@@ -67,13 +67,19 @@ node scripts/worktree-deps.mjs unlink paralelo/<cambio>-<bloque>
 
 ### `--plan`
 
-Convierte las tareas en algo que una máquina puede consultar:
+Convierte las tareas y los bloques en algo que una máquina y `openspec-reviewer` pueden consultar:
 
 ```json
-{ "id": "1.2", "bloque": 1, "nivel": "NORMAL", "estado": "pendiente", "deps": ["1.1"] }
+{
+  "bloques": [
+    { "numero": 2, "entrega": "edición y archivo de notas", "dominios": ["notes-api", "ui"], "totalTareas": 5, "tareasRevisionBloque": 4, "dependeDeBloques": [1] }
+  ],
+  "siguientes": [{ "id": "1.2", "bloque": 1, "nivel": "NORMAL" }],
+  "avisos": []
+}
 ```
 
-Responde a «¿qué toca ahora?» sin interpretar prosa.
+Falla ante ciclos, bloques vacíos o repetidos y **dependencias invertidas** hacia un bloque posterior, y emite `avisos` si falta `> Entrega: … · Dominios: …` o un bloque supera el umbral de carga (>8 tareas o >6 `NORMAL`/`[FAST]`). Responde a «¿qué toca ahora y están bien cortados los bloques?» sin interpretar prosa.
 
 ## Los que no van en el template
 
