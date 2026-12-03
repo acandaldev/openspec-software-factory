@@ -41,13 +41,15 @@ MOTIVO: siguiente tarea lista del bloque 2
 SECUENCIA acme-billing · 4/7
 [hecho]     /openspec-review acme-billing
 [hecho]     /coordinar acme-billing 1
+[hecho]     mergear bloque 1
 [siguiente] /coordinar acme-billing 2
+[pendiente] mergear bloque 2
 [pendiente] /opsx-archive acme-billing
 ```
 
-`SECUENCIA` se dibuja por bloque del plan —revisión de artefactos, implementación de cada bloque y archivo— y conserva los bloques cerrados: un bloque es `[hecho]` cuando lo están todas sus tareas y la revisión solo cuando la fila `artefactos` está en `APROBADO`. `[siguiente]` es el `COMANDO` recomendado, no una heurística; un cambio completo sin `APROBADO` vuelve a revisión en vez de recomendar el archivo. `MOTIVO` explica la recomendación (avisando si el comando abrirá un carril o retirará uno anterior ya mergeado). Los comandos de git, carril, gates y PR los ejecuta el coordinador y no aparecen; `comandos.md` es auditoría y no se lee.
+`SECUENCIA` se dibuja por bloque del plan —revisión de artefactos, implementación y `mergear bloque N` de cada bloque, y archivo— y conserva los bloques cerrados: un bloque es `[hecho]` cuando lo están todas sus tareas, su merge al entrar en `main`, y la revisión solo cuando la fila `artefactos` está en `APROBADO`. `[siguiente]` marca el `COMANDO` recomendado o `mergear bloque N` cuando `ESTADO = mergear`; un cambio completo sin `APROBADO` vuelve a revisión en vez de recomendar el archivo. Si hay un worktree activo sin mergear, lee su `tasks.md` para reflejar el avance real incluso si lanzas `/estado` desde `main`. `MOTIVO` explica la recomendación (avisando si el comando abrirá un carril o retirará uno anterior ya mergeado). Los comandos de git, carril, gates y PR los ejecuta el coordinador y no aparecen; `comandos.md` es auditoría y no se lee.
 
-`ESTADO` tiene cinco valores fijos para los cambios activos: `completo`, `listo`, `aparcado`, `esperando` y `bloqueado`. `--historial` añade los archivados con `ESTADO = archivado` y una línea `ARCHIVADOS: N`; si hay curación pendiente, muestra `CURACIÓN: …`. Un cambio bloqueado por CI rojo, árbol sucio o CI en curso deja `COMANDO: —`: el humano decide el siguiente paso. Un cambio `completo` recomienda `/opsx-archive` (que retira cualquier carril mergeado pendiente): la curación se exige al archivar; la verificación es advisory y queda cubierta por la revisión y el CI. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`. PR y CI se leen con `gh`; sin `gh`, esas columnas muestran `?` o `—`.
+`ESTADO` tiene seis valores fijos para los cambios activos: `completo`, `listo`, `mergear`, `aparcado`, `esperando` y `bloqueado`. `--historial` añade los archivados con `ESTADO = archivado` y una línea `ARCHIVADOS: N`; si hay curación pendiente, muestra `CURACIÓN: …`. Un fallo real (CI rojo o árbol sucio) deja `ESTADO = bloqueado` y `COMANDO: —` sin marcar `[siguiente]`; cuando un bloque está terminado y limpio esperando tu merge de la PR, muestra `ESTADO = mergear` y marca `[siguiente] mergear bloque N (#PR)`. Un cambio `completo` recomienda `/opsx-archive` (que retira cualquier carril mergeado pendiente): la curación se exige al archivar; la verificación es advisory y queda cubierta por la revisión y el CI. La tabla no usa el último CI de `main` como si fuera el del carril; sin PR, la columna `CI` es `—`. PR y CI se leen con `gh` (con *fallback* REST a `gh run list` si el token restringe GraphQL); sin `gh`, esas columnas muestran `?` o `—`.
 
 ## ¿Y el worktree del bloque?
 

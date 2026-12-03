@@ -41,13 +41,15 @@ MOTIVO: siguiente tarea lista del bloque 2
 SECUENCIA acme-billing · 4/7
 [hecho]     /openspec-review acme-billing
 [hecho]     /coordinar acme-billing 1
+[hecho]     mergear bloque 1
 [siguiente] /coordinar acme-billing 2
+[pendiente] mergear bloque 2
 [pendiente] /opsx-archive acme-billing
 ```
 
-`SECUENCIA` is drawn per plan block —artifact review, implementation of each block, plus archive— and keeps closed blocks: a block is `[hecho]` when all its tasks are done, and the review only when the `artefactos` row is `APROBADO`. `[siguiente]` is the recommended `COMANDO`, not a heuristic; a complete change without `APROBADO` goes back to review instead of recommending archive. `MOTIVO` explains the recommendation (noting when the command will open a lane or retire a previous merged one). Git commands, lane plumbing, gates and the PR are run by the coordinator and do not appear; `comandos.md` is an audit trail and is not read.
+`SECUENCIA` is drawn per plan block —artifact review, implementation and `mergear bloque N` of each block, plus archive— and keeps closed blocks: a block is `[hecho]` when all its tasks are done, its merge once it reaches `main`, and the review only when the `artefactos` row is `APROBADO`. `[siguiente]` highlights the recommended `COMANDO` or `mergear bloque N` when `ESTADO = mergear`; a complete change without `APROBADO` goes back to review instead of recommending archive. When an unmerged active worktree exists, it reads that worktree's `tasks.md` so progress stays accurate even when `/estado` runs from `main`. `MOTIVO` explains the recommendation (noting when the command will open a lane or retire a previous merged one). Git commands, lane plumbing, gates and the PR are run by the coordinator and do not appear; `comandos.md` is an audit trail and is not read.
 
-`ESTADO` has five fixed values for active changes: `completo`, `listo`, `aparcado`, `esperando` and `bloqueado`. `--historial` adds archived changes with `ESTADO = archivado` and an `ARCHIVADOS: N` line; if curation is pending, it shows `CURACIÓN: …`. A change blocked by red CI, a dirty tree or CI in progress leaves `COMANDO: —`: the human decides the next step. A `completo` change recommends `/opsx-archive` (which retires any open merged lane): curation is enforced at archive time; verification is advisory and covered by review and CI. The table never uses the last `main` CI as if it were the lane's; without a PR, `CI` is `—`. PR and CI are read with `gh`; without `gh`, those columns show `?` or `—`.
+`ESTADO` has six fixed values for active changes: `completo`, `listo`, `mergear`, `aparcado`, `esperando` and `bloqueado`. `--historial` adds archived changes with `ESTADO = archivado` and an `ARCHIVADOS: N` line; if curation is pending, it shows `CURACIÓN: …`. A real failure (red CI or a dirty tree) leaves `ESTADO = bloqueado` and `COMANDO: —` with no `[siguiente]`; when a block is finished and clean waiting for your PR merge, it shows `ESTADO = mergear` and marks `[siguiente] mergear bloque N (#PR)`. A `completo` change recommends `/opsx-archive` (which retires any open merged lane): curation is enforced at archive time; verification is advisory and covered by review and CI. The table never uses the last `main` CI as if it were the lane's; without a PR, `CI` is `—`. PR and CI are read with `gh` (with a REST fallback to `gh run list` when a fine-grained PAT restricts GraphQL); without `gh`, those columns show `?` or `—`.
 
 ## What about the block worktree?
 
