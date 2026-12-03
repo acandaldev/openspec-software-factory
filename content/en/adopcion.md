@@ -125,13 +125,13 @@ The full block and `/curar` come later; those three commands are enough to start
 
 ## Multiple users
 
-The template is team-ready by convention, not by infrastructure:
+The template is team-ready by convention, not by infrastructure (designed for 2–4 people):
 
-- **One owner per block.** The lane and the PR have an owner; two people do not share the same worktree.
-- **Independent changes in parallel.** Each change has its lane and its PR; blocks of the same change integrate in series, one PR per block.
-- **Declared collisions, not guessed ones.** Each block declares `> Entrega: … · Dominios: …`; the coordinator checks the domain before opening the lane.
-- **No claims or merge queue.** Coordination is the plan, the lane and the PR; there is no server handing out work.
-- **Same block, same lane.** If two people work on the same block, they split tasks or serialize; two lanes are not opened for the same block.
+- **One owner per block.** Two sessions do not work at the same time on the same task, branch or worktree; each lane and its PR have a single owner.
+- **Independent changes in parallel.** Each change has its lane and its PR; blocks of the same change integrate in series, one PR per block, branching from `main` once the previous one is merged.
+- **`Dominios` is a convention, not a gate.** Each block declares `> Entrega: … · Dominios: …`, but the script does not detect collisions between lanes; if two lanes touch the same files, stop and decide the order.
+- **No claims or merge queue.** The remote branch and the open PR are the only shared signal; `worktree-deps open` fails if the branch already exists on `origin`, and if two clones open the same block, the second one finds out when pushing.
+- **Shared files and visibility.** `docs/index.md` and `MEMORY.md` are only written on `main` (in a lane they are validated with `--check`). `comandos.md` records the author and `/estado` also reads `origin` (with optional `--fetch`).
 
 ## Requirements
 

@@ -28,14 +28,14 @@ Tiene seis modos:
 node scripts/docs-sync.mjs                 # corrige
 node scripts/docs-sync.mjs --check         # valida; falla si algo no cuadra
 node scripts/docs-sync.mjs --plan <cambio> # imprime el plan en JSON
-node scripts/docs-sync.mjs --estado        # tabla, COMANDO/MOTIVO y SECUENCIA por bloques
-node scripts/docs-sync.mjs --siguiente     # solo SIGUIENTE y MOTIVO
+node scripts/docs-sync.mjs --estado        # tabla, COMANDO/MOTIVO y SECUENCIA por bloques (--fetch opcional)
+node scripts/docs-sync.mjs --siguiente     # solo SIGUIENTE y MOTIVO (--fetch opcional)
 node scripts/docs-sync.mjs --registra <cambio> --comando "<comando>" \
   --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto> \
   [--autor "<nombre>"]
 ```
 
-`--estado` y `--siguiente` leen la traza real: la fila `artefactos` de `## Revisiones`, las tareas (del worktree activo si hay carril abierto sin mergear), el carril del bloque (local o en `origin`) y la PR/CI (con fallback REST `gh run list`). La tabla `## Hallazgos` es la auditoría de la revisión y no forma parte de la secuencia. `--estado --historial` añade los archivados con `ESTADO = archivado`; sin el flag, una línea `ARCHIVADOS: N` recuerda cuántos hay. Si la revisión no está aprobada, recomiendan `/openspec-review`; una vez aprobada, recomiendan directamente `/coordinar <cambio> <bloque>` (o `/coordinar <cambio> <tarea>` si empieza por `[HARD]`), avisando en `MOTIVO` si se abrirá el carril o se retirará el anterior ya mergeado. Si el carril del bloque anterior o el del bloque en curso (con el cambio completo) está limpio pero aún no está mergeado en `main`, muestra `ESTADO = mergear`, marca `[siguiente] mergear bloque N (#PR)` en `SECUENCIA` y deja `SIGUIENTE: —` con `MOTIVO: mergea el bloque N`; `/opsx-archive` solo aparece con el carril en `main`. No ejecutan la recomendación.
+`--estado` y `--siguiente` leen la traza real: la fila `artefactos` y las revisiones `[HARD]` de `## Revisiones`, las tareas (del worktree activo o desde `origin/<rama>` si el carril es solo remoto, en cuyo caso marca `esperando` con `COMANDO: —` salvo que ya esté completo para `mergear`), el carril del bloque (local o en `origin` del último `fetch`; `--fetch` refresca `origin`) y la PR/CI (con fallback REST `gh run list`). La tabla `## Hallazgos` es la auditoría de la revisión y no forma parte de la secuencia. `--estado --historial` añade los archivados con `ESTADO = archivado`; sin el flag, una línea `ARCHIVADOS: N` recuerda cuántos hay. Si la revisión de artefactos no está aprobada, recomiendan `/openspec-review`; si una tarea `[HARD]` hecha del bloque activo o sin mergear aún no tiene `APROBADO` en `## Revisiones`, recomiendan `/revisar <cambio> <id>`; con eso cubierto, recomiendan `/coordinar <cambio> <bloque>` (o `/coordinar <cambio> <tarea>` si empieza por `[HARD]`), avisando en `MOTIVO` si se abrirá el carril o se retirará el anterior ya mergeado. Si el carril del bloque anterior o el del bloque en curso (con el cambio completo) está limpio pero aún no está mergeado en `main`, muestra `ESTADO = mergear`, marca `[siguiente] mergear bloque N (#PR)` en `SECUENCIA` y deja `SIGUIENTE: —` con `MOTIVO: mergea el bloque N`; `/opsx-archive` solo aparece con el carril en `main`. No ejecutan la recomendación.
 
 `--registra` mantiene la traza de comandos del cambio en `openspec/changes/<cambio>/comandos.md`: una fila por comando con fecha, estado, origen, autor y nota. El autor se toma de `git config user.name` si no se pasa `--autor`. `/opsx-propose` crea el archivo, la recomendación de `--siguiente` se apunta `pendiente` y el comando que la ejecuta la actualiza; una propuesta nueva marca `omitido` la pendiente anterior. Es auditoría: `--estado` no la lee y `--check` solo exige que exista y sea válida. `docs/index.md` y `MEMORY.md` son compartidos: `docs-sync` solo los escribe en la rama principal; en un carril o PR se limita a validar y avisar.
 
@@ -47,7 +47,7 @@ Las reglas que exigen juicio semántico —partir tareas de más de tres fichero
 
 1. **Los comandos del harness**: al abrir (`/coordinar` consulta `--plan`) y al cerrar (`--registra` y `--siguiente`).
 2. **El usuario**: con `/estado` (`--estado`).
-3. **El CI**: en cada push y PR (`--check`), bloqueando el merge si algún índice, límite o traza no cuadra.
+3. **El CI**: en cada push y PR (`--check`), bloqueando si falla frontmatter, `stale_after`, trazas de `comandos.md`, marcadores de mutación o —en `main`— el desfase de `docs/index.md` y `MEMORY.md` (en PR los índices compartidos y los límites de líneas solo emiten aviso).
 
 ### `check-secrets.mjs`
 

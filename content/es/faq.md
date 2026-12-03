@@ -13,9 +13,9 @@ Si no sabes qué comando toca, ejecuta `/estado`: lanza `docs-sync --estado` y d
 | Crear el cambio y sus artefactos | `/opsx-propose` | sesión principal |
 | Saber qué toca ahora | `/estado` | sesión principal |
 | Revisar el contrato antes de codificar (y si cambian los artefactos) | `/openspec-review` | `openspec-reviewer` |
-| Implementar una tarea o un lote, o encadenar un bloque | `/coordinar` | `implementer` |
+| Implementar una tarea suelta (sin lote; luego `/revisar`) | `/coordinar <cambio> <tarea>` | sesión principal → `implementer` |
 | Revisar código y tests | `/revisar` | `reviewer` |
-| Encadenar las tareas listas de un bloque (y gestionar su carril) | `/coordinar <cambio> <bloque>` | sesión principal |
+| Encadenar las tareas y lotes de un bloque (y gestionar su carril) | `/coordinar <cambio> <bloque>` | sesión principal |
 | Mejorar el harness con la traza del cambio | `/curar` | sesión principal |
 | Cerrar el cambio | `/curar` → `/opsx-sync` → `/opsx-archive` | sesión principal |
 | Preparar o retirar un carril por separado (opcional) | `/preparar-carril` · `/cerrar-carril` | sesión principal |
@@ -189,7 +189,7 @@ Sí, con límites claros: 2–4 personas, cambios independientes y un dueño por
 - No hay claims ni merge queue. La rama remota y la PR abierta son la única señal compartida; si dos clones abren el mismo bloque, el segundo lo descubre al empujar.
 - `Dominios` es una convención de revisión: el script no detecta colisiones entre carriles. Si dos carriles tocan los mismos ficheros, se para y se decide el orden.
 - `docs/index.md` y `MEMORY.md` solo se escriben en `main`; en un carril se validan con `--check`.
-- `comandos.md` registra el autor de cada comando y `/estado` lee también las ramas de `origin`; un carril sin empujar sigue siendo invisible.
+- `comandos.md` registra el autor de cada comando y `/estado` lee también las ramas de `origin` del último `fetch` (usa `--fetch` para refrescar `origin`); si un carril existe solo en `origin`, lee su `tasks.md` remoto y lo marca `esperando` (`COMANDO: —`) para no pisarlo; un carril sin empujar sigue siendo invisible.
 
 
 </details>

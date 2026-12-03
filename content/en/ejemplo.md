@@ -163,7 +163,7 @@ Ten steps; expand the one you need. The quick example above already shows the or
 
 **Command:** `/coordinar notes 1`
 
-**What happens:** the coordinator reads the plan, sees that `1.1` is done and chains `1.2` to `1.6`. It groups the `NORMAL` and `[FAST]` tasks, launches the implementer and reviewer, and stops before opening the PR. When the block closes it runs the full suite and `docs-sync`.
+**What happens:** the coordinator reads the plan, sees that `1.1` is done and chains `1.2` to `1.6`. It groups the `NORMAL` and `[FAST]` tasks, launches the implementer and reviewer, and stops before opening the PR. When the block closes it runs the full suite and `docs-sync --check` (in a lane it does not write `docs/index.md` or `MEMORY.md`).
 
 **What you look at:** `1.2` to `1.6` marked, their commits and the block review. Branch `feat/notes-1` is ready for the PR.
 
@@ -183,13 +183,13 @@ If you prefer to control each task, run `/coordinar notes <task>` one at a time 
 </details>
 
 <details class="deep-dive">
-<summary><span class="step-index">7</span> Close block 1</summary>
+<summary><span class="step-index">7</span> Close block 1 and sync indexes on <code>main</code></summary>
 
-**Command:** none for curation. The lane is retired when block 2 opens; if you want to bring it forward, `/cerrar-carril notes 1`.
+**Command:** on `main`, `node scripts/docs-sync.mjs` (and commit `docs: sincroniza índices`). There is no curation per block; the lane is retired automatically when block 2 opens (or earlier with `/cerrar-carril notes 1`).
 
-**What happens:** the merge leaves `main` with block 1. When block 2 starts, `/coordinar notes 2` runs `worktree-deps.mjs open notes 2`, which retires the merged `paralelo/notes-1` lane and opens `paralelo/notes-2`. Curation (`/curar notes`) happens at change closure, not per block.
+**What happens:** the merge leaves `main` with block 1. Because `docs/index.md` and `MEMORY.md` are only written on `main` to avoid collisions across lanes, they are synchronized there after the merge. When block 2 starts, `/coordinar notes 2` will run `worktree-deps.mjs open notes 2`, retiring the merged `paralelo/notes-1` lane and opening `paralelo/notes-2`. Curation (`/curar notes`) happens at change closure, not per block.
 
-**What you look at:** `main` green, the lane retired and the block trace. There are no new `docs/harness.md` rows yet.
+**What you look at:** `main` green with up-to-date indexes and the block trace ready; the lane will be retired in step 8 and there are no new `docs/harness.md` rows yet.
 
 </details>
 
@@ -218,9 +218,7 @@ If you prefer to control each task, run `/coordinar notes <task>` one at a time 
 <details class="deep-dive">
 <summary><span class="step-index">10</span> Curate and close the change</summary>
 
-**Command:** `/curar notes`
-
-Then, with the change implemented, merged and deployed to pre:
+With the change implemented, merged and deployed to pre:
 
 ```text
 /curar notes
@@ -230,9 +228,9 @@ Then, with the change implemented, merged and deployed to pre:
 
 `/openspec-review` only repeats if the artifacts changed; `/opsx-verify` is optional and advisory. `--estado` does not recommend archiving without `APROBADO`.
 
-**What happens:** `/curar` reads the full change trace and proposes 0–3 rows for `docs/harness.md`; the human approves or rejects. `/opsx-sync` updates the living specs. `/opsx-archive` archives the change.
+**What happens:** `/curar` reads the full change trace and proposes 0–3 rows for `docs/harness.md`; the human approves or rejects. `/opsx-sync` updates the living specs. `/opsx-archive` retires any remaining merged lane and archives the change.
 
-**What you look at:** the change under `openspec/changes/archive/`, the updated specs and synchronized documentation. If the trace left something important, `/curar notes` may propose one last batch before archiving.
+**What you look at:** the change under `openspec/changes/archive/`, the updated specs and `docs/index.md`/`MEMORY.md` synchronized on `main`.
 
 </details>
 

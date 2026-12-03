@@ -64,7 +64,6 @@ The record does not keep every change. It keeps **decisions**: what changed the 
 
 The curator does not run on inspiration. The recommended cadence is:
 
-- **When a block closes**, if there was an incident or a pattern.
 - **When a change closes**, before archiving.
 - **Optionally once a week**, if there have been no recent closures and there is accumulated trace.
 

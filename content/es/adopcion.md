@@ -125,13 +125,13 @@ El bloque completo y `/curar` llegan después; para empezar basta con proponer, 
 
 ## Varios usuarios
 
-El template es team-ready por convención, no por infraestructura:
+El template es team-ready por convención, no por infraestructura (pensado para 2–4 personas):
 
-- **Un dueño por bloque.** El carril y la PR tienen un responsable; dos personas no comparten el mismo worktree.
-- **Cambios independientes en paralelo.** Cada cambio tiene su carril y su PR; los bloques de un mismo cambio se integran en serie, uno por PR.
-- **Colisión declarada, no adivinada.** Cada bloque declara `> Entrega: … · Dominios: …`; el coordinador comprueba el dominio antes de abrir el carril.
-- **Sin claims ni merge queue.** La coordinación es el plan, el carril y la PR; no hay un servidor que reparta trabajo.
-- **Mismo bloque, mismo carril.** Si dos personas trabajan en el mismo bloque, se reparten tareas o se serializa; no se abren dos carriles para el mismo bloque.
+- **Un dueño por bloque.** Dos sesiones no trabajan a la vez sobre la misma tarea, rama o worktree; cada carril y su PR tienen un único dueño.
+- **Cambios independientes en paralelo.** Cada cambio tiene su carril y su PR; los bloques de un mismo cambio se integran en serie, uno por PR, saliendo de `main` con el anterior mergeado.
+- **`Dominios` es convención, no gate.** Cada bloque declara `> Entrega: … · Dominios: …`, pero el script no detecta colisiones entre carriles; si dos carriles tocan los mismos ficheros, se para y se decide el orden.
+- **Sin claims ni merge queue.** La rama remota y la PR abierta son la única señal compartida; `worktree-deps open` falla si la rama ya existe en `origin`, y si dos clones abren el mismo bloque, el segundo lo descubre al empujar.
+- **Ficheros compartidos y visibilidad.** `docs/index.md` y `MEMORY.md` solo se escriben en `main` (en el carril se validan con `--check`). `comandos.md` registra el autor y `/estado` lee también `origin` (con `--fetch` opcional).
 
 ## Requisitos
 

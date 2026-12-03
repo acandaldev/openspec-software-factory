@@ -64,7 +64,7 @@ Su informe incluye una matriz **escenario → evidencia → estado**: cada escen
 
 ## Reviewer de specs
 
-Revisa la coherencia entre proposal, specs, design y tasks, y contrasta el plan contra el **código existente** en el repositorio antes de programar: detecta puntos de llamada olvidados, tareas que colisionan sobre el mismo fichero o supuestos falsos sobre el comportamiento actual. No toca código ni tests: su salida es un veredicto sobre el contrato. Se usa antes de codificar, al cerrar un cambio o cuando una especificación cambia.
+Revisa la coherencia entre proposal, specs, design y tasks, y contrasta el plan contra el **código existente** en el repositorio antes de programar: detecta puntos de llamada olvidados, tareas que colisionan sobre el mismo fichero o supuestos falsos sobre el comportamiento actual. No toca código ni tests: su salida es un veredicto sobre el contrato. Se usa antes de codificar o cuando cambia una especificación.
 
 Su informe incluye la matriz **escenario → tarea**: un escenario sin tarea ni cobertura delegada citada (cambio, tarea y dueño) es `CRITICAL`. El `SHALL`/`MUST` manda sobre el escenario: si exige entregar, enviar o notificar y ningún escenario lo refleja, también es `CRITICAL`.
 
@@ -72,7 +72,7 @@ Su informe incluye la matriz **escenario → tarea**: un escenario sin tarea ni 
 
 | Momento | Comando | Pregunta | Salida |
 |---|---|---|---|
-| Antes de codificar, cambio de spec o cierre | `/openspec-review` | ¿El contrato es coherente? | Veredicto con contadores, matriz escenario → tarea y tabla de hallazgos con disposición |
+| Antes de codificar o cambio de spec | `/openspec-review` | ¿El contrato es coherente? | Veredicto con contadores, matriz escenario → tarea y tabla de hallazgos con disposición |
 | Tarea o bloque | `/revisar` | ¿La implementación cumple el contrato? | Veredicto y matriz escenario → evidencia |
 | Cierre de cambio; `--semana` opcional | `/curar` | ¿Qué regla del harness debe cambiar? | 0–3 propuestas para `docs/harness.md` |
 

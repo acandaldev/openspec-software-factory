@@ -64,7 +64,7 @@ Its report includes a **scenario → evidence → status** matrix: every scenari
 
 ## Spec reviewer
 
-Checks coherence between proposal, specs, design and tasks, and contrasts the plan against the **existing codebase** in the repository before coding starts: it catches omitted call sites, tasks colliding on the same file or false assumptions about current behavior. It touches neither code nor tests: its output is a verdict on the contract. It is used before coding, when closing a change or when a specification changes.
+Checks coherence between proposal, specs, design and tasks, and contrasts the plan against the **existing codebase** in the repository before coding starts: it catches omitted call sites, tasks colliding on the same file or false assumptions about current behavior. It touches neither code nor tests: its output is a verdict on the contract. It is used before coding or when a specification changes.
 
 Its report includes the **scenario → task** matrix: a scenario with no task and no cited delegated coverage (change, task and owner) is `CRITICAL`. The `SHALL`/`MUST` prevails over the scenario: if it calls for delivering, sending or notifying and no scenario reflects it, that is also `CRITICAL`.
 
@@ -72,7 +72,7 @@ Its report includes the **scenario → task** matrix: a scenario with no task an
 
 | Moment | Command | Question | Output |
 |---|---|---|---|
-| Before coding, spec change or closure | `/openspec-review` | Is the contract coherent? | Verdict with counters, scenario → task matrix and findings table with disposition |
+| Before coding or spec change | `/openspec-review` | Is the contract coherent? | Verdict with counters, scenario → task matrix and findings table with disposition |
 | Task or block | `/revisar` | Does the implementation meet the contract? | Verdict and scenario → evidence matrix |
 | Change closure; `--semana` optional | `/curar` | Which harness rule should change? | 0–3 proposals for `docs/harness.md` |
 

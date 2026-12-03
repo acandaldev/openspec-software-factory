@@ -13,9 +13,9 @@ If you do not know which command is next, run `/estado`: it runs `docs-sync --es
 | Create the change and its artifacts | `/opsx-propose` | main session |
 | Know what is next | `/estado` | main session |
 | Review the contract before coding (and if the artifacts change) | `/openspec-review` | `openspec-reviewer` |
-| Implement a task or a batch, or chain a block | `/coordinar` | `implementer` |
+| Implement a single task (no batch; then `/revisar`) | `/coordinar <change> <task>` | main session → `implementer` |
 | Review code and tests | `/revisar` | `reviewer` |
-| Chain the ready tasks of a block (and manage its lane) | `/coordinar <change> <block>` | main session |
+| Chain a block's tasks and batches (and manage its lane) | `/coordinar <change> <block>` | main session |
 | Improve the harness from the change trace | `/curar` | main session |
 | Close the change | `/curar` → `/opsx-sync` → `/opsx-archive` | main session |
 | Prepare or retire a lane separately (optional) | `/preparar-carril` · `/cerrar-carril` | main session |
@@ -189,7 +189,7 @@ Yes, with clear limits: 2–4 people, independent changes and one owner per bloc
 - There are no claims or merge queue. The remote branch and the open PR are the only shared signal; if two clones open the same block, the second one finds out when pushing.
 - `Dominios` is a review convention: the script does not detect collisions between lanes. If two lanes touch the same files, stop and decide the order.
 - `docs/index.md` and `MEMORY.md` are only written on `main`; in a lane they are validated with `--check`.
-- `comandos.md` records the author of each command and `/estado` also reads `origin` branches; an unpushed lane remains invisible.
+- `comandos.md` records the author of each command and `/estado` also reads `origin` branches from the last `fetch` (pass `--fetch` to refresh `origin`); if a lane exists only on `origin`, it reads its remote `tasks.md` and marks `esperando` (`COMANDO: —`) so it is not stepped on; an unpushed lane remains invisible.
 
 
 </details>

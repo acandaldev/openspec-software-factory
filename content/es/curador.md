@@ -64,7 +64,6 @@ El registro no guarda cualquier cambio. Guarda **decisiones**: lo que cambió el
 
 El curador no se ejecuta por inspiración. La cadencia recomendada es:
 
-- **Al cerrar un bloque**, si hubo un incidente o un patrón.
 - **Al cerrar un cambio**, antes de archivar.
 - **Opcionalmente una vez por semana**, si no ha habido cierres recientes y hay traza acumulada.
 

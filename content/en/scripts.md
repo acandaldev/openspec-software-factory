@@ -28,14 +28,14 @@ It has six modes:
 node scripts/docs-sync.mjs                 # fix
 node scripts/docs-sync.mjs --check         # validate; fail if anything is off
 node scripts/docs-sync.mjs --plan <change> # print the plan as JSON
-node scripts/docs-sync.mjs --estado        # table, COMANDO/MOTIVO and SECUENCIA by block
-node scripts/docs-sync.mjs --siguiente     # only SIGUIENTE and MOTIVO
+node scripts/docs-sync.mjs --estado        # table, COMANDO/MOTIVO and SECUENCIA by block (optional --fetch)
+node scripts/docs-sync.mjs --siguiente     # only SIGUIENTE and MOTIVO (optional --fetch)
 node scripts/docs-sync.mjs --registra <change> --comando "<command>" \
   --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto> \
   [--autor "<name>"]
 ```
 
-`--estado` and `--siguiente` read the real trace: the `artefactos` row in `## Revisiones`, the tasks (from the active worktree whenever an unmerged lane is open), the block lane (local or on `origin`) and the PR/CI (with REST `gh run list` fallback). The `## Hallazgos` table is the review's audit trail and is not part of the sequence. `--estado --historial` adds archived changes with `ESTADO = archivado`; without the flag, an `ARCHIVADOS: N` line reminds you how many exist. If the review is not approved, they recommend `/openspec-review`; once approved, they recommend `/coordinar <change> <block>` directly (or `/coordinar <change> <task>` if the next task is `[HARD]`), noting in `MOTIVO` whether it will open the lane or retire the previous merged one. If the previous block's lane or the current block's lane (when the change is complete) is clean but not yet merged into `main`, it sets `ESTADO = mergear`, marks `[siguiente] mergear bloque N (#PR)` in `SECUENCIA` and leaves `SIGUIENTE: —` with `MOTIVO: mergea el bloque N`; `/opsx-archive` only appears once the lane is in `main`. They do not execute the recommendation.
+`--estado` and `--siguiente` read the real trace: the `artefactos` row and `[HARD]` task reviews in `## Revisiones`, the tasks (from the active worktree or from `origin/<branch>` when the lane is remote-only, marking `esperando` with `COMANDO: —` unless the block is already complete for `mergear`), the block lane (local or on `origin` from the last `fetch`; `--fetch` refreshes `origin`) and the PR/CI (with REST `gh run list` fallback). The `## Hallazgos` table is the review's audit trail and is not part of the sequence. `--estado --historial` adds archived changes with `ESTADO = archivado`; without the flag, an `ARCHIVADOS: N` line reminds you how many exist. If the artifact review is not approved, they recommend `/openspec-review`; if a completed `[HARD]` task in the active or unmerged block still has no `APROBADO` row in `## Revisiones`, they recommend `/revisar <change> <id>`; once cleared, they recommend `/coordinar <change> <block>` directly (or `/coordinar <change> <task>` if the next task is `[HARD]`), noting in `MOTIVO` whether it will open the lane or retire the previous merged one. If the previous block's lane or the current block's lane (when the change is complete) is clean but not yet merged into `main`, it sets `ESTADO = mergear`, marks `[siguiente] mergear bloque N (#PR)` in `SECUENCIA` and leaves `SIGUIENTE: —` with `MOTIVO: mergea el bloque N`; `/opsx-archive` only appears once the lane is in `main`. They do not execute the recommendation.
 
 `--registra` keeps the change's command trace in `openspec/changes/<change>/comandos.md`: one row per command with date, state, origin, author and note. The author comes from `git config user.name` unless `--autor` is passed. `/opsx-propose` creates the file, the `--siguiente` recommendation is recorded as `pendiente` and the command that runs it updates it; a new proposal marks the previous pending row as `omitido`. It is audit only: `--estado` does not read it and `--check` just requires it to exist and be valid. `docs/index.md` and `MEMORY.md` are shared: `docs-sync` only writes them on the main branch; in a lane or PR it only validates and warns.
 
@@ -47,7 +47,7 @@ Rules that require semantic judgment —splitting tasks that touch more than thr
 
 1. **Harness commands**: on entry (`/coordinar` queries `--plan`) and on close (`--registra` and `--siguiente`).
 2. **The user**: via `/estado` (`--estado`).
-3. **CI**: on every push and PR (`--check`), blocking the merge whenever an index, limit or trace is out of sync.
+3. **CI**: on every push and PR (`--check`), blocking on invalid frontmatter, expired `stale_after`, invalid `comandos.md` traces, mutation markers or —on `main`— out-of-sync `docs/index.md` and `MEMORY.md` (on PRs, shared indexes and line limits only emit warnings).
 
 ### `check-secrets.mjs`
 
