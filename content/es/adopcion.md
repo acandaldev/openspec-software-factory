@@ -131,7 +131,7 @@ El template es team-ready por convención, no por infraestructura (pensado para 
 - **Cambios independientes en paralelo.** Cada cambio tiene su carril y su PR; los bloques de un mismo cambio se integran en serie, uno por PR, saliendo de `main` con el anterior mergeado.
 - **`Dominios` es convención, no gate.** Cada bloque declara `> Entrega: … · Dominios: …`, pero el script no detecta colisiones entre carriles; si dos carriles tocan los mismos ficheros, se para y se decide el orden.
 - **Sin claims ni merge queue.** La rama remota y la PR abierta son la única señal compartida; `worktree-deps open` falla si la rama ya existe en `origin`, y si dos clones abren el mismo bloque, el segundo lo descubre al empujar.
-- **Ficheros compartidos y visibilidad.** `docs/index.md` y `MEMORY.md` solo se escriben en `main` (en el carril se validan con `--check`). `comandos.md` registra el autor y `/estado` lee también `origin` (con `--fetch` opcional).
+- **Ficheros compartidos y visibilidad.** `docs/index.md` y `MEMORY.md` solo se escriben en `main`, automáticamente al cerrar/archivar el cambio (`/curar` y `/opsx-archive`); en carriles y en `--check` solo emiten aviso. `comandos.md` registra el autor y `/estado` lee también `origin` (con `--fetch` opcional).
 
 ## Requisitos
 

@@ -183,13 +183,13 @@ Si prefieres controlar cada tarea, ejecuta `/coordinar notas <tarea>` una a una 
 </details>
 
 <details class="deep-dive">
-<summary><span class="step-index">7</span> Cerrar el bloque 1 y sincronizar índices en <code>main</code></summary>
+<summary><span class="step-index">7</span> Cerrar el bloque 1</summary>
 
-**Comando:** en `main`, `node scripts/docs-sync.mjs` (y commit `docs: sincroniza índices`). No hay curación por bloque; el carril se retira automáticamente al abrir el bloque 2 (o antes con `/cerrar-carril notas 1`).
+**Comando:** ninguno. No hace falta curar ni sincronizar índices tras cada bloque: el carril se retira automáticamente al abrir el bloque 2 (o antes con `/cerrar-carril notas 1`), y `docs/index.md`/`MEMORY.md` se sincronizan automáticamente al cerrar/archivar el cambio.
 
-**Qué pasa:** el merge deja `main` con el bloque 1. Como `docs/index.md` y `MEMORY.md` solo se escriben en `main` para evitar choques entre carriles, tras el merge se sincronizan ahí. Al arrancar el bloque 2, `/coordinar notas 2` ejecutará `worktree-deps.mjs open notas 2`, retirando el carril mergeado `paralelo/notas-1` y abriendo `paralelo/notas-2`. La curación (`/curar notas`) se hace al cerrar el cambio, no por bloque.
+**Qué pasa:** el merge deja `main` verde con el bloque 1. Al arrancar el bloque 2, `/coordinar notas 2` ejecutará `worktree-deps.mjs open notas 2`, retirando el carril mergeado `paralelo/notas-1` y abriendo `paralelo/notas-2`. La curación (`/curar notas`) se hace al cerrar el cambio, no por bloque.
 
-**Qué miras:** `main` verde con los índices al día y la traza del bloque lista; el carril se retirará en el paso 8 y todavía no hay filas nuevas en `docs/harness.md`.
+**Qué miras:** `main` verde y la traza del bloque lista; el carril se retirará en el paso 8 y todavía no hay filas nuevas en `docs/harness.md`.
 
 </details>
 
@@ -228,7 +228,7 @@ Con el cambio ya implementado, mergeado y desplegado en pre:
 
 `/openspec-review` solo se repite si los artefactos cambiaron; `/opsx-verify` es opcional y advisory. `--estado` no recomienda el archivo sin `APROBADO`.
 
-**Qué pasa:** `/curar` lee la traza del cambio completo y propone 0–3 filas para `docs/harness.md`; el humano aprueba o rechaza. `/opsx-sync` actualiza las specs vivas. `/opsx-archive` retira cualquier carril mergeado pendiente y archiva el cambio.
+**Qué pasa:** `/curar` lee la traza del cambio completo y propone 0–3 filas para `docs/harness.md`; el humano aprueba o rechaza. `/opsx-sync` actualiza las specs vivas. `/curar` y `/opsx-archive` sincronizan automáticamente `docs/index.md` y `MEMORY.md` en `main`, retiran cualquier carril mergeado pendiente y archivan el cambio.
 
 **Qué miras:** el cambio en `openspec/changes/archive/`, las specs actualizadas y `docs/index.md`/`MEMORY.md` sincronizados en `main`.
 

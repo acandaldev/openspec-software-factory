@@ -188,7 +188,7 @@ Sí, con límites claros: 2–4 personas, cambios independientes y un dueño por
 - Los bloques de un mismo cambio son seriales: el siguiente sale de `main` con el anterior mergeado.
 - No hay claims ni merge queue. La rama remota y la PR abierta son la única señal compartida; si dos clones abren el mismo bloque, el segundo lo descubre al empujar.
 - `Dominios` es una convención de revisión: el script no detecta colisiones entre carriles. Si dos carriles tocan los mismos ficheros, se para y se decide el orden.
-- `docs/index.md` y `MEMORY.md` solo se escriben en `main`; en un carril se validan con `--check`.
+- `docs/index.md` y `MEMORY.md` solo se escriben en `main`, automáticamente al cerrar/archivar el cambio (`/curar` y `/opsx-archive`); en carriles y en `--check` su desfase es solo aviso y no rompe el CI.
 - `comandos.md` registra el autor de cada comando y `/estado` lee también las ramas de `origin` del último `fetch` (usa `--fetch` para refrescar `origin`); si un carril existe solo en `origin`, lee su `tasks.md` remoto y lo marca `esperando` (`COMANDO: —`) para no pisarlo; un carril sin empujar sigue siendo invisible.
 
 

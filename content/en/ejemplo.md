@@ -183,13 +183,13 @@ If you prefer to control each task, run `/coordinar notes <task>` one at a time 
 </details>
 
 <details class="deep-dive">
-<summary><span class="step-index">7</span> Close block 1 and sync indexes on <code>main</code></summary>
+<summary><span class="step-index">7</span> Close block 1</summary>
 
-**Command:** on `main`, `node scripts/docs-sync.mjs` (and commit `docs: sincroniza índices`). There is no curation per block; the lane is retired automatically when block 2 opens (or earlier with `/cerrar-carril notes 1`).
+**Command:** none. You do not need to curate or sync indexes after each block: the lane is retired automatically when block 2 opens (or earlier with `/cerrar-carril notes 1`), and `docs/index.md`/`MEMORY.md` sync automatically at change closure/archive.
 
-**What happens:** the merge leaves `main` with block 1. Because `docs/index.md` and `MEMORY.md` are only written on `main` to avoid collisions across lanes, they are synchronized there after the merge. When block 2 starts, `/coordinar notes 2` will run `worktree-deps.mjs open notes 2`, retiring the merged `paralelo/notes-1` lane and opening `paralelo/notes-2`. Curation (`/curar notes`) happens at change closure, not per block.
+**What happens:** the merge leaves `main` green with block 1. When block 2 starts, `/coordinar notes 2` will run `worktree-deps.mjs open notes 2`, retiring the merged `paralelo/notes-1` lane and opening `paralelo/notes-2`. Curation (`/curar notes`) happens at change closure, not per block.
 
-**What you look at:** `main` green with up-to-date indexes and the block trace ready; the lane will be retired in step 8 and there are no new `docs/harness.md` rows yet.
+**What you look at:** `main` green and the block trace ready; the lane will be retired in step 8 and there are no new `docs/harness.md` rows yet.
 
 </details>
 
@@ -228,7 +228,7 @@ With the change implemented, merged and deployed to pre:
 
 `/openspec-review` only repeats if the artifacts changed; `/opsx-verify` is optional and advisory. `--estado` does not recommend archiving without `APROBADO`.
 
-**What happens:** `/curar` reads the full change trace and proposes 0–3 rows for `docs/harness.md`; the human approves or rejects. `/opsx-sync` updates the living specs. `/opsx-archive` retires any remaining merged lane and archives the change.
+**What happens:** `/curar` reads the full change trace and proposes 0–3 rows for `docs/harness.md`; the human approves or rejects. `/opsx-sync` updates the living specs. `/curar` and `/opsx-archive` automatically sync `docs/index.md` and `MEMORY.md` on `main`, retire any remaining merged lane and archive the change.
 
 **What you look at:** the change under `openspec/changes/archive/`, the updated specs and `docs/index.md`/`MEMORY.md` synchronized on `main`.
 
