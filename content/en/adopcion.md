@@ -10,21 +10,28 @@ Adoption consists in creating the project from the template, configuring it with
 
 The method is not a shortcut to write faster: it is a way to execute specifications with evidence. It is worth it when the work is recurring and there is someone willing to review.
 
-**Yes, if…**
-
-- you have recurring changes and a contract to maintain, not a one-afternoon script;
-- you use agents to implement and want to know what they did, with which model and at what cost;
-- you have CI and tests, or you are willing to set them up;
-- there is a person who really reviews and can stop a PR;
-- you need a trace: what was decided, what broke and why.
-
-**No, if…**
-
-- the work is a one-afternoon script or a prototype without specs;
-- there are no tests or CI and you are not going to invest in them;
-- nobody will review: the method without a gate is decoration;
-- you want an agent to write alone and without a contract;
-- you cannot maintain the harness: rules and scripts rot too.
+<div class="fit-grid">
+  <div class="fit-card yes" data-reveal>
+    <p class="fit-label"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg> Yes, if…</p>
+    <ul>
+      <li>you have recurring changes and a contract to maintain, not a one-afternoon script;</li>
+      <li>you use agents to implement and want to know what they did, with which model and at what cost;</li>
+      <li>you have CI and tests, or you are willing to set them up;</li>
+      <li>there is a person who really reviews and can stop a PR;</li>
+      <li>you need a trace: what was decided, what broke and why.</li>
+    </ul>
+  </div>
+  <div class="fit-card no" data-reveal>
+    <p class="fit-label"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg> No, if…</p>
+    <ul>
+      <li>the work is a one-afternoon script or a prototype without specs;</li>
+      <li>there are no tests or CI and you are not going to invest in them;</li>
+      <li>nobody will review: the method without a gate is decoration;</li>
+      <li>you want an agent to write alone and without a contract;</li>
+      <li>you cannot maintain the harness: rules and scripts rot too.</li>
+    </ul>
+  </div>
+</div>
 
 > If in doubt, look at the [quick example](ejemplo.html#quick-example-5-minutes) and decide afterwards. Setting up the harness is not irreversible; using it without discipline is expensive.
 
@@ -32,12 +39,28 @@ If a term does not click, the [glossary](metodo.html#glossary) defines it in one
 
 ## What it costs
 
-| Cost | What it means |
-|---|---|
-| **Time** | 15–30 minutes to set up the harness and 15 for the first change; the rest depends on the product. |
-| **Tokens** | Every task goes through implementer and reviewer; cost grows with the number of tasks, not with repository size. |
-| **Discipline** | Mandatory review, mutations, gates and one owner per block. If you will not respect them, do not adopt it. |
-| **Maintenance** | The harness is updated by hand on every release; the curator proposes rules and the human approves. |
+<div class="cost-grid">
+  <div class="cost-card" data-reveal>
+    <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <strong>Time</strong>
+    <p>15–30 minutes to set up the harness and 15 for the first change; the rest depends on the product.</p>
+  </div>
+  <div class="cost-card" data-reveal>
+    <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+    <strong>Tokens</strong>
+    <p>Every task goes through implementer and reviewer; cost grows with the number of tasks, not with repository size.</p>
+  </div>
+  <div class="cost-card" data-reveal>
+    <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    <strong>Discipline</strong>
+    <p>Mandatory review, mutations, gates and one owner per block. If you will not respect them, do not adopt it.</p>
+  </div>
+  <div class="cost-card" data-reveal>
+    <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
+    <strong>Maintenance</strong>
+    <p>The harness is updated by hand on every release; the curator proposes rules and the human approves.</p>
+  </div>
+</div>
 
 ## Minimal route
 
@@ -45,44 +68,44 @@ This route sets up the OpenCode adapter for v0.1; installation details are in [R
 
 <svg class="diagram" viewBox="0 20 760 90" role="img" aria-label="Six steps to set up and start the method">
   <line x1="50" y1="50" x2="710" y2="50" stroke="#22303a" stroke-width="2"/>
-  <line class="draw" pathLength="1" x1="50" y1="50" x2="710" y2="50" stroke="#6ee7a8" stroke-width="2"/>
+  <line pathLength="1" x1="50" y1="50" x2="710" y2="50" stroke="#6ee7a8" stroke-width="2"/>
 
-  <g class="fade" style="animation-delay:.05s">
+  <g style="animation-delay:.05s">
     <circle cx="50" cy="50" r="14" fill="#131a21" stroke="#6ee7a8" stroke-width="2"/>
     <text x="50" y="55" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12" font-weight="600">1</text>
     <text x="50" y="86" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12">Repo</text>
     <text x="50" y="102" text-anchor="middle" fill="#93a4b3" font-family="system-ui" font-size="10">template</text>
   </g>
 
-  <g class="fade" style="animation-delay:.12s">
+  <g style="animation-delay:.12s">
     <circle cx="182" cy="50" r="14" fill="#131a21" stroke="#6ee7a8" stroke-width="2"/>
     <text x="182" y="55" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12" font-weight="600">2</text>
     <text x="182" y="86" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12">OpenSpec</text>
     <text x="182" y="102" text-anchor="middle" fill="#93a4b3" font-family="system-ui" font-size="10">init</text>
   </g>
 
-  <g class="fade" style="animation-delay:.19s">
+  <g style="animation-delay:.19s">
     <circle cx="314" cy="50" r="14" fill="#131a21" stroke="#6ee7a8" stroke-width="2"/>
     <text x="314" y="55" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12" font-weight="600">3</text>
     <text x="314" y="86" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12">Bootstrap</text>
     <text x="314" y="102" text-anchor="middle" fill="#93a4b3" font-family="system-ui" font-size="10">config</text>
   </g>
 
-  <g class="fade" style="animation-delay:.26s">
+  <g style="animation-delay:.26s">
     <circle cx="446" cy="50" r="14" fill="#131a21" stroke="#6ee7a8" stroke-width="2"/>
     <text x="446" y="55" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12" font-weight="600">4</text>
     <text x="446" y="86" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12">Contract</text>
     <text x="446" y="102" text-anchor="middle" fill="#93a4b3" font-family="system-ui" font-size="10">review</text>
   </g>
 
-  <g class="fade" style="animation-delay:.33s">
+  <g style="animation-delay:.33s">
     <circle cx="578" cy="50" r="14" fill="#131a21" stroke="#6ee7a8" stroke-width="2"/>
     <text x="578" y="55" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12" font-weight="600">5</text>
     <text x="578" y="86" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12">Verify</text>
     <text x="578" y="102" text-anchor="middle" fill="#93a4b3" font-family="system-ui" font-size="10">gates</text>
   </g>
 
-  <g class="fade" style="animation-delay:.40s">
+  <g style="animation-delay:.40s">
     <circle cx="710" cy="50" r="14" fill="#131a21" stroke="#6ee7a8" stroke-width="2"/>
     <text x="710" y="55" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12" font-weight="600">6</text>
     <text x="710" y="86" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="12">Change</text>
@@ -98,7 +121,7 @@ This route sets up the OpenCode adapter for v0.1; installation details are in [R
 6. **Verify**: `docs-sync --check`, `check-secrets` and the tests.
 7. **Start the method**: `/opsx-propose "<description>"` → `/implementar` → `/revisar`.
 
-`/coordinar` and `/curar` come later; those three commands are enough to start. If you do not know what is next, `/estado` tells you: once the change is reviewed, it recommends `/coordinar <change> <block>` directly (or `/implementar` if the first task is `[HARD]`), which opens the lane automatically and retires the previous merged block; on closure, `/curar` and archiving retire the last merged lane. (`/preparar-carril` and `/cerrar-carril` remain as optional maintenance commands.) Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html). To see what it adds to OpenSpec, [see the comparison](metodo.html#what-the-factory-adds-to-openspec).
+`/coordinar` and `/curar` come later; those three commands are enough to start. If you do not know what is next, `/estado` tells you: once the change is reviewed, it recommends `/coordinar <change> <block>` directly (or `/implementar` if the first task is `[HARD]`), which opens the lane automatically and retires the previous merged block; on closure, `/curar` and archiving retire the last merged lane. (`/preparar-carril` and `/cerrar-carril` remain as optional maintenance commands.) Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html). To see what it adds to OpenSpec, [see the comparison](metodo.html#comparison-content).
 
 ## Multiple users
 
@@ -113,6 +136,9 @@ The template is team-ready by convention, not by infrastructure:
 ## Requirements
 
 The method and the v0.1 adapter do not need the same things.
+
+<details class="deep-dive">
+<summary>See method and adapter requirements</summary>
 
 ### Method
 
@@ -153,7 +179,14 @@ An adapter translates the same source into each assistant's format. None is impl
 
 > `/estado` reads PR and CI with `gh`; without `gh`, those columns show `?` or `—`.
 
+</details>
+
 ## Project fields
+
+Bootstrap asks for those values once and writes them to `harness.config.json` and the contract. If a placeholder is left unresolved, it fails.
+
+<details class="deep-dive">
+<summary>See the fields bootstrap asks for</summary>
 
 | Field | Example |
 |---|---|
@@ -165,7 +198,7 @@ An adapter translates the same source into each assistant's format. None is impl
 | Review copies | `.review` |
 | Main branch | `main` |
 
-Bootstrap asks for those values once and writes them to `harness.config.json` and the contract. If a placeholder is left unresolved, it fails.
+</details>
 
 ## What not to copy
 
@@ -178,9 +211,14 @@ Bootstrap asks for those values once and writes them to `harness.config.json` an
 
 The site and the template are versioned separately. `data/template.json` fixes the version this website documents; `npm run check:template` fails if the published manifest and the local copy diverge.
 
+<details class="deep-dive">
+<summary>See the update process</summary>
+
 Updating is not an automatic merge: each release is compared and ported by hand. Review `docs/harness.md` (which rule changed and why), `AGENTS.md`, the commands under `.opencode/` and the scripts; then run `docs-sync --check`, `check-secrets` and the tests. If the change touches the contract, update `template.json` and the website version too.
 
 The detail is in the template [README](https://github.com/acandaldev/openspec-software-factory-template#actualizar-el-template).
+
+</details>
 
 ## How to know it works
 

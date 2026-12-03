@@ -1,5 +1,9 @@
 # Quién hace qué
 
+<details class="deep-dive">
+<summary>Ver los agentes</summary>
+
+
 El método separa cinco responsabilidades que un agente único mezcla: coordinar, implementar, revisar código, revisar especificaciones y curar el harness. Las tres primeras forman el bucle de tarea; las otras dos se ejecutan fuera de él. Cada una tiene su contexto, su modelo y sus límites.
 
 > El **coordinador** y el **curador** son **sesión principal**, no subagentes: son los únicos que pueden pedir permisos y hablar con el usuario. Los subagentes son `implementer`, `reviewer` y `openspec-reviewer`.
@@ -92,5 +96,8 @@ El nivel de la tarea decide el modelo y el tamaño del lote. No se mezclan nivel
 ## Permisos
 
 Un subagente no puede aprobar una confirmación: no hay usuario en su sesión. Por eso se define por adelantado qué puede ejecutar y qué no. Lo irreversible se deniega; lo rutinario se permite; lo dudoso se pregunta al humano en el coordinador.
+
+</details>
+
 
 </details>

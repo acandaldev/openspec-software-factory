@@ -1,5 +1,10 @@
 # Qué añade la fábrica a OpenSpec
 
+<details class="deep-dive">
+<summary>Ver la comparación</summary>
+
+<a id="comparativa-contenido"></a>
+
 OpenSpec ya resuelve la especificación: propuesta, requisitos, escenarios y tareas. La fábrica no compite con eso; lo ejecuta. Esta sección separa lo que aporta cada capa, sin vender humo.
 
 ## Comparación honesta
@@ -53,3 +58,6 @@ La arquitectura de cuatro piezas —contexto, agente, traza y curador— aparece
 - **Meta-harness**: la idea de que el harness se instala con un plan visible y se puede auditar.
 
 La diferencia es el punto de partida: aquí el contrato es OpenSpec y el objetivo es que el agente lo ejecute sin perder la evidencia.
+
+
+</details>

@@ -1,5 +1,9 @@
 # El problema no es escribir código
 
+<details class="deep-dive" open>
+<summary>Ver el problema</summary>
+
+
 El cuello de botella de un agente no es la velocidad con la que escribe. Es todo lo que ocurre alrededor: qué leer, qué decidir, qué demostrar y qué corregir después.
 
 ## Tres síntomas
@@ -40,3 +44,6 @@ No resuelve la segunda: **quién lo ejecuta, con qué evidencia y cómo se corri
 | Cuándo para | — | Paradas tasadas |
 
 La fábrica no sustituye a OpenSpec: lo ejecuta.
+
+
+</details>

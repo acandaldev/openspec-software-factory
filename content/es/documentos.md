@@ -1,5 +1,9 @@
 # Un hecho, un sitio
 
+<details class="deep-dive">
+<summary>Ver los documentos</summary>
+
+
 La documentación no es un archivo: es el contexto que el agente lee antes de trabajar. Si un dato vive en dos sitios, uno de los dos acabará mintiendo.
 
 ## Las capas
@@ -69,3 +73,6 @@ Separar quién lee de quién escribe evita que un agente reescriba el contrato p
 - El detalle de una tarea: eso va en su traza y su commit.
 
 Documentar de más cuesta contexto en cada turno. Documentar de menos cuesta rework. La regla es: **lo que el agente necesita para no equivocarse, y nada más**.
+
+
+</details>

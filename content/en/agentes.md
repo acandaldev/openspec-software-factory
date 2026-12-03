@@ -1,5 +1,9 @@
 # Who does what
 
+<details class="deep-dive">
+<summary>See the agents</summary>
+
+
 The method separates five responsibilities that a single agent mixes: coordinate, implement, review code, review specifications and curate the harness. The first three form the task loop; the other two run outside it. Each has its own context, model and limits.
 
 > The **coordinator** and the **curator** are the **main session**, not subagents: they are the only ones that can ask for permissions and talk to the user. The subagents are `implementer`, `reviewer` and `openspec-reviewer`.
@@ -92,5 +96,8 @@ The task level decides the model and the batch size. Levels are not mixed: the h
 ## Permissions
 
 A subagent cannot approve a confirmation: there is no user in its session. That is why what it may run is defined in advance. Irreversible actions are denied; routine ones are allowed; doubtful ones are escalated to the human in the coordinator.
+
+</details>
+
 
 </details>

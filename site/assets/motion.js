@@ -23,6 +23,8 @@
 
     // Aparición de secciones y diagramas.
     for (const element of document.querySelectorAll("[data-reveal]")) {
+      const parentDetails = element.closest("details");
+      if (parentDetails && parentDetails !== element) continue;
       gsap.fromTo(
         element,
         { opacity: 0, y: 10 },
@@ -40,6 +42,7 @@
     for (const element of document.querySelectorAll(
       "main .table-wrap, main blockquote, main:not(.page-index) pre",
     )) {
+      if (element.closest("details")) continue;
       gsap.from(element, {
         opacity: 0,
         y: 10,
@@ -117,6 +120,7 @@
 
     // Diagramas: líneas, estado de mutación, punto de flujo y grupos.
     for (const svg of document.querySelectorAll("main svg.diagram")) {
+      if (svg.closest("details")) continue;
       const paths = svg.querySelectorAll(".draw");
       if (paths.length) {
         gsap.set(paths, { strokeDasharray: 1, strokeDashoffset: 1 });
@@ -144,7 +148,7 @@
           duration: 0.45,
           stagger: 0.08,
           ease: "power1.out",
-          scrollTrigger: { trigger: svg, start: "top 80%", once: true },
+          scrollTrigger: { trigger: svg, start: "top 88%", once: true },
         });
       }
 

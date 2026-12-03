@@ -1,5 +1,9 @@
 # Evidence decides, not the agent
 
+<details class="deep-dive">
+<summary>See the gates</summary>
+
+
 An agent can say "it is done". The gates decide whether that is true. The rule is simple: **no evidence, no commit**.
 
 <svg class="diagram" viewBox="0 0 760 280" role="img" aria-label="Gate pipeline: build, tests, format, spec and mutation">
@@ -123,3 +127,6 @@ Gates do not decide everything. The loop stops when:
 - CI fails for a cause the retry does not fix.
 
 Every stop leaves a reason. Without a reason, there is no way to fix the cause.
+
+
+</details>

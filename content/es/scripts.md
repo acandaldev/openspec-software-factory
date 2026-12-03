@@ -1,5 +1,9 @@
 # Pocos scripts, y cada uno con un dueño
 
+<details class="deep-dive">
+<summary>Ver los scripts</summary>
+
+
 La tentación es automatizar con scripts. El método hace lo contrario: escribe reglas en texto y deja scripts solo para lo que un texto no puede garantizar.
 
 ## La regla
@@ -92,3 +96,6 @@ Las herramientas de diagnóstico personal —medir tiempos, listar tests lentos�
 ## Workflows
 
 Los workflows no son scripts: son el esqueleto del CI. Cada proyecto define los suyos; la tabla de patrones y disparadores vive en [Gates → CI](metodo.html#ci).
+
+
+</details>

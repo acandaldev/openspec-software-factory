@@ -1,5 +1,9 @@
 # One fact, one place
 
+<details class="deep-dive">
+<summary>See the documents</summary>
+
+
 Documentation is not an archive: it is the context the agent reads before working. If a piece of data lives in two places, one of them will eventually lie.
 
 ## The layers
@@ -69,3 +73,6 @@ Separating who reads from who writes prevents an agent from rewriting the contra
 - The detail of a task: that belongs to its trace and its commit.
 
 Documenting too much costs context every turn. Documenting too little costs rework. The rule is: **what the agent needs in order not to be wrong, and nothing more**.
+
+
+</details>

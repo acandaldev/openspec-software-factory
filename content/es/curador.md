@@ -1,5 +1,9 @@
 # El curador: la pieza que hace que la fábrica aprenda
 
+<details class="deep-dive">
+<summary>Ver el curador</summary>
+
+
 Sin curador, una fábrica hace trabajo. Con curador, **mejora el sistema que hace el trabajo**. La diferencia entre las dos es la misma que entre un workflow y una fábrica.
 
 > El curador no es un agente autónomo: es el comando `/curar` de la sesión principal, guiado por el registro de `docs/harness.md`.
@@ -80,3 +84,6 @@ Diez minutos bastan si la traza existe. Sin traza, el curador adivina, y un cura
 ## Lo que no es
 
 No es un informe bonito para enseñar. Es un **sistema de control**: si una regla no se puede comprobar, no es una regla, es una intención.
+
+
+</details>

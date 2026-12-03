@@ -1,5 +1,10 @@
 # Glosario
 
+<details class="deep-dive">
+<summary>Ver el glosario</summary>
+
+<a id="glosario-contenido"></a>
+
 > Los términos que usa la web y el harness, en una sola tabla. Si un documento usa una palabra distinta para lo mismo, es un bug de vocabulario.
 
 | Término | Qué significa |
@@ -21,6 +26,9 @@
 | **Delta** | La corrección de una tarea después de un veredicto con hallazgos. |
 | **Traza** | El registro de qué se hizo, con qué agente, coste y resultado. |
 | **Curador** | El rol que convierte la traza en propuestas para mejorar el harness. |
-| **Estado** | La situación de un cambio en `/estado`: `listo`, `mergear`, `esperando`, `aparcado`, `bloqueado`, `completo` o `archivado`. Ver [la tabla de estados](faq.html#estado-el-observador-determinista). |
+| **Estado** | La situación de un cambio en `/estado`: `listo`, `mergear`, `esperando`, `aparcado`, `bloqueado`, `completo` o `archivado`. Ver [la tabla de estados](faq.html#tabla-de-estados). |
 | **Spec** | El contrato verificable de lo que debe ser verdad; OpenSpec lo organiza en requisitos y escenarios. |
 | **Harness** | El conjunto de agentes, permisos, comandos y scripts que ejecutan el método. En la v0.1, OpenCode. |
+
+
+</details>

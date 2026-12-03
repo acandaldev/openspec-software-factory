@@ -1,5 +1,10 @@
 # What the factory adds to OpenSpec
 
+<details class="deep-dive">
+<summary>See the comparison</summary>
+
+<a id="comparison-content"></a>
+
 OpenSpec already solves specification: proposal, requirements, scenarios and tasks. The factory does not compete with that; it executes it. This section separates what each layer contributes, without hype.
 
 ## Honest comparison
@@ -53,3 +58,6 @@ The four-part architecture —context, agent, trace and curator— appears acros
 - **Meta-harness**: the idea that the harness is installed with a visible plan and can be audited.
 
 The difference is the starting point: here the contract is OpenSpec and the goal is for the agent to execute it without losing the evidence.
+
+
+</details>

@@ -1,5 +1,9 @@
 # The curator: the part that makes the factory learn
 
+<details class="deep-dive">
+<summary>See the curator</summary>
+
+
 Without a curator, a factory does work. With a curator, **the system that does the work improves**. The difference between the two is the difference between a workflow and a factory.
 
 > The curator is not an autonomous agent: it is the main session's `/curar` command, guided by the `docs/harness.md` record.
@@ -80,3 +84,6 @@ Ten minutes are enough if the trace exists. Without a trace, the curator guesses
 ## What it is not
 
 It is not a pretty report to show off. It is a **control system**: if a rule cannot be checked, it is not a rule, it is an intention.
+
+
+</details>

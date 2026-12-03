@@ -31,13 +31,31 @@ Un cambio mínimo, `saludos`: un bloque y tres tareas. Es el mismo bucle que el 
 /opsx-archive saludos
 ```
 
-Qué deja cada paso:
-
-- `/opsx-propose` crea proposal, spec, design y `tasks.md`; el cambio se llama `saludos`.
-- `/openspec-review` aprueba el contrato o deja los hallazgos con su disposición.
-- `/implementar` y `/revisar` cierran `1.1` con su commit y su veredicto.
-- `/coordinar` encadena `1.2` y `1.3`, revisa el bloque y para antes de la PR.
-- El merge cierra el bloque; `/curar` propone reglas y el cierre (`/openspec-review`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive`) archiva el cambio.
+<div class="story quick-flow" data-reveal>
+  <div class="story-step">
+    <span class="story-label">Spec</span>
+    <strong>Proponer</strong>
+    <p><code>/opsx-propose</code> crea proposal, spec, design y tasks.</p>
+  </div>
+  <div class="story-arrow" aria-hidden="true">→</div>
+  <div class="story-step">
+    <span class="story-label">Revisión</span>
+    <strong>Revisar</strong>
+    <p><code>/openspec-review</code> aprueba el contrato o deja hallazgos.</p>
+  </div>
+  <div class="story-arrow" aria-hidden="true">→</div>
+  <div class="story-step">
+    <span class="story-label">Implementación</span>
+    <strong>Implementar</strong>
+    <p><code>/implementar</code> y <code>/revisar</code> cierran <code>1.1</code>; <code>/coordinar</code> hace el resto.</p>
+  </div>
+  <div class="story-arrow" aria-hidden="true">→</div>
+  <div class="story-step">
+    <span class="story-label">Cierre</span>
+    <strong>Cerrar</strong>
+    <p>Merge, <code>/curar</code> y la secuencia de archivo.</p>
+  </div>
+</div>
 
 > El ejemplo completo, con dos bloques y once tareas, sigue debajo. Los términos —cambio, bloque, carril, tarea, nivel, gate, mutación— están en el [glosario](metodo.html#glosario).
 
@@ -86,7 +104,10 @@ Los bloques y los niveles **los escribe la planificación**, normalmente con `/o
 
 ## Paso a paso
 
-### 1. Planificar el cambio
+Diez pasos; despliega el que te interese. El ejemplo rápido de arriba ya muestra el orden.
+
+<details class="deep-dive">
+<summary><span class="step-index">1</span> Planificar el cambio</summary>
 
 **Comando:** `/opsx-propose "una app de notas con etiquetas, búsqueda y archivo"`
 
@@ -96,7 +117,10 @@ Los bloques y los niveles **los escribe la planificación**, normalmente con `/o
 
 **Por qué ahora:** sin `tasks.md` no hay nada que implementar ni revisar. El contrato es la entrada del resto del proceso.
 
-### 2. Revisar el contrato antes de codificar
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">2</span> Revisar el contrato antes de codificar</summary>
 
 **Comando:** `/openspec-review notas`
 
@@ -106,7 +130,10 @@ Los bloques y los niveles **los escribe la planificación**, normalmente con `/o
 
 **Por qué ahora:** cambiar el plan es barato; cambiar código construido sobre un plan equivocado, no.
 
-### 3. Implementar la tarea `[HARD]` del bloque 1
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">3</span> Implementar la tarea <code>[HARD]</code> del bloque 1</summary>
 
 **Comando:** `/implementar notas 1.1`
 
@@ -116,7 +143,10 @@ Los bloques y los niveles **los escribe la planificación**, normalmente con `/o
 
 **Por qué ahora:** `1.1` es `[HARD]`: toca datos. Se hace sola y se revisa sola para no arrastrar un error de base a las tareas siguientes.
 
-### 4. Revisar `1.1`
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">4</span> Revisar <code>1.1</code></summary>
 
 **Comando:** `/revisar notas 1.1`
 
@@ -126,7 +156,10 @@ Los bloques y los niveles **los escribe la planificación**, normalmente con `/o
 
 **Por qué ahora:** `[HARD]` se revisa por tarea. Es mejor descubrir un fallo en `1.1` que en la PR del bloque.
 
-### 5. Terminar el bloque 1
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">5</span> Terminar el bloque 1</summary>
 
 **Comando:** `/coordinar notas 1`
 
@@ -138,13 +171,19 @@ Los bloques y los niveles **los escribe la planificación**, normalmente con `/o
 
 Si prefieres controlar cada lote, puedes usar `/implementar notas 1.2-1.3`, `/implementar notas 1.4-1.6` y cerrar con `/revisar notas 1.2-1.6` (revisando también el primer lote si estrenas el carril con él). Es el mismo trabajo con más llamadas.
 
-### 6. Abrir y mergear la PR del bloque 1
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">6</span> Abrir y mergear la PR del bloque 1</summary>
 
 **Qué pasa:** la rama `feat/notas-1` se convierte en una PR contra `main`. El CI ejecuta la suite completa. Cuando está en verde y la revisión está registrada, se mergea con merge commit, nunca con squash: los trailers del brief se perderían.
 
 **Qué miras:** CI verde y PR mergeada; **sin deploy todavía**. El bloque integra en `main`; el despliegue se lanza al cerrar el carril. No mezcles dos bloques en la misma PR.
 
-### 7. Curar el bloque 1
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">7</span> Curar el bloque 1</summary>
 
 **Comando:** `/curar notas 1`
 
@@ -154,7 +193,10 @@ Si prefieres controlar cada lote, puedes usar `/implementar notas 1.2-1.3`, `/im
 
 **Por qué ahora:** acabas de cerrar un bloque y la traza está fresca. Curar por tarea sería ruido; curar al final del cambio, demasiado tarde.
 
-### 8. Implementar la tarea `[HARD]` del bloque 2
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">8</span> Implementar la tarea <code>[HARD]</code> del bloque 2</summary>
 
 **Comandos:** `/implementar notas 2.1` y después `/revisar notas 2.1`
 
@@ -162,7 +204,10 @@ Si prefieres controlar cada lote, puedes usar `/implementar notas 1.2-1.3`, `/im
 
 **Qué miras:** el mismo tipo de evidencia: tarea marcada, commit, tests, mutación y veredicto. Si el revisor pide cambios, se corrige antes de seguir.
 
-### 9. Terminar el bloque 2
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">9</span> Terminar el bloque 2</summary>
 
 **Comando:** `/coordinar notas 2`
 
@@ -170,7 +215,10 @@ Si prefieres controlar cada lote, puedes usar `/implementar notas 1.2-1.3`, `/im
 
 **Qué miras:** las cinco tareas del bloque cerradas, la suite completa en verde, la PR mergeada y el deploy del carril en verde.
 
-### 10. Curar el bloque 2 y cerrar el cambio
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">10</span> Curar el bloque 2 y cerrar el cambio</summary>
 
 **Comando:** `/curar notas 2`
 
@@ -186,6 +234,8 @@ Después, con el cambio ya implementado, mergeado y desplegado en pre:
 **Qué pasa:** `/openspec-review` comprueba que las specs, el diseño y las tareas siguen contando lo mismo. `/opsx-verify` verifica que lo implementado coincide. `/opsx-sync` actualiza las specs vivas. `/opsx-archive` archiva el cambio.
 
 **Qué miras:** el cambio en `openspec/changes/archive/`, las specs actualizadas y la documentación sincronizada. Si la traza dejó algo importante, `/curar notas` puede proponer una última tanda antes de archivar.
+
+</details>
 
 ## El fallo que enseña más que el camino feliz
 

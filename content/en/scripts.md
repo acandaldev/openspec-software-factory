@@ -1,5 +1,9 @@
 # Few scripts, each with an owner
 
+<details class="deep-dive">
+<summary>See the scripts</summary>
+
+
 The temptation is to automate with scripts. The method does the opposite: it writes rules as text and keeps scripts only for what text cannot guarantee.
 
 ## The rule
@@ -92,3 +96,6 @@ Personal diagnostic tools —measuring time, listing slow tests— have no CI co
 ## Workflows
 
 Workflows are not scripts: they are the CI skeleton. Each project defines its own; the table of patterns and triggers lives in [Gates → CI](metodo.html#ci).
+
+
+</details>

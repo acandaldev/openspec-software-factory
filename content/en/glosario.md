@@ -1,5 +1,10 @@
 # Glossary
 
+<details class="deep-dive">
+<summary>See the glossary</summary>
+
+<a id="glossary-content"></a>
+
 > The terms the website and the harness use, in one table. If a document uses a different word for the same thing, it is a vocabulary bug.
 
 | Term | What it means |
@@ -21,6 +26,9 @@
 | **Delta** | The fix of a task after a verdict with findings. |
 | **Trace** | The record of what was done, with which agent, cost and result. |
 | **Curator** | The role that turns the trace into proposals to improve the harness. |
-| **State** | A change's situation in `/estado`: `listo`, `mergear`, `esperando`, `aparcado`, `bloqueado`, `completo` or `archivado`. See [the state table](faq.html#estado-the-deterministic-observer). |
+| **State** | A change's situation in `/estado`: `listo`, `mergear`, `esperando`, `aparcado`, `bloqueado`, `completo` or `archivado`. See [the state table](faq.html#state-table). |
 | **Spec** | The verifiable contract of what must be true; OpenSpec organizes it into requirements and scenarios. |
 | **Harness** | The set of agents, permissions, commands and scripts that execute the method. In v0.1, OpenCode. |
+
+
+</details>

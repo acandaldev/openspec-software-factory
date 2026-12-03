@@ -1,5 +1,9 @@
 # Cuatro bucles, una sola dirección
 
+<details class="deep-dive">
+<summary>Ver los cuatro bucles</summary>
+
+
 El método se entiende por sus bucles. Cada uno tiene una cadencia, un artefacto y una puerta. Lo que cambia entre ellos no es la herramienta: es el nivel de decisión.
 
 <svg class="diagram" viewBox="0 0 760 380" role="img" aria-label="Bucles anidados: proyecto, cambio, bloque y tarea">
@@ -77,3 +81,6 @@ La autonomía no es «no preguntar nunca». Es saber exactamente cuándo parar:
 - El umbral de contexto, antes de que el modelo pierda el hilo.
 
 Todo lo demás sigue solo. Y cada parada deja motivo, para que el curador pueda corregir la causa.
+
+
+</details>

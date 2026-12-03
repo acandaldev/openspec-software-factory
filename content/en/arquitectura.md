@@ -1,5 +1,9 @@
 # Four parts, one factory
 
+<details class="deep-dive">
+<summary>See the four parts</summary>
+
+
 The thesis is simple: an agent does not improve because of a better model, but because of a system around it that says what to read, what to produce, how to prove it, and what to fix afterwards.
 
 <svg class="diagram" viewBox="0 90 760 220" role="img" aria-label="Cycle: context, agents, trace and curator">
@@ -92,3 +96,6 @@ Without this part, the factory stays flat: it does the work, but it does not lea
 - **Deterministic gates.** What a command can prove, a model should not decide.
 - **The human at the gates.** Scope, permissions, merge and production.
 - **Evidence wins.** Without a build, a test or a capture, it is not done.
+
+
+</details>

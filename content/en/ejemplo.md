@@ -31,13 +31,31 @@ A minimal change, `greetings`: one block and three tasks. It is the same loop as
 /opsx-archive greetings
 ```
 
-What each step leaves behind:
-
-- `/opsx-propose` creates proposal, spec, design and `tasks.md`; the change is called `greetings`.
-- `/openspec-review` approves the contract or leaves the findings with their disposition.
-- `/implementar` and `/revisar` close `1.1` with its commit and verdict.
-- `/coordinar` chains `1.2` and `1.3`, reviews the block and stops before the PR.
-- The merge closes the block; `/curar` proposes rules and closure (`/openspec-review`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive`) archives the change.
+<div class="story quick-flow" data-reveal>
+  <div class="story-step">
+    <span class="story-label">Spec</span>
+    <strong>Propose</strong>
+    <p><code>/opsx-propose</code> creates proposal, spec, design and tasks.</p>
+  </div>
+  <div class="story-arrow" aria-hidden="true">→</div>
+  <div class="story-step">
+    <span class="story-label">Review</span>
+    <strong>Review</strong>
+    <p><code>/openspec-review</code> approves the contract or leaves findings.</p>
+  </div>
+  <div class="story-arrow" aria-hidden="true">→</div>
+  <div class="story-step">
+    <span class="story-label">Build</span>
+    <strong>Implement</strong>
+    <p><code>/implementar</code> and <code>/revisar</code> close <code>1.1</code>; <code>/coordinar</code> does the rest.</p>
+  </div>
+  <div class="story-arrow" aria-hidden="true">→</div>
+  <div class="story-step">
+    <span class="story-label">Close</span>
+    <strong>Close</strong>
+    <p>Merge, <code>/curar</code> and the archive sequence.</p>
+  </div>
+</div>
 
 > The full example, with two blocks and eleven tasks, follows below. The terms —change, block, lane, task, level, gate, mutation— are in the [glossary](metodo.html#glossary).
 
@@ -86,7 +104,10 @@ Blocks and levels are **written during planning**, normally with `/opsx-propose`
 
 ## Step by step
 
-### 1. Plan the change
+Ten steps; expand the one you need. The quick example above already shows the order.
+
+<details class="deep-dive">
+<summary><span class="step-index">1</span> Plan the change</summary>
 
 **Command:** `/opsx-propose "a notes app with tags, search and archive"`
 
@@ -96,7 +117,10 @@ Blocks and levels are **written during planning**, normally with `/opsx-propose`
 
 **Why now:** without `tasks.md` there is nothing to implement or review. The contract is the input for the rest of the process.
 
-### 2. Review the contract before coding
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">2</span> Review the contract before coding</summary>
 
 **Command:** `/openspec-review notes`
 
@@ -106,7 +130,10 @@ Blocks and levels are **written during planning**, normally with `/opsx-propose`
 
 **Why now:** changing the plan is cheap; changing code built on a wrong plan is not.
 
-### 3. Implement the `[HARD]` task of block 1
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">3</span> Implement the <code>[HARD]</code> task of block 1</summary>
 
 **Command:** `/implementar notes 1.1`
 
@@ -116,7 +143,10 @@ Blocks and levels are **written during planning**, normally with `/opsx-propose`
 
 **Why now:** `1.1` is `[HARD]`: it touches data. It runs alone and is reviewed alone so a database mistake does not leak into the next tasks.
 
-### 4. Review `1.1`
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">4</span> Review <code>1.1</code></summary>
 
 **Command:** `/revisar notes 1.1`
 
@@ -126,7 +156,10 @@ Blocks and levels are **written during planning**, normally with `/opsx-propose`
 
 **Why now:** `[HARD]` is reviewed per task. It is better to find a bug in `1.1` than in the block PR.
 
-### 5. Finish block 1
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">5</span> Finish block 1</summary>
 
 **Command:** `/coordinar notes 1`
 
@@ -138,13 +171,19 @@ Blocks and levels are **written during planning**, normally with `/opsx-propose`
 
 If you prefer to control each batch, use `/implementar notes 1.2-1.3`, `/implementar notes 1.4-1.6` and close with `/revisar notes 1.2-1.6` (also reviewing the first batch when opening a new lane with it). It is the same work with more calls.
 
-### 6. Open and merge the block 1 PR
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">6</span> Open and merge the block 1 PR</summary>
 
 **What happens:** branch `feat/notes-1` becomes a PR against `main`. CI runs the full suite. When it is green and the review is recorded, it is merged with a merge commit, never squash: the brief trailers would be lost.
 
 **What you look at:** green CI and a merged PR; **no deploy yet**. The block integrates into `main`; the deploy is launched at lane close. Do not mix two blocks in the same PR.
 
-### 7. Curate block 1
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">7</span> Curate block 1</summary>
 
 **Command:** `/curar notes 1`
 
@@ -154,7 +193,10 @@ If you prefer to control each batch, use `/implementar notes 1.2-1.3`, `/impleme
 
 **Why now:** you just closed a block and the trace is fresh. Curating per task would be noise; curating at the end of the change would be too late.
 
-### 8. Implement the `[HARD]` task of block 2
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">8</span> Implement the <code>[HARD]</code> task of block 2</summary>
 
 **Commands:** `/implementar notes 2.1` and then `/revisar notes 2.1`
 
@@ -162,7 +204,10 @@ If you prefer to control each batch, use `/implementar notes 1.2-1.3`, `/impleme
 
 **What you look at:** the same kind of evidence: marked task, commit, tests, mutation and verdict. If the reviewer asks for changes, fix them before moving on.
 
-### 9. Finish block 2
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">9</span> Finish block 2</summary>
 
 **Command:** `/coordinar notes 2`
 
@@ -170,7 +215,10 @@ If you prefer to control each batch, use `/implementar notes 1.2-1.3`, `/impleme
 
 **What you look at:** the five block tasks closed, the full suite green, the PR merged and the lane deploy green.
 
-### 10. Curate block 2 and close the change
+</details>
+
+<details class="deep-dive">
+<summary><span class="step-index">10</span> Curate block 2 and close the change</summary>
 
 **Command:** `/curar notes 2`
 
@@ -186,6 +234,8 @@ Then, with the change implemented, merged and deployed to pre:
 **What happens:** `/openspec-review` checks that specs, design and tasks still tell the same story. `/opsx-verify` verifies that the implementation matches. `/opsx-sync` updates the living specs. `/opsx-archive` archives the change.
 
 **What you look at:** the change under `openspec/changes/archive/`, the updated specs and synchronized documentation. If the trace left something important, `/curar notes` may propose one last batch before archiving.
+
+</details>
 
 ## The failure that teaches more than the happy path
 

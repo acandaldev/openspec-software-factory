@@ -1,5 +1,9 @@
 # The problem is not writing code
 
+<details class="deep-dive" open>
+<summary>See the problem</summary>
+
+
 An agent's bottleneck is not how fast it writes. It is everything around it: what to read, what to decide, what to prove and what to fix afterwards.
 
 ## Three symptoms
@@ -40,3 +44,6 @@ It does not solve the second half: **who executes it, with what evidence, and ho
 | When to stop | — | Explicit stops |
 
 The factory does not replace OpenSpec: it executes it.
+
+
+</details>

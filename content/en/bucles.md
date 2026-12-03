@@ -1,5 +1,9 @@
 # Four loops, one direction
 
+<details class="deep-dive">
+<summary>See the four loops</summary>
+
+
 The method is understood through its loops. Each has a cadence, an artifact and a gate. What changes between them is not the tool: it is the level of decision.
 
 <svg class="diagram" viewBox="0 0 760 380" role="img" aria-label="Nested loops: project, change, block and task">
@@ -77,3 +81,6 @@ Autonomy is not "never ask". It is knowing exactly when to stop:
 - The context threshold, before the model loses the thread.
 
 Everything else keeps going. And every stop leaves a reason, so the curator can fix the cause.
+
+
+</details>

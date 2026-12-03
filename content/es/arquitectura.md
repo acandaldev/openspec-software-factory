@@ -1,5 +1,9 @@
 # Cuatro piezas, una fábrica
 
+<details class="deep-dive">
+<summary>Ver las cuatro piezas</summary>
+
+
 La tesis es sencilla: un agente no mejora por tener un modelo mejor, sino por tener un sistema alrededor que le diga qué leer, qué producir, cómo demostrarlo y qué corregir después.
 
 <svg class="diagram" viewBox="0 90 760 220" role="img" aria-label="Ciclo: contexto, agentes, traza y curador">
@@ -92,3 +96,6 @@ Sin esta pieza, la fábrica se queda plana: hace el trabajo, pero no aprende.
 - **Gates deterministas.** Lo que se puede comprobar con un comando, no lo decide un modelo.
 - **El humano en las puertas.** Alcance, permisos, merge y producción.
 - **La evidencia manda.** Sin build, test o captura, no está hecho.
+
+
+</details>

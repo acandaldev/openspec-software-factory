@@ -1,5 +1,9 @@
 # La evidencia decide, no el agente
 
+<details class="deep-dive">
+<summary>Ver los gates</summary>
+
+
 Un agente puede decir «está hecho». Los gates deciden si es verdad. La regla es simple: **sin evidencia, no hay commit**.
 
 <svg class="diagram" viewBox="0 0 760 280" role="img" aria-label="Pipeline de gates: build, tests, formato, spec y mutación">
@@ -123,3 +127,6 @@ Los gates no deciden todo. El bucle para cuando:
 - El CI falla por una causa que el reintento no arregla.
 
 Cada parada deja el motivo. Sin motivo, no hay forma de corregir la causa.
+
+
+</details>

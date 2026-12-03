@@ -4,6 +4,10 @@ Si no sabes qué comando toca, ejecuta `/estado`: lanza `docs-sync --estado` y d
 
 ## ¿Qué comando uso?
 
+<details class="deep-dive" open>
+<summary>Ver tabla de comandos y ámbitos</summary>
+
+
 | Si quieres… | Comando | Quién lo ejecuta |
 |---|---|---|
 | Crear el cambio y sus artefactos | `/opsx-propose` | sesión principal |
@@ -26,9 +30,70 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 | Gate | `/revisar` | si la evidencia cumple; no es opcional |
 | Cierre | `/curar`, `/opsx-verify`, `/opsx-sync`, `/opsx-archive` | qué regla cambia y cuándo se archiva |
 
+
+</details>
+
 ## `/estado`: el observador determinista
 
 `/estado` ejecuta `node scripts/docs-sync.mjs --estado` y muestra su salida **tal cual**. No interpreta el estado ni ejecuta la recomendación.
+
+<svg class="diagram" viewBox="0 0 760 240" role="img" aria-label="Estados de /estado: listo, mergear, completo y archivado; paradas bloqueado, esperando y aparcado">
+  <defs>
+    <marker id="state-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6ee7a8"/>
+    </marker>
+  </defs>
+
+  <g>
+    <rect x="20" y="40" width="150" height="62" rx="12" fill="#0d1319" stroke="#6ee7a8"/>
+    <text x="95" y="66" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="15" font-weight="600">listo</text>
+    <text x="95" y="86" text-anchor="middle" fill="#93a4b3" font-family="system-ui" font-size="11">hay tarea o carril</text>
+  </g>
+  <g>
+    <rect x="230" y="40" width="150" height="62" rx="12" fill="#0d1319" stroke="#6ee7a8"/>
+    <text x="305" y="66" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="15" font-weight="600">mergear</text>
+    <text x="305" y="86" text-anchor="middle" fill="#93a4b3" font-family="system-ui" font-size="11">PR sin mergear</text>
+  </g>
+  <g>
+    <rect x="440" y="40" width="150" height="62" rx="12" fill="#0d1319" stroke="#6ee7a8"/>
+    <text x="515" y="66" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="15" font-weight="600">completo</text>
+    <text x="515" y="86" text-anchor="middle" fill="#93a4b3" font-family="system-ui" font-size="11">todo mergeado</text>
+  </g>
+  <g>
+    <rect x="650" y="40" width="90" height="62" rx="12" fill="#0d1319" stroke="#22303a"/>
+    <text x="695" y="66" text-anchor="middle" fill="#e6edf3" font-family="system-ui" font-size="14" font-weight="600">archivado</text>
+    <text x="695" y="86" text-anchor="middle" fill="#93a4b3" font-family="system-ui" font-size="11">historial</text>
+  </g>
+
+  <line pathLength="1" x1="170" y1="71" x2="230" y2="71" stroke="#6ee7a8" stroke-width="2" marker-end="url(#state-arrow)"/>
+  <line pathLength="1" x1="380" y1="71" x2="440" y2="71" stroke="#6ee7a8" stroke-width="2" marker-end="url(#state-arrow)"/>
+  <line pathLength="1" x1="590" y1="71" x2="650" y2="71" stroke="#6ee7a8" stroke-width="2" marker-end="url(#state-arrow)"/>
+
+  <path d="M95 102v38" stroke="#f0b429" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="110" y="126" fill="#f0b429" font-family="system-ui" font-size="10">si no puede avanzar</text>
+
+  <rect x="20" y="150" width="720" height="72" rx="14" fill="#10161c" stroke="#22303a" stroke-dasharray="4 4"/>
+  <text x="36" y="172" fill="#93a4b3" font-family="system-ui" font-size="10" letter-spacing="0.08em">PARADAS</text>
+
+  <g>
+    <rect x="36" y="182" width="220" height="28" rx="8" fill="#0d1319" stroke="#f87171"/>
+    <text x="48" y="200" fill="#f87171" font-family="system-ui" font-size="12" font-weight="600">bloqueado</text>
+    <text x="120" y="200" fill="#93a4b3" font-family="system-ui" font-size="11">CI rojo o árbol sucio</text>
+  </g>
+  <g>
+    <rect x="270" y="182" width="220" height="28" rx="8" fill="#0d1319" stroke="#f0b429"/>
+    <text x="282" y="200" fill="#f0b429" font-family="system-ui" font-size="12" font-weight="600">esperando</text>
+    <text x="362" y="200" fill="#93a4b3" font-family="system-ui" font-size="11">CI en curso</text>
+  </g>
+  <g>
+    <rect x="504" y="182" width="220" height="28" rx="8" fill="#0d1319" stroke="#22303a"/>
+    <text x="516" y="200" fill="#93a4b3" font-family="system-ui" font-size="12" font-weight="600">aparcado</text>
+    <text x="586" y="200" fill="#93a4b3" font-family="system-ui" font-size="11">sin tarea lista</text>
+  </g>
+</svg>
+
+<details class="deep-dive">
+<summary>Ver tabla, secuencia y estados</summary>
 
 | CAMBIO         | TAREAS | BLOQUE | CARRIL                | PR  | CI | ESTADO  | MOTIVO              |
 |----------------|--------|--------|-----------------------|-----|----|---------|---------------------|
@@ -52,6 +117,8 @@ SECUENCIA acme-notes · 6/6
 
 `ESTADO` tiene seis valores para los cambios activos:
 
+<a id="tabla-de-estados"></a>
+
 | Estado | Qué significa | Qué haces |
 |---|---|---|
 | `listo` | hay una tarea lista o un carril en curso | sigue la recomendación |
@@ -63,19 +130,39 @@ SECUENCIA acme-notes · 6/6
 
 `--historial` añade los archivados con `ESTADO = archivado` y una línea `ARCHIVADOS: N`; si hay curación pendiente, muestra `CURACIÓN: …`. PR y CI se leen con `gh`; sin `gh`, esas columnas muestran `?` o `—`. El detalle de la secuencia, la lectura del worktree y el fallback REST está en [Cómo se opera](operacion.html#docs-sync).
 
+</details>
+
 ## ¿Y el worktree del bloque?
+
+<details class="deep-dive">
+<summary>Ver cómo se abre y retira el carril</summary>
+
 
 `/coordinar` e `/implementar` gestionan el carril automáticamente: `worktree-deps.mjs open` sincroniza `main` con `--ff-only`, retira carriles anteriores ya mergeados y limpios, comprueba raíz limpia y artefactos aprobados, enlaza dependencias y mueve la sesión. `/curar` y el archivo retiran el último carril mergeado con `close <cambio>`. Si el carril del bloque anterior existe y **no** está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR anterior y el siguiente carril sale de `main` actualizado.
 
 `/preparar-carril` y `/cerrar-carril` siguen existiendo como mantenimiento opcional. El detalle de `worktree-deps` está en [Cómo se opera](operacion.html#worktree-deps).
 
+
+</details>
+
 ## ¿`/coordinar` es siempre el primero?
+
+<details class="deep-dive">
+<summary>Ver la respuesta</summary>
+
 
 No. Es el primero **de un bloque ya planificado**. Antes van `/opsx-propose` y `/openspec-review`.
 
 `/coordinar` no es el coordinador del proyecto entero: ejecuta las tareas listas de un bloque, en el orden del plan, y para en las paradas: una tarea `[HARD]` recién revisada, la tercera ronda de `CAMBIOS NECESARIOS`, un permiso, una colisión, un CI rojo o el fin del bloque.
 
+
+</details>
+
 ## ¿`/coordinar` decide si toca implementar, revisar o curar?
+
+<details class="deep-dive">
+<summary>Ver qué decide cada uno</summary>
+
 
 No. La decisión no es suya:
 
@@ -85,7 +172,14 @@ No. La decisión no es suya:
 
 Si un coordinador pudiera decidir si revisar, podría saltarse el gate. Por eso `/estado` recomienda y `/coordinar` ejecuta, pero ninguno sustituye al plan ni al nivel.
 
+
+</details>
+
 ## Las confusiones típicas
+
+<details class="deep-dive">
+<summary>Ver las diferencias</summary>
+
 
 ### `/implementar` vs `/coordinar`
 
@@ -99,22 +193,60 @@ Si un coordinador pudiera decidir si revisar, podría saltarse el gate. Por eso 
 
 `/curar` no revisa código: lee la traza y propone 0–3 filas para `docs/harness.md`. No cambia una regla sin aprobación. `/revisar` emite un veredicto sobre el alcance implementado.
 
+
+</details>
+
 ## ¿Dónde quedan los `WARNING` de una revisión?
+
+<details class="deep-dive">
+<summary>Ver dónde quedan</summary>
+
 
 En `tasks.md`, no en la conversación. `openspec-reviewer` cierra con una tabla de hallazgos y los contadores (`0 C · 7 W · 6 S`); el coordinador la copia a `## Hallazgos` con una disposición por fila, tomada de § Triaje: `corregido`, `Ahora`, `Bloque N`, `Después` o `Fuera`. `APROBADO` exige que no haya `CRITICAL` y que ninguna fila quede sin disposición: un `Ahora` se corrige antes de abrir carril, un `Bloque` entra como criterio de la tarea y `/curar` comprueba al archivar que no quede ninguno abierto. Se pregunta al usuario en bloque, una vez por ronda, solo si el hallazgo cambia alcance, toca contrato, la prioridad no está clara o el arreglo obliga a rehacer trabajo ya escrito.
 
+
+</details>
+
 ## ¿Qué hago si `/revisar` devuelve `CAMBIOS NECESARIOS`?
+
+<details class="deep-dive">
+<summary>Ver el procedimiento</summary>
+
 
 Se reabre la tarea, se corrige con el mismo `implementer` y se revisa el delta. El brief no se ablanda y el tope es de tres rondas; si la tercera sigue en rojo, se para y decide el usuario.
 
+
+</details>
+
 ## ¿Dónde queda la evidencia?
+
+<details class="deep-dive">
+<summary>Ver dónde se registra</summary>
+
 
 En la matriz **escenario → evidencia** del informe, en la sección `## Revisiones` de `tasks.md` y en los trailers del commit. Un test que solo comprueba el encolado no cubre un escenario de entrega.
 
+
+</details>
+
 ## ¿Qué es un bloque y un nivel?
+
+<details class="deep-dive">
+<summary>Ver la definición</summary>
+
 
 El **bloque** es el encabezado `## N.` de `tasks.md`; el **nivel** es la etiqueta de cada tarea (`[HARD]`, NORMAL o `[FAST]`). Ambos se escriben al planificar, no al coordinar. El nivel decide el modelo y la cadencia de revisión. [Ver el método](metodo.html#nivel-y-revision).
 
+
+</details>
+
 ## ¿Quién elige las decisiones de arquitectura en `/opsx-propose`?
 
+<details class="deep-dive">
+<summary>Ver cómo se decide</summary>
+
+
 El humano, nunca el agente en silencio. Si `design.md` requiere una decisión estructural no fijada ya por el repositorio —modelo de concurrencia, persistencia, colas, dependencias nuevas o fronteras entre módulos—, el coordinador presenta 2–3 opciones con sus *trade-offs* y espera elección antes de generar los artefactos. Si el patrón ya existe en el código, lo sigue sin preguntar y deja en `design.md` la opción elegida y las descartadas.
+
+
+</details>
