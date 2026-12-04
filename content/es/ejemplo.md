@@ -100,7 +100,7 @@ Los niveles deciden el modelo, el tamaño del lote y cuándo se revisa; la tabla
 
 Los bloques, los niveles y la capa de verificación `(test: unit|integration|e2e|none)` **los escribe la planificación**, normalmente con `/opsx-propose` y revisión humana. El coordinador no los inventa: lee el bloque que se le pide y copia nivel y `Brief-Test`. Si falta la etiqueta de nivel, la tarea se trata como `NORMAL`; si falta `(test: ...)`, `docs-sync --plan` avisa y `/openspec-review` audita que la capa encaje con el riesgo antes de abrir rama.
 
-> **Apertura y retirada de carriles.** Al arrancar el bloque 1 con `/coordinar`, se ejecuta `worktree-deps.mjs open notas 1` (crea `paralelo/notas-1`, enlaza dependencias con `--strict`, indexa con CodeGraph si está activo y hace rollback si falla). Al empezar el bloque 2 tras mergear el bloque 1, `worktree-deps.mjs open notas 2` sincroniza `main` con `--ff-only`, retira automáticamente el carril mergeado `paralelo/notas-1` y abre `paralelo/notas-2`. Al cerrar el cambio, `/curar` y el archivo retiran el último carril con `worktree-deps.mjs close notas`. (`/preparar-carril` y `/cerrar-carril` existen como comandos opcionales de mantenimiento si quieres abrir o retirar un carril por separado.)
+> **Apertura y retirada de carriles.** Al arrancar el bloque 1 con `/coordinar`, se ejecuta `worktree-deps.mjs open notas 1` (crea `paralelo/notas-1`, enlaza dependencias con `--strict`, indexa con CodeGraph si está activo y hace rollback si falla). Al empezar el bloque 2 tras mergear el bloque 1, `worktree-deps.mjs open notas 2` sincroniza `main` con `--ff-only`, retira automáticamente el carril mergeado `paralelo/notas-1` y abre `paralelo/notas-2`. Al cerrar el cambio, `/curar` y el archivo retiran el último carril con `worktree-deps.mjs close notas`. (`node scripts/worktree-deps.mjs open|close` sigue disponible en CLI si quieres abrir o retirar un carril manualmente.)
 
 ## Paso a paso
 
@@ -185,7 +185,7 @@ Si prefieres controlar cada tarea, ejecuta `/coordinar notas <tarea>` una a una 
 <details class="deep-dive">
 <summary><span class="step-index">7</span> Cerrar el bloque 1</summary>
 
-**Comando:** ninguno. No hace falta curar ni sincronizar índices tras cada bloque: el carril se retira automáticamente al abrir el bloque 2 (o antes con `/cerrar-carril notas 1`), y `docs/index.md`/`MEMORY.md` se sincronizan automáticamente al cerrar/archivar el cambio.
+**Comando:** ninguno. No hace falta curar ni sincronizar índices tras cada bloque: el carril se retira automáticamente al abrir el bloque 2 (o antes en CLI con `node scripts/worktree-deps.mjs close notas 1`), y `docs/index.md`/`MEMORY.md` se sincronizan automáticamente al cerrar/archivar el cambio.
 
 **Qué pasa:** el merge deja `main` verde con el bloque 1. Al arrancar el bloque 2, `/coordinar notas 2` ejecutará `worktree-deps.mjs open notas 2`, retirando el carril mergeado `paralelo/notas-1` y abriendo `paralelo/notas-2`. La curación (`/curar notas`) se hace al cerrar el cambio, no por bloque.
 

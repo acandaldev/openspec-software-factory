@@ -100,7 +100,7 @@ Levels decide the model, the batch size and when the review happens; the canonic
 
 Blocks, levels and the verification layer `(test: unit|integration|e2e|none)` are **written during planning**, normally with `/opsx-propose` and human review. The coordinator does not invent them: it reads the requested block and copies level and `Brief-Test`. If a level label is missing, the task is treated as `NORMAL`; if `(test: ...)` is missing, `docs-sync --plan` warns and `/openspec-review` checks that the layer matches the risk before a branch is opened.
 
-> **Lane opening and retirement.** When block 1 starts with `/coordinar`, it runs `worktree-deps.mjs open notes 1` (creates `paralelo/notes-1`, links dependencies with `--strict`, indexes with CodeGraph when active and rolls back on failure). When block 2 starts after block 1 is merged, `worktree-deps.mjs open notes 2` fast-forwards `main`, automatically retires the merged `paralelo/notes-1` lane and opens `paralelo/notes-2`. At change closure, `/curar` and archiving retire the final lane with `worktree-deps.mjs close notes`. (`/preparar-carril` and `/cerrar-carril` exist as optional maintenance commands if you ever want to open or retire a lane separately.)
+> **Lane opening and retirement.** When block 1 starts with `/coordinar`, it runs `worktree-deps.mjs open notes 1` (creates `paralelo/notes-1`, links dependencies with `--strict`, indexes with CodeGraph when active and rolls back on failure). When block 2 starts after block 1 is merged, `worktree-deps.mjs open notes 2` fast-forwards `main`, automatically retires the merged `paralelo/notes-1` lane and opens `paralelo/notes-2`. At change closure, `/curar` and archiving retire the final lane with `worktree-deps.mjs close notes`. (`node scripts/worktree-deps.mjs open|close` remains available via CLI if you ever want to open or retire a lane manually.)
 
 ## Step by step
 
@@ -185,7 +185,7 @@ If you prefer to control each task, run `/coordinar notes <task>` one at a time 
 <details class="deep-dive">
 <summary><span class="step-index">7</span> Close block 1</summary>
 
-**Command:** none. You do not need to curate or sync indexes after each block: the lane is retired automatically when block 2 opens (or earlier with `/cerrar-carril notes 1`), and `docs/index.md`/`MEMORY.md` sync automatically at change closure/archive.
+**Command:** none. You do not need to curate or sync indexes after each block: the lane is retired automatically when block 2 opens (or earlier via CLI with `node scripts/worktree-deps.mjs close notes 1`), and `docs/index.md`/`MEMORY.md` sync automatically at change closure/archive.
 
 **What happens:** the merge leaves `main` green with block 1. When block 2 starts, `/coordinar notes 2` will run `worktree-deps.mjs open notes 2`, retiring the merged `paralelo/notes-1` lane and opening `paralelo/notes-2`. Curation (`/curar notes`) happens at change closure, not per block.
 

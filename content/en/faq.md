@@ -18,7 +18,6 @@ If you do not know which command is next, run `/estado`: it runs `docs-sync --es
 | Chain a block's tasks and batches (and manage its lane) | `/coordinar <change> <block>` | main session |
 | Improve the harness from the change trace | `/curar` | main session |
 | Close the change | `/curar` → `/opsx-sync` → `/opsx-archive` | main session |
-| Prepare or retire a lane separately (optional) | `/preparar-carril` · `/cerrar-carril` | main session |
 
 `/opsx-verify` is optional and advisory; it is not part of the standard sequence.
 
@@ -27,7 +26,7 @@ The commands do not compete: each has a different scope.
 | Scope | Commands | What they decide |
 |---|---|---|
 | Change | `/opsx-propose`, `/openspec-review` | what gets built and whether the contract is coherent |
-| Block | `/coordinar <change> <block>` (and optional `/preparar-carril`, `/cerrar-carril`) | in what order the ready tasks run and automatic worktree management |
+| Block | `/coordinar <change> <block>` | in what order the ready tasks run and automatic worktree management |
 | Task | `/coordinar <change> <task>` | how a task is implemented |
 | Gate | `/revisar` | whether the evidence holds; it is not optional |
 | Closure | `/curar`, `/opsx-sync`, `/opsx-archive` | which rule changes and when to archive; `/opsx-verify` is optional |
@@ -142,7 +141,7 @@ SECUENCIA acme-notes · 6/6
 
 `/coordinar` manages the lane automatically: `worktree-deps.mjs open` fast-forwards `main` with `--ff-only`, retires previous merged and clean lanes, verifies a clean root and approved artifacts, links dependencies and moves the session. `/curar` and archiving retire the final merged lane with `close <change>`. If the previous block's lane exists and is **not** merged into `main`, the state leaves `COMANDO: —` with `MOTIVO: mergea el bloque N`: first merge the previous PR and the next lane comes from updated `main`.
 
-`/preparar-carril` and `/cerrar-carril` still exist as optional maintenance. The detail of `worktree-deps` is in [How it runs](operacion.html#worktree-deps).
+`node scripts/worktree-deps.mjs open|close` remains available for manual maintenance. The detail of `worktree-deps` is in [How it runs](operacion.html#worktree-deps).
 
 
 </details>

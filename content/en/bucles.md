@@ -48,7 +48,7 @@ Each block groups tasks delivering **a single verifiable outcome** (never mixing
 
 Guidance: **2–6 tasks** per block (warning above **8** total tasks or **6** `NORMAL`/`[FAST]` tasks accumulated into a single block review) and at most **one migration**. Inter-block dependencies are never written twice: `docs-sync --plan` derives them from `dep:` and fails if a task depends forward on a later block.
 
-The worktree is managed automatically and deterministically: when `/coordinar <change> <block>` or `/coordinar <change> <task>` starts a block whose lane does not exist yet, it runs `worktree-deps.mjs open` (fast-forwards the main branch with `--ff-only`, automatically retires any previous merged and clean lane, validates approved artifacts and plan, links dependencies in strict mode, indexes with CodeGraph when installed and rolls back on failure). At change closure, `/curar` and the step before `/opsx-archive` retire any open merged lanes with `worktree-deps.mjs close <change>`. `/preparar-carril` and `/cerrar-carril` remain as optional maintenance commands.
+The worktree is managed automatically and deterministically: when `/coordinar <change> <block>` or `/coordinar <change> <task>` starts a block whose lane does not exist yet, it runs `worktree-deps.mjs open` (fast-forwards the main branch with `--ff-only`, automatically retires any previous merged and clean lane, validates approved artifacts and plan, links dependencies in strict mode, indexes with CodeGraph when installed and rolls back on failure). At change closure, `/curar` and the step before `/opsx-archive` retire any open merged lanes with `worktree-deps.mjs close <change>`. `node scripts/worktree-deps.mjs open|close` remains available for manual maintenance.
 
 ## Task
 

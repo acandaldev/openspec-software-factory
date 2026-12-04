@@ -121,7 +121,7 @@ Esta ruta monta el adaptador OpenCode de la v0.1; los detalles de instalación e
 6. **Verifica**: `docs-sync --check`, `check-secrets` y los tests.
 7. **Estrena el método**: `/opsx-propose "<descripción>"` → `/coordinar <cambio> <tarea>` → `/revisar`.
 
-El bloque completo y `/curar` llegan después; para empezar basta con proponer, coordinar una tarea y revisarla. Si no sabes qué toca, `/estado` te lo dice: cuando el cambio está revisado, recomienda directamente `/coordinar <cambio> <bloque>` (o `/coordinar <cambio> <tarea>` si empieza por `[HARD]`), que abre el carril automáticamente y retira el del bloque anterior ya mergeado; al terminar, `/curar` y el archivo retiran el último carril mergeado. (`/preparar-carril` y `/cerrar-carril` quedan como comandos opcionales de mantenimiento.) La operación continua —documentos, scripts y curador— está en [Cómo se opera](operacion.html). Si quieres saber qué añade a OpenSpec, [ver la comparación](metodo.html#comparativa-contenido).
+El bloque completo y `/curar` llegan después; para empezar basta con proponer, coordinar una tarea y revisarla. Si no sabes qué toca, `/estado` te lo dice: cuando el cambio está revisado, recomienda directamente `/coordinar <cambio> <bloque>` (o `/coordinar <cambio> <tarea>` si empieza por `[HARD]`), que abre el carril automáticamente y retira el del bloque anterior ya mergeado; al terminar, `/curar` y el archivo retiran el último carril mergeado. (Para mantenimiento manual sigue disponible `node scripts/worktree-deps.mjs open|close`.) La operación continua —documentos, scripts y curador— está en [Cómo se opera](operacion.html). Si quieres saber qué añade a OpenSpec, [ver la comparación](metodo.html#comparativa-contenido).
 
 ## Varios usuarios
 

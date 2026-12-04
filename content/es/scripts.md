@@ -22,7 +22,7 @@ Mantiene tres cosas en sincronía:
 - Las **cifras de avance** de la memoria, contando tareas.
 - El **archivo de trazas** largas, que salen de `tasks.md` y van a un historial.
 
-Tiene seis modos:
+Tiene siete modos:
 
 ```bash
 node scripts/docs-sync.mjs                 # corrige
@@ -33,6 +33,8 @@ node scripts/docs-sync.mjs --siguiente     # solo SIGUIENTE y MOTIVO (--fetch op
 node scripts/docs-sync.mjs --registra <cambio> --comando "<comando>" \
   --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto> \
   [--autor "<nombre>"]
+node scripts/docs-sync.mjs --cierre [<cambio>] --comando "<comando>" \
+  [--estado-registro <ejecutado|bloqueado|omitido>] [--autor "<nombre>"] [--nota "<texto>"]
 ```
 
 `--estado` y `--siguiente` leen la traza real: la fila `artefactos` y las revisiones `[HARD]` de `## Revisiones`, las tareas (del worktree activo o desde `origin/<rama>` si el carril es solo remoto, en cuyo caso marca `esperando` con `COMANDO: —` salvo que ya esté completo para `mergear`), el carril del bloque (local o en `origin` del último `fetch`; `--fetch` refresca `origin`) y la PR/CI (con fallback REST `gh run list`). La tabla `## Hallazgos` es la auditoría de la revisión y no forma parte de la secuencia. `--estado --historial` añade los archivados con `ESTADO = archivado`; sin el flag, una línea `ARCHIVADOS: N` recuerda cuántos hay. Si la revisión de artefactos no está aprobada, recomiendan `/openspec-review`; si una tarea `[HARD]` hecha del bloque activo o sin mergear aún no tiene `APROBADO` en `## Revisiones`, recomiendan `/revisar <cambio> <id>`; con eso cubierto, recomiendan `/coordinar <cambio> <bloque>` (o `/coordinar <cambio> <tarea>` si empieza por `[HARD]`), avisando en `MOTIVO` si se abrirá el carril o se retirará el anterior ya mergeado. Si el carril del bloque anterior o el del bloque en curso (con el cambio completo) está limpio pero aún no está mergeado en `main`, muestra `ESTADO = mergear`, marca `[siguiente] mergear bloque N (#PR)` en `SECUENCIA` y deja `SIGUIENTE: —` con `MOTIVO: mergea el bloque N`; `/opsx-archive` solo aparece con el carril en `main`. No ejecutan la recomendación.
@@ -45,7 +47,7 @@ Las reglas que exigen juicio semántico —partir tareas de más de tres fichero
 
 `docs-sync.mjs` no corre en segundo plano; lo invocan tres puntos fijos:
 
-1. **Los comandos del harness**: al abrir (`/coordinar` consulta `--plan`) y al cerrar (`--registra` y `--siguiente`).
+1. **Los comandos del harness**: al abrir (`/coordinar` consulta `--plan`) y al cerrar (`--cierre`, que ejecuta en una sola llamada `--registra` + `--siguiente` + propuesta `pendiente`).
 2. **El usuario**: con `/estado` (`--estado`).
 3. **El CI**: en cada push y PR (`--check`), bloqueando si falla frontmatter, `stale_after`, trazas de `comandos.md`, marcadores de mutación o los límites duros de caracteres/longitud de línea de `AGENTS.md` y `MEMORY.md` (el desfase de `docs/index.md`, `MEMORY.md` y los límites de líneas solo emiten aviso; los índices se sincronizan automáticamente al cerrar/archivar el cambio).
 

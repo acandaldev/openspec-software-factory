@@ -18,7 +18,6 @@ Si no sabes qué comando toca, ejecuta `/estado`: lanza `docs-sync --estado` y d
 | Encadenar las tareas y lotes de un bloque (y gestionar su carril) | `/coordinar <cambio> <bloque>` | sesión principal |
 | Mejorar el harness con la traza del cambio | `/curar` | sesión principal |
 | Cerrar el cambio | `/curar` → `/opsx-sync` → `/opsx-archive` | sesión principal |
-| Preparar o retirar un carril por separado (opcional) | `/preparar-carril` · `/cerrar-carril` | sesión principal |
 
 `/opsx-verify` es opcional y advisory; no forma parte de la secuencia estándar.
 
@@ -27,7 +26,7 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 | Ámbito | Comandos | Qué deciden |
 |---|---|---|
 | Cambio | `/opsx-propose`, `/openspec-review` | qué se construye y si el contrato es coherente |
-| Bloque | `/coordinar <cambio> <bloque>` (y opcionales `/preparar-carril`, `/cerrar-carril`) | en qué orden se ejecutan las tareas listas y la gestión automática del worktree |
+| Bloque | `/coordinar <cambio> <bloque>` | en qué orden se ejecutan las tareas listas y la gestión automática del worktree |
 | Tarea | `/coordinar <cambio> <tarea>` | cómo se implementa |
 | Gate | `/revisar` | si la evidencia cumple; no es opcional |
 | Cierre | `/curar`, `/opsx-sync`, `/opsx-archive` | qué regla cambia y cuándo se archiva; `/opsx-verify` es opcional |
@@ -142,7 +141,7 @@ SECUENCIA acme-notes · 6/6
 
 `/coordinar` gestiona el carril automáticamente: `worktree-deps.mjs open` sincroniza `main` con `--ff-only`, retira carriles anteriores ya mergeados y limpios, comprueba raíz limpia y artefactos aprobados, enlaza dependencias y mueve la sesión. `/curar` y el archivo retiran el último carril mergeado con `close <cambio>`. Si el carril del bloque anterior existe y **no** está mergeado en `main`, el estado deja `COMANDO: —` con `MOTIVO: mergea el bloque N`: primero se mergea la PR anterior y el siguiente carril sale de `main` actualizado.
 
-`/preparar-carril` y `/cerrar-carril` siguen existiendo como mantenimiento opcional. El detalle de `worktree-deps` está en [Cómo se opera](operacion.html#worktree-deps).
+Para mantenimiento manual por separado sigue disponible `node scripts/worktree-deps.mjs open|close`. El detalle de `worktree-deps` está en [Cómo se opera](operacion.html#worktree-deps).
 
 
 </details>
