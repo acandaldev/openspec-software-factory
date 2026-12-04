@@ -12,9 +12,9 @@ Un cambio mínimo, `saludos`: un bloque y tres tareas. Es el mismo bucle que el 
 ## 1. Saludar por nombre
 > Entrega: saludo personalizado de extremo a extremo · Dominios: api, ui
 
-- [ ] 1.1 [HARD] Endpoint GET /hello?name=
-- [ ] 1.2 NORMAL Validación y error 400
-- [ ] 1.3 [FAST] Formulario en la interfaz
+- [ ] 1.1 [HARD] Endpoint GET /hello?name= (test: integration)
+- [ ] 1.2 NORMAL Validación y error 400 (test: unit+integration)
+- [ ] 1.3 [FAST] Formulario en la interfaz (test: e2e)
 ```
 
 ```text
@@ -77,28 +77,28 @@ El `tasks.md` del ejemplo queda así:
 ## 1. Crear y listar notas
 > Entrega: alta y listado de notas de extremo a extremo · Dominios: migraciones, notes-api, notes-ui
 
-- [ ] 1.1 [HARD] Modelo, migración y repositorio de notas
-- [ ] 1.2 NORMAL POST /notes con validación
-- [ ] 1.3 NORMAL GET /notes y listado
-- [ ] 1.4 [FAST] Formulario para crear una nota
-- [ ] 1.5 [FAST] Lista de notas en la interfaz
-- [ ] 1.6 [FAST] Estado vacío y mensajes de error
+- [ ] 1.1 [HARD] Modelo, migración y repositorio de notas (test: integration)
+- [ ] 1.2 NORMAL POST /notes con validación (test: unit+integration)
+- [ ] 1.3 NORMAL GET /notes y listado (test: integration)
+- [ ] 1.4 [FAST] Formulario para crear una nota (test: e2e)
+- [ ] 1.5 [FAST] Lista de notas en la interfaz (test: unit)
+- [ ] 1.6 [FAST] Estado vacío y mensajes de error (test: unit)
 
 ## 2. Editar y archivar
 > Entrega: edición segura y filtro de archivo · Dominios: notes-api, notes-ui
 
-- [ ] 2.1 [HARD] Editar una nota sin perder cambios
-- [ ] 2.2 NORMAL Archivar una nota
-- [ ] 2.3 [FAST] Filtro de activas y archivadas
-- [ ] 2.4 [FAST] Editar una nota desde la interfaz
-- [ ] 2.5 [FAST] Archivar desde la interfaz
+- [ ] 2.1 [HARD] Editar una nota sin perder cambios (test: integration)
+- [ ] 2.2 NORMAL Archivar una nota (test: integration)
+- [ ] 2.3 [FAST] Filtro de activas y archivadas (test: unit)
+- [ ] 2.4 [FAST] Editar una nota desde la interfaz (test: e2e)
+- [ ] 2.5 [FAST] Archivar desde la interfaz (test: e2e)
 ```
 
 ### Cómo se leen los niveles
 
 Los niveles deciden el modelo, el tamaño del lote y cuándo se revisa; la tabla canónica está en [Nivel y revisión](metodo.html#nivel-y-revision). En este ejemplo, `1.1` y `2.1` son `[HARD]`; `1.2`, `1.3` y `2.2` son `NORMAL`; el resto son `[FAST]`.
 
-Los bloques y los niveles **los escribe la planificación**, normalmente con `/opsx-propose` y revisión humana. El coordinador no los inventa: lee el bloque que se le pide y copia el nivel de la tarea. Si una etiqueta falta, la tarea se trata como `NORMAL`.
+Los bloques, los niveles y la capa de verificación `(test: unit|integration|e2e|none)` **los escribe la planificación**, normalmente con `/opsx-propose` y revisión humana. El coordinador no los inventa: lee el bloque que se le pide y copia nivel y `Brief-Test`. Si falta la etiqueta de nivel, la tarea se trata como `NORMAL`; si falta `(test: ...)`, `docs-sync --plan` avisa y `/openspec-review` audita que la capa encaje con el riesgo antes de abrir rama.
 
 > **Apertura y retirada de carriles.** Al arrancar el bloque 1 con `/coordinar`, se ejecuta `worktree-deps.mjs open notas 1` (crea `paralelo/notas-1`, enlaza dependencias con `--strict`, indexa con CodeGraph si está activo y hace rollback si falla). Al empezar el bloque 2 tras mergear el bloque 1, `worktree-deps.mjs open notas 2` sincroniza `main` con `--ff-only`, retira automáticamente el carril mergeado `paralelo/notas-1` y abre `paralelo/notas-2`. Al cerrar el cambio, `/curar` y el archivo retiran el último carril con `worktree-deps.mjs close notas`. (`/preparar-carril` y `/cerrar-carril` existen como comandos opcionales de mantenimiento si quieres abrir o retirar un carril por separado.)
 

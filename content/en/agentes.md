@@ -50,7 +50,7 @@ The names `implementer`, `reviewer` and `openspec-reviewer`, and the `/coordinar
 
 ## Coordinator
 
-When planning with `/opsx-propose`, if `design.md` requires a structural decision not settled in the repository (concurrency, persistence, queues, new dependencies or module boundaries), it presents 2–3 options with their trade-offs and waits for the human choice before generating artifacts. During execution it reads the plan, picks the ready task and **transcribes** the closed brief from `tasks.md`: change, tasks, block, level, model, acceptance criterion and expected files. It does not decide the level or the block. Launches the implementer, checks the gates and, when the block closes, pushes the branch and waits for CI. It does not touch code.
+When planning with `/opsx-propose`, if `design.md` requires a structural decision not settled in the repository (concurrency, persistence, queues, new dependencies or module boundaries), it presents 2–3 options with their trade-offs and waits for the human choice before generating artifacts. During execution it reads the plan, picks the ready task and **transcribes** the closed brief from `tasks.md`: change, tasks, block, level, `Brief-Test` layer, model, acceptance criterion and expected files. It does not decide the level or the block. Launches the implementer, checks the gates and, when the block closes, pushes the branch and waits for CI. It does not touch code.
 
 ## Implementer
 
@@ -60,13 +60,13 @@ Works in the block's worktree. Implements, writes the test, runs the gates and a
 
 Reviews the commit range, not the uncommitted tree. Reads the requirements, checks the evidence, runs the minimum gates without duplicating the build and, only if there is production logic, runs the block mutation or verifies the `[HARD]` ones in a frozen copy. It issues a verdict (marking any unauthorized edit to `AGENTS.md` or `.opencode/**` in a block branch as `CRITICAL`). It does not write production code.
 
-Its report includes a **scenario → evidence → status** matrix: every scenario in scope must have a test, a mutation or manual evidence. If the scenario or its requirement calls for delivering, sending or notifying, a test that only checks enqueueing does not count: the evidence must reach the delivery boundary. Every new integration point is validated with an omission mutation: remove the wiring and require a red test. A new registration in the DI/IoC container is mutated by removing its startup line, and the red must come from a test that resolves the consumer from the real container, not from a harness that registers dependencies by hand.
+Its report includes a **scenario → evidence → status** matrix: every scenario in scope must have a test (at the `unit`/`integration`/`e2e` layer agreed in the plan, never downgraded to a softer mock), a mutation or manual evidence. If the scenario or its requirement calls for delivering, sending or notifying, a test that only checks enqueueing does not count: the evidence must reach the delivery boundary. Every new integration point is validated with an omission mutation: remove the wiring and require a red test. A new registration in the DI/IoC container is mutated by removing its startup line, and the red must come from a test that resolves the consumer from the real container, not from a harness that registers dependencies by hand.
 
 ## Spec reviewer
 
 Checks coherence between proposal, specs, design and tasks, and contrasts the plan against the **existing codebase** in the repository before coding starts: it catches omitted call sites, tasks colliding on the same file or false assumptions about current behavior. It touches neither code nor tests: its output is a verdict on the contract. It is used before coding or when a specification changes.
 
-Its report includes the **scenario → task** matrix: a scenario with no task and no cited delegated coverage (change, task and owner) is `CRITICAL`. The `SHALL`/`MUST` prevails over the scenario: if it calls for delivering, sending or notifying and no scenario reflects it, that is also `CRITICAL`.
+Its report includes the **scenario → task** matrix: a scenario with no task and no cited delegated coverage (change, task and owner) is `CRITICAL`. The `SHALL`/`MUST` prevails over the scenario: if it calls for delivering, sending or notifying and no scenario reflects it, that is also `CRITICAL`. It also audits that each task's `(test: unit|integration|e2e|none)` layer matches the real risk of its scenarios before approving the plan.
 
 ## The three moments
 

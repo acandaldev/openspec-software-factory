@@ -50,7 +50,7 @@ Los nombres `implementer`, `reviewer` y `openspec-reviewer`, y los comandos `/co
 
 ## Coordinador
 
-Al planificar con `/opsx-propose`, si `design.md` exige una decisión estructural no fijada por el repositorio (concurrencia, persistencia, colas, dependencias nuevas o fronteras entre módulos), presenta 2–3 opciones con sus *trade-offs* y espera elección humana antes de generar los artefactos. Durante la ejecución lee el plan, elige la tarea lista y **transcribe** el brief cerrado desde `tasks.md`: cambio, tareas, bloque, nivel, modelo, criterio de aceptación y ficheros esperados. No decide el nivel ni el bloque. Lanza al implementer, verifica los gates y, al cerrar el bloque, empuja la rama y espera el CI. No toca el código.
+Al planificar con `/opsx-propose`, si `design.md` exige una decisión estructural no fijada por el repositorio (concurrencia, persistencia, colas, dependencias nuevas o fronteras entre módulos), presenta 2–3 opciones con sus *trade-offs* y espera elección humana antes de generar los artefactos. Durante la ejecución lee el plan, elige la tarea lista y **transcribe** el brief cerrado desde `tasks.md`: cambio, tareas, bloque, nivel, capa `Brief-Test`, modelo, criterio de aceptación y ficheros esperados. No decide el nivel ni el bloque. Lanza al implementer, verifica los gates y, al cerrar el bloque, empuja la rama y espera el CI. No toca el código.
 
 ## Implementer
 
@@ -60,13 +60,13 @@ Trabaja en el worktree del bloque. Implementa, escribe el test, ejecuta los gate
 
 Revisa el rango de commits, no el árbol sin commitear. Lee los requisitos, comprueba la evidencia, ejecuta los gates mínimos sin duplicar el build y, solo si hay lógica de producción, ejecuta la mutación del bloque o verifica las de `[HARD]` en una copia congelada. Emite un veredicto (y marca `CRITICAL` cualquier edición no autorizada de `AGENTS.md` o `.opencode/**` en una rama de bloque). No escribe código de producción.
 
-Su informe incluye una matriz **escenario → evidencia → estado**: cada escenario del alcance debe tener test, mutación o evidencia manual. Si el escenario o su requisito exige entregar, enviar o notificar, un test que solo comprueba el encolado no cuenta: la evidencia debe llegar al borde de entrega. Todo punto de integración nuevo se valida con una mutación de omisión: se quita el cableado y se exige un test rojo. Un registro nuevo en el contenedor DI/IoC se muta quitando su línea del arranque, y el rojo tiene que venir de un test que resuelva el consumidor desde el contenedor real, no de un arnés que registre las dependencias a mano.
+Su informe incluye una matriz **escenario → evidencia → estado**: cada escenario del alcance debe tener test (en la capa `unit`/`integration`/`e2e` fijada en el plan, sin rebajarla a un mock blando), mutación o evidencia manual. Si el escenario o su requisito exige entregar, enviar o notificar, un test que solo comprueba el encolado no cuenta: la evidencia debe llegar al borde de entrega. Todo punto de integración nuevo se valida con una mutación de omisión: se quita el cableado y se exige un test rojo. Un registro nuevo en el contenedor DI/IoC se muta quitando su línea del arranque, y el rojo tiene que venir de un test que resuelva el consumidor desde el contenedor real, no de un arnés que registre las dependencias a mano.
 
 ## Reviewer de specs
 
 Revisa la coherencia entre proposal, specs, design y tasks, y contrasta el plan contra el **código existente** en el repositorio antes de programar: detecta puntos de llamada olvidados, tareas que colisionan sobre el mismo fichero o supuestos falsos sobre el comportamiento actual. No toca código ni tests: su salida es un veredicto sobre el contrato. Se usa antes de codificar o cuando cambia una especificación.
 
-Su informe incluye la matriz **escenario → tarea**: un escenario sin tarea ni cobertura delegada citada (cambio, tarea y dueño) es `CRITICAL`. El `SHALL`/`MUST` manda sobre el escenario: si exige entregar, enviar o notificar y ningún escenario lo refleja, también es `CRITICAL`.
+Su informe incluye la matriz **escenario → tarea**: un escenario sin tarea ni cobertura delegada citada (cambio, tarea y dueño) es `CRITICAL`. El `SHALL`/`MUST` manda sobre el escenario: si exige entregar, enviar o notificar y ningún escenario lo refleja, también es `CRITICAL`. Audita además que la capa `(test: unit|integration|e2e|none)` de cada tarea encaje con el riesgo real del escenario antes de aprobar el plan.
 
 ## Los tres momentos
 

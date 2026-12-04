@@ -41,7 +41,7 @@ node scripts/docs-sync.mjs --registra <cambio> --comando "<comando>" \
 
 #### Contrato frente a script, y quién lo invoca
 
-Las reglas que exigen juicio semántico —partir tareas de más de tres ficheros, etiquetar `[HARD]` o `[FAST]`, evaluar si un escenario cubre el requisito— viven en `AGENTS.md`, que `/opsx-propose` hereda al planificar y `openspec-reviewer` audita antes de abrir rama. Todo lo comprobable sin ambigüedad —dependencias `dep:` sin ciclos, `APROBADO` en `## Revisiones`, existencia del carril, límites de tamaño/longitud de línea en `AGENTS.md` y `MEMORY.md`, e integridad de `docs/index.md` y `comandos.md`— lo impone `docs-sync.mjs` con código determinista, sin gastar tokens ni depender de la memoria del modelo.
+Las reglas que exigen juicio semántico —partir tareas de más de tres ficheros, etiquetar `[HARD]` o `[FAST]`, evaluar si un escenario y su capa `(test: ...)` cubren el requisito— viven en `AGENTS.md`, que `/opsx-propose` hereda al planificar y `openspec-reviewer` audita antes de abrir rama. Todo lo comprobable sin ambigüedad —dependencias `dep:` sin ciclos, vocabulario `(test: unit|integration|e2e|none)`, `APROBADO` en `## Revisiones`, existencia del carril, límites de tamaño/longitud de línea en `AGENTS.md` y `MEMORY.md`, e integridad de `docs/index.md` y `comandos.md`— lo impone `docs-sync.mjs` con código determinista, sin gastar tokens ni depender de la memoria del modelo.
 
 `docs-sync.mjs` no corre en segundo plano; lo invocan tres puntos fijos:
 

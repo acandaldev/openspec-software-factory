@@ -12,9 +12,9 @@ A minimal change, `greetings`: one block and three tasks. It is the same loop as
 ## 1. Greet by name
 > Entrega: end-to-end personalized greeting · Dominios: api, ui
 
-- [ ] 1.1 [HARD] GET /hello?name= endpoint
-- [ ] 1.2 NORMAL Validation and 400 error
-- [ ] 1.3 [FAST] Form in the UI
+- [ ] 1.1 [HARD] GET /hello?name= endpoint (test: integration)
+- [ ] 1.2 NORMAL Validation and 400 error (test: unit+integration)
+- [ ] 1.3 [FAST] Form in the UI (test: e2e)
 ```
 
 ```text
@@ -77,28 +77,28 @@ The `tasks.md` for the example looks like this:
 ## 1. Create and list notes
 > Entrega: end-to-end note creation and listing · Dominios: migrations, notes-api, notes-ui
 
-- [ ] 1.1 [HARD] Note model, migration and repository
-- [ ] 1.2 NORMAL POST /notes with validation
-- [ ] 1.3 NORMAL GET /notes and list
-- [ ] 1.4 [FAST] Form to create a note
-- [ ] 1.5 [FAST] Note list in the UI
-- [ ] 1.6 [FAST] Empty state and error messages
+- [ ] 1.1 [HARD] Note model, migration and repository (test: integration)
+- [ ] 1.2 NORMAL POST /notes with validation (test: unit+integration)
+- [ ] 1.3 NORMAL GET /notes and list (test: integration)
+- [ ] 1.4 [FAST] Form to create a note (test: e2e)
+- [ ] 1.5 [FAST] Note list in the UI (test: unit)
+- [ ] 1.6 [FAST] Empty state and error messages (test: unit)
 
 ## 2. Edit and archive
 > Entrega: conflict-safe editing and archive filter · Dominios: migrations, notes-api, notes-ui
 
-- [ ] 2.1 [HARD] Edit a note without losing changes
-- [ ] 2.2 NORMAL Archive a note
-- [ ] 2.3 [FAST] Active and archived filter
-- [ ] 2.4 [FAST] Edit a note from the UI
-- [ ] 2.5 [FAST] Archive from the UI
+- [ ] 2.1 [HARD] Edit a note without losing changes (test: integration)
+- [ ] 2.2 NORMAL Archive a note (test: integration)
+- [ ] 2.3 [FAST] Active and archived filter (test: unit)
+- [ ] 2.4 [FAST] Edit a note from the UI (test: e2e)
+- [ ] 2.5 [FAST] Archive from the UI (test: e2e)
 ```
 
 ### How to read the levels
 
 Levels decide the model, the batch size and when the review happens; the canonical table is in [Level and review](metodo.html#level-and-review). In this example, `1.1` and `2.1` are `[HARD]`; `1.2`, `1.3` and `2.2` are `NORMAL`; the rest are `[FAST]`.
 
-Blocks and levels are **written during planning**, normally with `/opsx-propose` and human review. The coordinator does not invent them: it reads the requested block and copies the task level. If a label is missing, the task is treated as `NORMAL`.
+Blocks, levels and the verification layer `(test: unit|integration|e2e|none)` are **written during planning**, normally with `/opsx-propose` and human review. The coordinator does not invent them: it reads the requested block and copies level and `Brief-Test`. If a level label is missing, the task is treated as `NORMAL`; if `(test: ...)` is missing, `docs-sync --plan` warns and `/openspec-review` checks that the layer matches the risk before a branch is opened.
 
 > **Lane opening and retirement.** When block 1 starts with `/coordinar`, it runs `worktree-deps.mjs open notes 1` (creates `paralelo/notes-1`, links dependencies with `--strict`, indexes with CodeGraph when active and rolls back on failure). When block 2 starts after block 1 is merged, `worktree-deps.mjs open notes 2` fast-forwards `main`, automatically retires the merged `paralelo/notes-1` lane and opens `paralelo/notes-2`. At change closure, `/curar` and archiving retire the final lane with `worktree-deps.mjs close notes`. (`/preparar-carril` and `/cerrar-carril` exist as optional maintenance commands if you ever want to open or retire a lane separately.)
 
