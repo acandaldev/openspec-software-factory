@@ -81,7 +81,7 @@ The trace is not a log: it is the raw material of the curator.
 
 ## 4. Curator
 
-When a block or a change closes, the curator reads what happened and rewrites the system. The symptom is not patched; the rule that allowed it is fixed.
+When a change closes, the curator reads what happened and rewrites the system. The symptom is not patched; the rule that allowed it is fixed.
 
 - An incident becomes a row in the record: gap, decision, where it lives and commit.
 - A rule repeated in two places is removed from one.

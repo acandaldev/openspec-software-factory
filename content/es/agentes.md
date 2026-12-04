@@ -54,13 +54,13 @@ Al planificar con `/opsx-propose`, si `design.md` exige una decisión estructura
 
 ## Implementer
 
-Trabaja en el worktree del bloque. Implementa, escribe el test, ejecuta los gates y aplica las mutaciones de tarea que fija el nivel —solo si hay lógica de producción— y las revierte; la mutación manual del bloque la ejecuta el reviewer. Commitea cuando todo está en verde. Marca la tarea y deja la traza con agente, coste y resultado. No empuja. No decide el nivel, el bloque ni el plan.
+Trabaja en el worktree del bloque. Implementa, escribe el test, ejecuta los gates y aplica las mutaciones de tarea que fija el nivel —solo si hay lógica de producción— y las revierte; la mutación manual del bloque la ejecuta el reviewer. Commitea cuando todo está en verde. Marca la tarea y deja la traza con agente, coste y resultado. No empuja, no decide el nivel ni el plan, y tiene bloqueada la edición de contratos del harness (`AGENTS.md`, `**/AGENTS.md`, `.opencode/**`, `.agents/**` y `harness.config.json`; en la sesión principal `opencode.jsonc` exige confirmación interactiva `ask`).
 
 ## Reviewer
 
-Revisa el rango de commits, no el árbol sin commitear. Lee los requisitos, comprueba la evidencia, ejecuta los gates mínimos sin duplicar el build y, solo si hay lógica de producción, ejecuta la mutación del bloque o verifica las de `[HARD]` en una copia congelada. Emite un veredicto. No escribe código de producción.
+Revisa el rango de commits, no el árbol sin commitear. Lee los requisitos, comprueba la evidencia, ejecuta los gates mínimos sin duplicar el build y, solo si hay lógica de producción, ejecuta la mutación del bloque o verifica las de `[HARD]` en una copia congelada. Emite un veredicto (y marca `CRITICAL` cualquier edición no autorizada de `AGENTS.md` o `.opencode/**` en una rama de bloque). No escribe código de producción.
 
-Su informe incluye una matriz **escenario → evidencia → estado**: cada escenario del alcance debe tener test, mutación o evidencia manual. Si el escenario o su requisito exige entregar, enviar o notificar, un test que solo comprueba el encolado no cuenta: la evidencia debe llegar al borde de entrega. Todo punto de integración nuevo se valida con una mutación de omisión: se quita el cableado y se exige un test rojo. Un registro DI nuevo se muta quitando su línea del arranque, y el rojo tiene que venir de un test que resuelva el consumidor desde el `ServiceProvider` real, no de un arnés que registre las dependencias a mano.
+Su informe incluye una matriz **escenario → evidencia → estado**: cada escenario del alcance debe tener test, mutación o evidencia manual. Si el escenario o su requisito exige entregar, enviar o notificar, un test que solo comprueba el encolado no cuenta: la evidencia debe llegar al borde de entrega. Todo punto de integración nuevo se valida con una mutación de omisión: se quita el cableado y se exige un test rojo. Un registro nuevo en el contenedor DI/IoC se muta quitando su línea del arranque, y el rojo tiene que venir de un test que resuelva el consumidor desde el contenedor real, no de un arnés que registre las dependencias a mano.
 
 ## Reviewer de specs
 

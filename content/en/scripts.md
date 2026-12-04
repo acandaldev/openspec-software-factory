@@ -41,13 +41,13 @@ node scripts/docs-sync.mjs --registra <change> --comando "<command>" \
 
 #### Contract vs script, and who invokes it
 
-Rules that require semantic judgment —splitting tasks that touch more than three files, tagging `[HARD]` or `[FAST]`, judging whether a scenario truly covers a requirement— live in `AGENTS.md`, which `/opsx-propose` inherits during planning and `openspec-reviewer` audits before a branch is opened. Everything verifiable without ambiguity —acyclic `dep:` dependencies, `APROBADO` in `## Revisiones`, lane existence, line limits and the integrity of `docs/index.md` and `comandos.md`— is enforced by `docs-sync.mjs` through deterministic code, spending zero tokens and never relying on model memory.
+Rules that require semantic judgment —splitting tasks that touch more than three files, tagging `[HARD]` or `[FAST]`, judging whether a scenario truly covers a requirement— live in `AGENTS.md`, which `/opsx-propose` inherits during planning and `openspec-reviewer` audits before a branch is opened. Everything verifiable without ambiguity —acyclic `dep:` dependencies, `APROBADO` in `## Revisiones`, lane existence, size and line-length limits on `AGENTS.md` and `MEMORY.md`, and the integrity of `docs/index.md` and `comandos.md`— is enforced by `docs-sync.mjs` through deterministic code, spending zero tokens and never relying on model memory.
 
 `docs-sync.mjs` does not run in the background; three fixed points invoke it:
 
 1. **Harness commands**: on entry (`/coordinar` queries `--plan`) and on close (`--registra` and `--siguiente`).
 2. **The user**: via `/estado` (`--estado`).
-3. **CI**: on every push and PR (`--check`), blocking on invalid frontmatter, expired `stale_after`, invalid `comandos.md` traces or mutation markers (`docs/index.md`, `MEMORY.md` drift and line limits only emit warnings; shared indexes sync automatically at change closure/archive).
+3. **CI**: on every push and PR (`--check`), blocking on invalid frontmatter, expired `stale_after`, invalid `comandos.md` traces, mutation markers, or the hard character/line-length limits on `AGENTS.md` and `MEMORY.md` (`docs/index.md`, `MEMORY.md` drift and line-count limits only emit warnings; shared indexes sync automatically at change closure/archive).
 
 ### `check-secrets.mjs`
 
