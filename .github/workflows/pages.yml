@@ -26,6 +26,8 @@ jobs:
         run: node scripts/check-secrets.mjs
       - name: Generar el sitio
         run: node build.mjs
+      - name: Comprobar enlaces internos y anclas
+        run: node scripts/check-links.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -6,7 +6,7 @@ Sitio público del método: **OpenSpec + subagentes + gates + traza + curador**.
 - `content/pages.json` — seis páginas (landing, método, ejemplo, operación, adopción y FAQ) y los fragmentos que las componen; las URLs antiguas se generan como redirects.
 - `TEMPLATE.md` — puntero al repositorio del template ejecutable.
 - `data/template.json` — copia fijada del manifiesto del template (versión, repositorio, comandos y agentes).
-- `site/assets/` — CSS, favicon, JS de movimiento y GSAP self-hosted.
+- `site/assets/` — CSS, favicon y JS ligero sin dependencias (`motion.js`, `details.js`, `stars.js`).
 - `build.mjs` — generador estático **sin dependencias**.
 
 ## Template
@@ -29,6 +29,7 @@ manifiesto, el check falla hasta que el sitio se actualice.
 node scripts/check-secrets.mjs   # falla si hay credenciales o datos prohibidos
 node scripts/check-template-sync.mjs   # requiere red; compara con el manifiesto del template
 node build.mjs                   # genera dist/
+node scripts/check-links.mjs     # valida enlaces internos y anclas en dist/
 ```
 
 Genera `dist/` con `es/`, `en/`, un redirect en la raíz, `sitemap.xml`, `robots.txt` y `404.html`. No requiere instalar nada.
@@ -50,7 +51,7 @@ https://acandaldev.github.io/openspec-software-factory/
   se leen de `~/.config/openspec-software-factory/forbidden.json` (en Windows,
   `%USERPROFILE%\.config\...`) o de `OPENSPEC_FORBIDDEN_FILE`, fuera del repositorio.
 - Cada página existe en ES y EN con el mismo slug.
-- Los diagramas son SVG inline. Las animaciones usan GSAP + ScrollTrigger self-hosted en `site/assets/vendor/`.
+- Los diagramas son SVG inline. Las animaciones usan CSS + `IntersectionObserver` nativo en `site/assets/motion.js` (sin dependencias de vendor).
 
 ## Licencia
 
