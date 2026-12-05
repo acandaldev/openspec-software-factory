@@ -47,11 +47,11 @@
     "slug": "operacion",
     "nav": { "es": "Operación", "en": "Operation" },
     "description": {
-      "es": "Documentos, scripts, curador y una capa wiki opcional: cómo se mantiene el método sin que se pudra.",
-      "en": "Documents, scripts, curator and an optional wiki layer: how the method is kept from rotting."
+      "es": "Documentos, scripts y curador: cómo se mantiene el método sin que se pudra.",
+      "en": "Documents, scripts and curator: how the method is kept from rotting."
     },
     "intro": "operacion",
-    "sources": ["documentos", "scripts", "curador", "wiki"],
+    "sources": ["documentos", "scripts", "curador"],
     "redirects": ["documentos", "scripts", "curador", "wiki"]
   },
   {

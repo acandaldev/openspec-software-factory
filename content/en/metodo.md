@@ -4,6 +4,6 @@
 
 This page is the **reference** of the method: the problem, the parts, the loops, the agents, the gates, the comparison with OpenSpec and the glossary. If you are here to adopt it, start with [How to adopt it](adopcion.html); this page is for consulting, not for reading end to end.
 
-Daily operation — docs, scripts, curator and optional wiki — lives in [How it runs](operacion.html).
+Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html).
 
 <!-- TOC -->
