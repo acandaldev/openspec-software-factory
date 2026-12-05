@@ -50,7 +50,7 @@ The names `implementer`, `reviewer` and `openspec-reviewer`, and the `/coordinar
 
 ## Coordinator
 
-When planning with `/opsx-propose`, if `design.md` requires a structural decision not settled in the repository (concurrency, persistence, queues, new dependencies or module boundaries), it presents 2–3 options with their trade-offs and waits for the human choice before generating artifacts. During execution it reads the plan, picks the ready task and **transcribes** the closed brief from `tasks.md`: change, tasks, block, level, `Brief-Test` layer, model, acceptance criterion and expected files. It does not decide the level or the block. Launches the implementer, checks the gates and, when the block closes, pushes the branch and waits for CI. It does not touch code.
+When planning with `/opsx-propose`, before writing `specs/` and `tasks.md`, scan 5 functional axes (exclusions, edge cases/permissions, idempotency/concurrency, external failures and lifecycle/deletion) with up to 5 closed questions if real ambiguity exists; and if `design.md` requires a structural decision not settled in the repository (concurrency, persistence, queues, new dependencies or module boundaries), it presents 2–3 options with their trade-offs and waits for the human choice before generating artifacts. During execution it reads the plan, picks the ready task and **transcribes** the closed brief from `tasks.md`: change, tasks, block, level, `Brief-Test` layer, model, acceptance criterion and expected files. It does not decide the level or the block. Launches the implementer, checks the gates and, when the block closes, pushes the branch and waits for CI. It does not touch code.
 
 ## Implementer
 

@@ -50,7 +50,7 @@ Los nombres `implementer`, `reviewer` y `openspec-reviewer`, y los comandos `/co
 
 ## Coordinador
 
-Al planificar con `/opsx-propose`, si `design.md` exige una decisión estructural no fijada por el repositorio (concurrencia, persistencia, colas, dependencias nuevas o fronteras entre módulos), presenta 2–3 opciones con sus *trade-offs* y espera elección humana antes de generar los artefactos. Durante la ejecución lee el plan, elige la tarea lista y **transcribe** el brief cerrado desde `tasks.md`: cambio, tareas, bloque, nivel, capa `Brief-Test`, modelo, criterio de aceptación y ficheros esperados. No decide el nivel ni el bloque. Lanza al implementer, verifica los gates y, al cerrar el bloque, empuja la rama y espera el CI. No toca el código.
+Al planificar con `/opsx-propose`, antes de escribir `specs/` y `tasks.md`, barre 5 ejes funcionales (exclusiones, bordes/permisos, idempotencia/concurrencia, fallos externos y ciclo de vida/borrado) con un máximo de 5 preguntas cerradas si hay ambigüedad real; y si `design.md` exige una decisión estructural no fijada por el repositorio (concurrencia, persistencia, colas, dependencias nuevas o fronteras entre módulos), presenta 2–3 opciones con sus *trade-offs* y espera elección humana antes de generar los artefactos. Durante la ejecución lee el plan, elige la tarea lista y **transcribe** el brief cerrado desde `tasks.md`: cambio, tareas, bloque, nivel, capa `Brief-Test`, modelo, criterio de aceptación y ficheros esperados. No decide el nivel ni el bloque. Lanza al implementer, verifica los gates y, al cerrar el bloque, empuja la rama y espera el CI. No toca el código.
 
 ## Implementer
 
