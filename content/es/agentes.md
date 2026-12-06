@@ -66,7 +66,7 @@ Su informe incluye una matriz **escenario → evidencia → estado**: cada escen
 
 Revisa la coherencia entre proposal, specs, design y tasks, y contrasta el plan contra el **código existente** en el repositorio antes de programar: detecta puntos de llamada olvidados, tareas que colisionan sobre el mismo fichero o supuestos falsos sobre el comportamiento actual. No toca código ni tests: su salida es un veredicto sobre el contrato. Se usa antes de codificar o cuando cambia una especificación.
 
-Su informe incluye la matriz **escenario → tarea**: un escenario sin tarea ni cobertura delegada citada (cambio, tarea y dueño) es `CRITICAL`. El `SHALL`/`MUST` manda sobre el escenario: si exige entregar, enviar o notificar y ningún escenario lo refleja, también es `CRITICAL`. Audita además que la capa `(test: unit|integration|e2e|none)` de cada tarea encaje con el riesgo real del escenario antes de aprobar el plan.
+Su informe incluye la matriz **escenario → tarea**: un escenario sin tarea ni cobertura delegada citada (cambio, tarea y dueño) es `CRITICAL`. El `SHALL`/`MUST` manda sobre el escenario: si exige entregar, enviar o notificar y ningún escenario lo refleja, también es `CRITICAL`. Audita además que la capa `(test: unit|integration|e2e|none)` de cada tarea encaje con el riesgo real del escenario antes de aprobar el plan. Al cerrar en `APROBADO` en la rama principal, el coordinador commitea automáticamente solo `openspec/changes/<cambio>/` sin empujar ni preguntar (el push ocurre al abrir el carril con `/coordinar`).
 
 ## Los tres momentos
 

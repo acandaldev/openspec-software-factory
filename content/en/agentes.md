@@ -66,7 +66,7 @@ Its report includes a **scenario → evidence → status** matrix: every scenari
 
 Checks coherence between proposal, specs, design and tasks, and contrasts the plan against the **existing codebase** in the repository before coding starts: it catches omitted call sites, tasks colliding on the same file or false assumptions about current behavior. It touches neither code nor tests: its output is a verdict on the contract. It is used before coding or when a specification changes.
 
-Its report includes the **scenario → task** matrix: a scenario with no task and no cited delegated coverage (change, task and owner) is `CRITICAL`. The `SHALL`/`MUST` prevails over the scenario: if it calls for delivering, sending or notifying and no scenario reflects it, that is also `CRITICAL`. It also audits that each task's `(test: unit|integration|e2e|none)` layer matches the real risk of its scenarios before approving the plan.
+Its report includes the **scenario → task** matrix: a scenario with no task and no cited delegated coverage (change, task and owner) is `CRITICAL`. The `SHALL`/`MUST` prevails over the scenario: if it calls for delivering, sending or notifying and no scenario reflects it, that is also `CRITICAL`. It also audits that each task's `(test: unit|integration|e2e|none)` layer matches the real risk of its scenarios before approving the plan. When `/openspec-review` closes as `APROBADO` on the main branch, the coordinator automatically commits only `openspec/changes/<cambio>/` without pushing or prompting (pushing happens when `/coordinar` opens the lane).
 
 ## The three moments
 
