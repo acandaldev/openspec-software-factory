@@ -118,7 +118,7 @@ This route sets up the OpenCode adapter for v0.1; installation details are in [R
 3. **Connect your models in OpenCode**: open `opencode`, run `/connect` (e.g. **GitHub Copilot** subscription without API keys, OpenRouter or Anthropic) and check with `opencode models`.
 4. **Run bootstrap**: `node bootstrap.mjs` (interactive —filters and picks from `opencode models`— or with flags).
 5. **Review the contract**: `AGENTS.md`, agents and commands with no placeholders.
-6. **Verify**: `docs-sync --check`, `check-secrets` and the tests.
+6. **Verify**: `docs-sync --check`, `check-secrets` and the tests. A change's archive does not close until `docs-sync --check` passes; update the general index and memory if the project has them.
 7. **Start the method**: `/opsx-propose "<description>"` → `/coordinar <change> <task>` → `/revisar`.
 
 The full block and `/curar` come later; those three commands are enough to start. If you do not know what is next, `/estado` tells you: once the change is reviewed, it recommends `/coordinar <change> <block>` directly (or `/coordinar <change> <task>` if the first task is `[HARD]`), which opens the lane automatically and retires the previous merged block; on closure, `/curar` and archiving retire the last merged lane. (`node scripts/worktree-deps.mjs open|close` remains available for manual maintenance.) Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html). To see what it adds to OpenSpec, [see the comparison](metodo.html#comparison-content).
