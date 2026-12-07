@@ -1,55 +1,65 @@
-<p class="hero-badge"><a href="https://github.com/acandaldev/openspec-software-factory-template"><span class="dot"></span> Template v0.1 · OpenCode</a></p>
+<p class="hero-badge"><a href="{{repo}}"><span class="dot"></span> Template v0.1 · OpenCode</a></p>
 
-# La fábrica que ejecuta tus especificaciones
+# De la especificación a la PR revisada, sin perder el control
 
-OpenSpec define qué debe ser verdad. La fábrica lo convierte en un plan ejecutable, lo implementa con agentes y gates, y lo revisa antes de dejarlo en git.
+[OpenSpec](https://github.com/Fission-AI/OpenSpec) define **qué** debe ser verdad. **OpenSpec Software Factory** añade el sistema de producción: revisa el plan antes de picar código, ejecuta cada bloque en una rama aislada con subagentes y pasa una revisión independiente con tests antes de abrir la PR.
 
 <div class="story">
   <div class="story-step">
     <svg class="story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>
     <span class="story-label">Spec</span>
-    <strong>Qué debe ser verdad</strong>
-  </div>
-  <div class="story-arrow" aria-hidden="true">→</div>
-  <div class="story-step">
-    <svg class="story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>
-    <span class="story-label">Tareas</span>
-    <strong>El plan antes del código</strong>
+    <strong>Plan revisado antes del código</strong>
   </div>
   <div class="story-arrow" aria-hidden="true">→</div>
   <div class="story-step">
     <svg class="story-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
-    <span class="story-label">Implementación</span>
-    <strong>Un agente, brief y gates</strong>
+    <span class="story-label">Bloque</span>
+    <strong>Rama aislada, brief y gates</strong>
   </div>
   <div class="story-arrow" aria-hidden="true">→</div>
   <div class="story-step">
     <svg class="story-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
     <span class="story-label">Revisión</span>
-    <strong>Veredicto y traza en git</strong>
+    <strong>Otro modelo audita y deja traza</strong>
   </div>
-  <p class="story-loop"><span aria-hidden="true">↺</span> El curador convierte la traza en regla.</p>
+  <div class="story-arrow" aria-hidden="true">→</div>
+  <div class="story-step">
+    <svg class="story-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>
+    <span class="story-label">PR verde</span>
+    <strong>Lista para mergear a main</strong>
+  </div>
+  <p class="story-loop"><span aria-hidden="true">↺</span> Al cerrar el cambio, <code>/curar</code> convierte los fallos reales en reglas.</p>
 </div>
 
-> **¿Es para mí?** Sí, si tienes cambios recurrentes, CI y alguien que revise. No, si es un script de una tarde o no hay specs. [Ver el filtro completo](adopcion.html#es-para-mi).
+## Por qué funciona
+
+- **El que programa no se corrige a sí mismo.** Un subagente implementa en una rama aislada y otro distinto revisa contra la spec, los tests y la mutación antes de la PR.
+- **Autonomía bajo tus reglas.** Cinco interruptores en `harness.config.json` deciden cuándo el agente avanza solo y cuándo pregunta (abrir PR, mergear, pausar tras tareas difíciles o frenar colisiones).
+- **GPS instantáneo a cero tokens.** `/estado` lee git y tu plan y te dice en qué punto estás y cuál es el siguiente comando exacto.
 
 <p class="section-kicker">Empieza aquí</p>
-<p class="section-title">Del repo a la primera tarea</p>
+<p class="section-title">El flujo completo en 5 comandos</p>
 
-1. **Crea el repositorio** desde el template ([Use this template](https://github.com/acandaldev/openspec-software-factory-template)) o copia su contenido en un proyecto existente.
-2. **Instala los requisitos**: OpenSpec, Git y CI; para la v0.1, OpenCode, Node 22+ y Bash. [Ver requisitos](adopcion.html#requisitos).
-3. **Configura y estrena** el método en tu copia:
+1. **Crea tu repo** desde [el template en GitHub]({{repo}}) (o cópialo en un proyecto existente).
+2. **Inicializa y configura** en 5 minutos: `openspec init` y `node bootstrap.mjs`.
+3. **Ejecuta tu primer cambio** en OpenCode:
 
-```
-# Inicializa OpenSpec y configura el harness
-openspec init
-node bootstrap.mjs
-
-# Abre OpenCode y estrena el método
+```bash
+# 1. Define qué construir y genera el plan
 /opsx-propose "notas con etiquetas"
-/coordinar notas 1.1
-/revisar notas 1.1
+
+# 2. Valida la spec y las tareas antes de escribir código
+/openspec-review notas
+
+# 3. Ejecuta el bloque completo (crea rama, implementa, revisa y prepara PR)
+/coordinar notas 1
+
+# 4. Revisa y mergea la PR en GitHub
+
+# 5. Cierra el cambio y aprende de lo ocurrido
+/curar notas
+/opsx-archive notas
 ```
 
-<p class="actions"><a class="cta" href="adopcion.html">Cómo empezar</a><a class="cta ghost" href="metodo.html">Ver el método</a><a class="cta ghost" href="ejemplo.html">Ver el ejemplo</a></p>
-<p class="actions-note">¿No sabes qué comando toca? <a href="faq.html"><code>/estado</code></a> te devuelve la tabla, la secuencia de comandos y el siguiente.</p>
+<p class="actions"><a class="cta" href="ejemplo.html">Ver ejemplo en 5 min</a><a class="cta ghost" href="adopcion.html">Empezar ahora</a><a class="cta ghost" href="metodo.html">Cómo funciona</a></p>
+<p class="actions-note">¿Te pierdes en algún paso? Ejecuta <a href="faq.html#como-leer-estado"><code>/estado</code></a> en cualquier momento y te dirá qué toca.</p>

@@ -1,9 +1,5 @@
-# The method, piece by piece
+# How the method works
 
-> **In 30 seconds.** OpenSpec fixes what must be true; tasks turn it into small commits; gates and the reviewer demand evidence; the curator turns the trace into rules. If you prefer to see it running, start with the [example](ejemplo.html).
-
-This page is the **reference** of the method: the problem, the parts, the loops, the agents, the gates, the comparison with OpenSpec and the glossary. If you are here to adopt it, start with [How to adopt it](adopcion.html); this page is for consulting, not for reading end to end.
-
-Daily operation — docs, scripts and curator — lives in [How it runs](operacion.html).
+The factory is not a platform: it is a small set of contracts, subagents and deterministic scripts on top of Git and OpenSpec. This page summarizes the essentials; internal CLI flags and full schemas live in the [Technical Reference on GitHub]({{repo}}/blob/main/docs/referencia-tecnica.md).
 
 <!-- TOC -->

@@ -3,8 +3,8 @@
     "slug": "index",
     "nav": null,
     "description": {
-      "es": "De la especificación al commit: qué es la fábrica, cómo funciona una tarea y cómo empezar en 30–45 minutos.",
-      "en": "From specification to commit: what the factory is, how one task works and how to start in 30–45 minutes."
+      "es": "De la especificación a la PR revisada: qué es OpenSpec Software Factory, cómo funciona en 5 comandos y cómo empezar en 15 minutos.",
+      "en": "From specification to reviewed PR: what OpenSpec Software Factory is, how it works in 5 commands and how to start in 15 minutes."
     },
     "intro": "index",
     "sources": [],
@@ -14,8 +14,8 @@
     "slug": "adopcion",
     "nav": { "es": "Adoptar", "en": "Adopt" },
     "description": {
-      "es": "¿Es para ti? Qué necesitas, cuánto cuesta, cómo se adopta en un proyecto y cómo verificar que controla de verdad.",
-      "en": "Is it for you? What you need, what it costs, how to adopt it in a project and how to verify it really controls."
+      "es": "¿Es para ti? Requisitos, puesta en marcha en 15 minutos, interruptores de autonomía y trabajo en equipo.",
+      "en": "Is it for you? Requirements, 15-minute setup, automation switches and teamwork."
     },
     "intro": "adopcion",
     "sources": [],
@@ -25,8 +25,8 @@
     "slug": "ejemplo",
     "nav": { "es": "Ejemplo", "en": "Example" },
     "description": {
-      "es": "Un ejemplo rápido de cinco minutos y el caso completo de acme-notes: dos bloques, once tareas y el orden exacto de los comandos.",
-      "en": "A five-minute quick example and the full acme-notes case: two blocks, eleven tasks and the exact command order."
+      "es": "Un cambio completo de principio a fin en 5 minutos: propuesta, revisión, ejecución del bloque, bug cazado antes de la PR y cierre.",
+      "en": "A complete end-to-end change in 5 minutes: proposal, review, block execution, a bug caught before PR and closing."
     },
     "intro": "ejemplo",
     "sources": [],
@@ -36,30 +36,19 @@
     "slug": "metodo",
     "nav": { "es": "Método", "en": "Method" },
     "description": {
-      "es": "El problema, las cuatro piezas, los cuatro bucles, los agentes, los gates, la comparación con OpenSpec y el glosario: la referencia completa.",
-      "en": "The problem, the four parts, the four loops, the agents, the gates, the comparison with OpenSpec and the glossary: the complete reference."
+      "es": "Cómo funciona por dentro: problema, piezas, bucles, agentes, gates, operación diaria, comparativa con OpenSpec y glosario.",
+      "en": "How it works inside: problem, parts, loops, agents, gates, daily operation, comparison with OpenSpec and glossary."
     },
     "intro": "metodo",
-    "sources": ["problema", "arquitectura", "bucles", "agentes", "gates", "comparativa", "glosario"],
-    "redirects": ["problema", "arquitectura", "bucles", "agentes", "gates", "comparativa"]
-  },
-  {
-    "slug": "operacion",
-    "nav": { "es": "Operación", "en": "Operation" },
-    "description": {
-      "es": "Documentos, scripts y curador: cómo se mantiene el método sin que se pudra.",
-      "en": "Documents, scripts and curator: how the method is kept from rotting."
-    },
-    "intro": "operacion",
-    "sources": ["documentos", "scripts", "curador"],
-    "redirects": ["documentos", "scripts", "curador", "wiki"]
+    "sources": ["problema", "arquitectura", "bucles", "agentes", "gates", "operacion", "comparativa", "glosario"],
+    "redirects": ["problema", "arquitectura", "bucles", "agentes", "gates", "comparativa", "operacion", "documentos", "scripts", "curador", "wiki"]
   },
   {
     "slug": "faq",
     "nav": { "es": "FAQ", "en": "FAQ" },
     "description": {
-      "es": "Qué comando usar en cada momento, qué hace /estado y por qué coordinar no decide los gates.",
-      "en": "Which command to use at each point, what /estado does and why coordinar does not decide the gates."
+      "es": "Qué comando usar en cada momento, cómo leer /estado, qué pasa si el revisor rechaza y cómo trabajar en paralelo.",
+      "en": "Which command to use at each point, how to read /estado, what happens when the reviewer rejects and how to work in parallel."
     },
     "intro": "faq",
     "sources": [],
