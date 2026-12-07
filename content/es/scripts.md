@@ -22,7 +22,7 @@ Mantiene tres cosas en sincronía:
 - Las **cifras de avance** de la memoria, contando tareas.
 - El **archivo de trazas** largas, que salen de `tasks.md` y van a un historial.
 
-Tiene siete modos:
+Tiene ocho modos:
 
 ```bash
 node scripts/docs-sync.mjs                 # corrige
@@ -30,6 +30,7 @@ node scripts/docs-sync.mjs --check         # valida; falla si algo no cuadra
 node scripts/docs-sync.mjs --plan <cambio> # imprime el plan en JSON
 node scripts/docs-sync.mjs --estado        # tabla, COMANDO/MOTIVO y SECUENCIA (--self/--all/--lane/--json/--fetch)
 node scripts/docs-sync.mjs --siguiente     # solo SIGUIENTE y MOTIVO (--self/--all/--lane/--fetch)
+node scripts/docs-sync.mjs --decide        # decisión JSON para el coordinador (acción, lote, modelo y prompt)
 node scripts/docs-sync.mjs --registra <cambio> --comando "<comando>" \
   --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto> \
   [--autor "<nombre>"]

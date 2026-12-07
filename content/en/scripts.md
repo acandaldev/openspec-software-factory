@@ -22,7 +22,7 @@ Keeps three things in sync:
 - The **progress figures** in memory, by counting tasks.
 - The **archive of long traces**, moved out of `tasks.md` into a history file.
 
-It has seven modes:
+It has eight modes:
 
 ```bash
 node scripts/docs-sync.mjs                 # fix
@@ -30,6 +30,7 @@ node scripts/docs-sync.mjs --check         # validate; fail if anything is off
 node scripts/docs-sync.mjs --plan <change> # print the plan as JSON
 node scripts/docs-sync.mjs --estado        # table, COMANDO/MOTIVO and SECUENCIA (--self/--all/--lane/--json/--fetch)
 node scripts/docs-sync.mjs --siguiente     # only SIGUIENTE and MOTIVO (--self/--all/--lane/--fetch)
+node scripts/docs-sync.mjs --decide        # JSON decision for the coordinator (action, batch, model and prompt)
 node scripts/docs-sync.mjs --registra <change> --comando "<command>" \
   --estado-registro <pendiente|ejecutado|bloqueado|omitido> --origen <usuario|propuesto> \
   [--autor "<name>"]
