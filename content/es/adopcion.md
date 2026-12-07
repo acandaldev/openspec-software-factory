@@ -197,6 +197,7 @@ El bootstrap pide esos datos una sola vez y los escribe en `harness.config.json`
 | Modelos por nivel | implementar y revisar `[HARD]`, NORMAL y `[FAST]` (ej. `github-copilot/claude-sonnet-5.5#high`, filtrados y validados contra `opencode models`) |
 | Copias de revisión | `.review` |
 | Rama principal | `main` |
+| Automatización (`automation`) | `openPr`, `merge`, `pauseAfterHard`, `ambiguity`, `domainCollision` en `harness.config.json` |
 
 </details>
 
