@@ -129,7 +129,7 @@ The template is team-ready by convention, not by infrastructure (designed for 2�
 
 - **One owner per block.** Two sessions do not work at the same time on the same task, branch or worktree; each lane and its PR have a single owner.
 - **Independent changes in parallel.** Each change has its lane and its PR; blocks of the same change integrate in series, one PR per block, branching from `main` once the previous one is merged.
-- **`Dominios` is a convention, not a gate.** Each block declares `> Entrega: … · Dominios: …`, but the script does not detect collisions between lanes; if two lanes touch the same files, stop and decide the order.
+- **Script-checked `Dominios` collisions.** Each block declares `> Entrega: … · Dominios: …`; `worktree-deps open` checks them against unmerged lanes (local and on `origin`) and stops or warns according to `automation.domainCollision` in `harness.config.json` (alongside `openPr`, `merge`, `pauseAfterHard` and `ambiguity`).
 - **No claims or merge queue.** The remote branch and the open PR are the only shared signal; `worktree-deps open` fails if the branch already exists on `origin`, and if two clones open the same block, the second one finds out when pushing.
 - **Shared files and visibility.** `docs/index.md` and `MEMORY.md` are only written on `main`, automatically at change closure/archive (`/curar` and `/opsx-archive`); in lanes and on `--check` they only emit warnings. `comandos.md` records the author and `/estado` also reads `origin` (with optional `--fetch`).
 

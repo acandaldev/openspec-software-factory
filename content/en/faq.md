@@ -186,7 +186,7 @@ Yes, with clear limits: 2–4 people, independent changes and one owner per bloc
 
 - Blocks of the same change are serial: the next one starts from `main` with the previous one merged.
 - There are no claims or merge queue. The remote branch and the open PR are the only shared signal; if two clones open the same block, the second one finds out when pushing.
-- `Dominios` is a review convention: the script does not detect collisions between lanes. If two lanes touch the same files, stop and decide the order.
+- `Dominios` is checked when opening a lane: `worktree-deps open` compares `> Dominios:` against other open unmerged lanes (local or on `origin`) and stops or warns according to `automation.domainCollision` in `harness.config.json`.
 - `docs/index.md` and `MEMORY.md` are only written on `main`, automatically at change closure/archive (`/curar` and `/opsx-archive`); in lanes and on `--check` their drift is a soft warning and never breaks CI.
 - `comandos.md` records the author of each command and `/estado` also reads `origin` branches from the last `fetch` (pass `--fetch` to refresh `origin`); if a lane exists only on `origin`, it reads its remote `tasks.md` and marks `esperando` (`COMANDO: —`) so it is not stepped on; an unpushed lane remains invisible.
 
