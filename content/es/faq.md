@@ -36,7 +36,7 @@ Los comandos no compiten: cada uno tiene un ámbito distinto.
 
 ## `/estado`: el observador determinista
 
-`/estado` ejecuta `node scripts/docs-sync.mjs --estado` y muestra su salida **tal cual**. No interpreta el estado ni ejecuta la recomendación.
+`/estado` ejecuta `node scripts/docs-sync.mjs --estado` y muestra su salida **tal cual** (en un worktree se acota automáticamente al carril actual y lista el resto en `OTROS CARRILES`; admite `--self`, `--all`, `--lane <cambio> [bloque]`, `--json`, `--fetch` y `--historial`). No interpreta el estado ni ejecuta la recomendación.
 
 <svg class="diagram" viewBox="0 0 760 240" role="img" aria-label="Estados de /estado: listo, mergear, completo y archivado; paradas bloqueado, esperando y aparcado">
   <defs>

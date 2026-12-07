@@ -36,7 +36,7 @@ The commands do not compete: each has a different scope.
 
 ## `/estado`: the deterministic observer
 
-`/estado` runs `node scripts/docs-sync.mjs --estado` and shows its output **verbatim**. It does not interpret the state or execute the recommendation.
+`/estado` runs `node scripts/docs-sync.mjs --estado` and shows its output **verbatim** (inside a worktree it automatically scopes to the current lane and lists others under `OTROS CARRILES`; supports `--self`, `--all`, `--lane <change> [block]`, `--json`, `--fetch` and `--historial`). It does not interpret the state or execute the recommendation.
 
 <svg class="diagram" viewBox="0 0 760 240" role="img" aria-label="States of /estado: listo, mergear, completo and archivado; stops bloqueado, esperando and aparcado">
   <defs>
