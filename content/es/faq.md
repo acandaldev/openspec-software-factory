@@ -39,7 +39,7 @@ Para evitar bucles infinitos:
 
 ## ¿Cómo decide `/coordinar` el siguiente lote y modelo?
 
-No improvisa: ejecuta `node scripts/docs-sync.mjs --decide`, un script determinista que inspecciona git y `tasks.md` y devuelve el JSON exacto con la acción (`review` o `implement`), las tareas del lote y el modelo configurado en `harness.config.json`.
+No improvisa: ejecuta `node scripts/docs-sync.mjs --decide`, un script determinista que inspecciona git y `tasks.md` y devuelve el JSON exacto con la acción (`review`, `implement` o `noop`, entre otras), las tareas del lote y el modelo configurado en `harness.config.json`. Las tareas `(externa)` no entran en el lote: se verifican tras desplegar y `--decide` devuelve `external-pending` sin proponer `/coordinar`.
 
 ## ¿Pueden trabajar 2–4 personas a la vez?
 

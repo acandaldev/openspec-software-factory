@@ -39,7 +39,7 @@ To prevent infinite loops:
 
 ## How does `/coordinar` pick the next batch and model?
 
-It never guesses: it runs `node scripts/docs-sync.mjs --decide`, a deterministic script that inspects git and `tasks.md` and returns the exact JSON with the action (`review` or `implement`), task batch and configured model from `harness.config.json`.
+It never guesses: it runs `node scripts/docs-sync.mjs --decide`, a deterministic script that inspects git and `tasks.md` and returns the exact JSON with the action (`review`, `implement` or `noop`, among others), task batch and configured model from `harness.config.json`. `(externa)` tasks never enter the batch: they are verified after deploying and `--decide` returns `external-pending` without proposing `/coordinar`.
 
 ## Can 2–4 developers work in parallel?
 
