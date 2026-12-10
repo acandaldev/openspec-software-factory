@@ -11,4 +11,6 @@ Un cambio no avanza por confianza, sino por puertas automáticas y verificables:
 | **Verificación externa** | Tras desplegar a pre, al cerrar el carril | Las tareas `(externa)` (con `test: none` y dueño) no las ejecuta el `implementer`: `docs-sync` las excluye de `siguientes`, `--decide` devuelve `external-pending` y `--estado` no propone `/coordinar` ni `/opsx-archive` hasta que estén `[x]`. |
 | **Despliegue de pre** | Una vez al cerrar el carril completo | `main` recibe merges sin desplegar; pre se valida de golpe al terminar el cambio. |
 
+La traza es también un gate: el `Resultado` de una tarea registra la salida literal de lo ejecutado; una deuda preexistente se anota como tal y no se omite.
+
 Las reglas detalladas de auditoría (mutaciones de omisión, entregas asíncronas y trailers obligatorios) están documentadas en la [Referencia técnica]({{repo}}/blob/main/docs/referencia-tecnica.md#reglas-finas-de-auditoria-openspec-reviewer-y-reviewer).
