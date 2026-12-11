@@ -9,4 +9,6 @@ To keep the method from rotting over months, three mechanisms keep the repositor
   - `scripts/check-secrets.mjs`: prevents credentials or private terms from entering git.
 - **Continuous improvement with `/curar`.** When closing a change, it reads review rounds and findings and proposes concrete rules for `docs/harness.md`. **It never changes a rule without your explicit approval.**
 
+**Canonical status and external verifications.** `/estado` uses the canonical adapter: it runs the main tree's engine with `--canonical-status` and keeps your `cwd` and flags, while direct execution of `node scripts/docs-sync.mjs --estado` stays local to test a copy. When only a human or external verification is left, it shows `COMANDO: —` and the `MOTIVO` explains why; `(externa)` tasks are checked after deploying and `--decide` returns `external-pending` without proposing another `/coordinar`. A merge does not deploy on its own.
+
 All CLI flags, `--decide` JSON schemas and internal mechanics live in the [Technical Reference on GitHub]({{repo}}/blob/main/docs/referencia-tecnica.md).
