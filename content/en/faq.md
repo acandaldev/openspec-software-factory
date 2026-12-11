@@ -20,7 +20,7 @@
 
 - **From `main`:** you see all active changes and lanes (including branches pushed to `origin` by teammates).
 - **From inside a block worktree:** it automatically scopes to **your lane only** to keep noise out, summarizing everything else under `OTROS CARRILES`.
-- **When an executable action remains:** the footer shows **`COMANDO`/`Siguiente:`** with the exact command.
+- **When an executable action remains:** the footer shows **`COMANDO:`** with the exact command. The **`SIGUIENTE:`** line is reserved for `--siguiente` output.
 - **When only a human or external verification is left:** it shows **`COMANDO: —`** and the **`MOTIVO`** explains why. A merge does not deploy on its own.
 
 The status separates the **result** (what remains to do) from the **location** (where you are): the human card uses the branch and the JSON exposes `current.worktree`. Having the folder open does not mean pending work, nor does having merged mean it is already deployed.

@@ -20,7 +20,7 @@
 
 - **Desde `main`:** ves todos los cambios y carriles activos (incluyendo ramas empujadas en `origin` por otros compañeros).
 - **Desde un worktree de bloque:** se enfoca automáticamente solo en **tu carril** para no mezclar ruido, y lista el resto resumido en `OTROS CARRILES`.
-- **Cuando queda una acción ejecutable:** el pie muestra **`COMANDO`/`Siguiente:`** con el comando exacto.
+- **Cuando queda una acción ejecutable:** el pie muestra **`COMANDO:`** con el comando exacto. La línea **`SIGUIENTE:`** se reserva para la salida de `--siguiente`.
 - **Cuando solo resta una verificación humana o externa:** muestra **`COMANDO: —`** y el **`MOTIVO`** lo explica. Un merge no despliega por sí solo.
 
 El estado separa el **resultado** (qué queda por hacer) de la **ubicación** (dónde estás): la ficha humana usa la rama y el JSON expone `current.worktree`. Tener la carpeta abierta no equivale a trabajo pendiente, ni haber mergeado significa que ya esté desplegado.
