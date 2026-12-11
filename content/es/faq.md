@@ -20,7 +20,14 @@
 
 - **Desde `main`:** ves todos los cambios y carriles activos (incluyendo ramas empujadas en `origin` por otros compañeros).
 - **Desde un worktree de bloque:** se enfoca automáticamente solo en **tu carril** para no mezclar ruido, y lista el resto resumido en `OTROS CARRILES`.
-- Al final siempre te imprime la línea **`Siguiente:`** con el comando exacto que toca ejecutar.
+- **Cuando queda una acción ejecutable:** el pie muestra **`COMANDO`/`Siguiente:`** con el comando exacto.
+- **Cuando solo resta una verificación humana o externa:** muestra **`COMANDO: —`** y el **`MOTIVO`** lo explica. Un merge no despliega por sí solo.
+
+El estado separa el **resultado** (qué queda por hacer) de la **ubicación** (dónde estás): la ficha humana usa la rama y el JSON expone `current.worktree`. Tener la carpeta abierta no equivale a trabajo pendiente, ni haber mergeado significa que ya esté desplegado.
+
+`/estado` usa la **opción A**: lanza el motor del árbol principal con `--canonical-status`, conservando tu `cwd` y tus flags, para que una copia antigua de un worktree no interprete el estado con reglas desfasadas. La **ejecución directa** `node scripts/docs-sync.mjs --estado` sigue siendo local y sirve para probar una copia en desarrollo.
+
+Las tareas `(externa)` se verifican **tras desplegar** y `--decide` devuelve `external-pending` sin proponer otro `/coordinar`.
 
 *(Si quieres ver todos los carriles desde dentro de un worktree, usa `node scripts/docs-sync.mjs --estado --all`.)*
 
