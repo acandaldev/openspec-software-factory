@@ -4,7 +4,7 @@ Un cambio no avanza por confianza, sino por puertas automáticas y verificables:
 
 | Puerta | Cuándo corre | Qué garantiza |
 |---|---|---|
-| **Revisión de artefactos** (`/openspec-review`) | Antes de abrir el primer carril | Cada requisito de la spec tiene escenario y tarea; `worktree-deps open` bloquea si no está `APROBADO` o si quedan hallazgos «Ahora» pendientes. |
+| **Revisión de artefactos** (`/openspec-review`) | Antes de abrir el primer carril | Cada requisito de la spec tiene escenario y tarea; `worktree-deps open` bloquea si no está `APROBADO`, si quedan hallazgos «Ahora» pendientes o si hay correcciones pendientes de re-revisión. |
 | **Gates locales por tarea** | Antes de cada commit del `implementer` | Compilación, tests filtrados, formato y capa de prueba acordada (`test: unit\|integration\|e2e\|none`). |
 | **Revisión independiente** (`reviewer`) | Por tarea en `[HARD]` y por bloque en NORMAL/`[FAST]` | Cobertura real de escenarios, pruebas de mutación en lógica crítica y trailers de trazabilidad en git. |
 | **CI en Pull Request** | Al empujar la rama del bloque | Suite completa, `docs-sync --check`, `check-secrets` y reglas de formato del repo. |
@@ -15,7 +15,7 @@ La traza es también un gate: el `Resultado` de una tarea registra la salida lit
 
 ### Hallazgos de artefactos
 
-`/openspec-review` deja sus hallazgos en `## Hallazgos` con una disposición: «Ahora», «Bloque N», «Después» o «Fuera». La puerta de artefactos solo cede con la revisión aprobada **y** sin «Ahora» abiertos:
+`/openspec-review` deja sus hallazgos en `## Hallazgos` con una disposición: «Ahora», «Bloque N», «Después» o «Fuera». La puerta de artefactos solo cede con la revisión aprobada **y** sin «Ahora» abiertos ni correcciones pendientes de re-revisión:
 
 - Con `APROBADO` pero un hallazgo «Ahora» sin corregir, `/estado` responde `COMANDO: —`, identifica el hallazgo y explica que faltan correcciones; `--decide` no propone abrir carril, implementar ni archivar.
 - Si las correcciones ya están hechas y esperan re-revisión, `/estado` recomienda `/openspec-review` y `--decide` sigue frenado. Excepción: cuando el contador de rondas (tercera ronda o dos causas repetidas fuera de `artefactos`) ya exige decisión humana, humano y decisor muestran `COMANDO: —` con ese motivo.

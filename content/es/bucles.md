@@ -13,6 +13,6 @@ El coordinador encadena las tareas listas de un bloque sin preguntarte en cada p
 
 - **Fallo repetido:** 2 rondas seguidas con la misma `Review-Causa` o 3 rondas totales en `CAMBIOS NECESARIOS`.
 - **Puerta de autonomía:** cuando `harness.config.json → automation` tiene en `"ask"` o `true` la acción que toca (`openPr`, `merge`, `pauseAfterHard`, `ambiguity` o `domainCollision`).
-- **Puerta de artefactos:** un hallazgo «Ahora» sin corregir, o correcciones pendientes de `/openspec-review`, dejan la consulta en `COMANDO: —` y frenan apertura de carril, implementación y archivo. Los hallazgos «Bloque N», «Después» o «Fuera» no paran el bucle.
+- **Puerta de artefactos:** un hallazgo «Ahora» sin corregir deja la consulta en `COMANDO: —`; si las correcciones esperan re-revisión, `/estado` recomienda `/openspec-review` y no se abre carril, implementa ni archiva, y solo el límite de rondas devuelve `COMANDO: —`. Los hallazgos «Bloque N», «Después» o «Fuera» no paran el bucle.
 - **Bloqueo técnico:** CI en rojo, árbol sucio, colisión de `Dominios` con otro carril abierto o hallazgo fuera del plan.
 - **Orden humana:** un «para» detiene la ejecución al instante.
