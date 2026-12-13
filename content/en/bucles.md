@@ -13,6 +13,6 @@ The coordinator chains ready tasks in a block without asking at every step, but 
 
 - **Repeated failure:** 2 consecutive rounds with the same `Review-Causa`, or 3 total rounds in `CAMBIOS NECESARIOS`.
 - **Autonomy gate:** when `harness.config.json → automation` sets the next action to `"ask"` or `true` (`openPr`, `merge`, `pauseAfterHard`, `ambiguity` or `domainCollision`).
-- **Artifact gate:** an uncorrected "Ahora" finding leaves the query at `COMANDO: —`; if corrections are awaiting re-review, `/estado` recommends `/openspec-review` and no lane is opened, implemented or archived, and only the round limit returns `COMANDO: —`. "Bloque N", "Después" or "Fuera" findings do not stop the loop.
+- **Artifact gate:** an uncorrected "Ahora" finding leaves the query at `COMANDO: —`; if corrections are awaiting re-review, `/estado` recommends `/openspec-review` and no lane is opened, nor is anything implemented or archived, and only the round limit returns `COMANDO: —`. "Bloque N", "Después" or "Fuera" findings do not stop the loop.
 - **Technical block:** red CI, dirty working tree, `Dominios` collision with another open lane, or an out-of-plan finding.
 - **Human stop:** saying "stop" halts execution immediately.
