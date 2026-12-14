@@ -27,6 +27,8 @@ The status separates the **result** (what remains to do) from the **location** (
 
 `/estado` uses **option A**: it runs the main tree's engine with `--canonical-status`, keeping your `cwd` and flags, so an outdated copy in a worktree does not interpret the status with stale rules. **Direct execution** of `node scripts/docs-sync.mjs --estado` stays local and is meant to test a copy under development.
 
+If local main is behind `origin`, the canonical query stops with `stale-main` and `COMANDO: —` instead of deciding with stale data; `--json` adds `freshness` additively.
+
 `(externa)` tasks are verified **after deploying** and `--decide` returns `external-pending` without proposing another `/coordinar`.
 
 *(To view every lane from inside a worktree, run `node scripts/docs-sync.mjs --estado --all`.)*

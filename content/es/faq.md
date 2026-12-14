@@ -27,6 +27,8 @@ El estado separa el **resultado** (qué queda por hacer) de la **ubicación** (d
 
 `/estado` usa la **opción A**: lanza el motor del árbol principal con `--canonical-status`, conservando tu `cwd` y tus flags, para que una copia antigua de un worktree no interprete el estado con reglas desfasadas. La **ejecución directa** `node scripts/docs-sync.mjs --estado` sigue siendo local y sirve para probar una copia en desarrollo.
 
+Si la principal local va por detrás de `origin`, la consulta canónica se detiene con `stale-main` y `COMANDO: —` en vez de decidir con datos viejos; `--json` añade `freshness` de forma aditiva.
+
 Las tareas `(externa)` se verifican **tras desplegar** y `--decide` devuelve `external-pending` sin proponer otro `/coordinar`.
 
 *(Si quieres ver todos los carriles desde dentro de un worktree, usa `node scripts/docs-sync.mjs --estado --all`.)*

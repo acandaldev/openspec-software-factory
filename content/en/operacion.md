@@ -11,4 +11,6 @@ To keep the method from rotting over months, three mechanisms keep the repositor
 
 **Canonical status and external verifications.** `/estado` uses the canonical adapter: it runs the main tree's engine with `--canonical-status` and keeps your `cwd` and flags, while direct execution of `node scripts/docs-sync.mjs --estado` stays local to test a copy. When only a human or external verification is left, it shows `COMANDO: —` and the `MOTIVO` explains why; `(externa)` tasks are checked after deploying and `--decide` returns `external-pending` without proposing another `/coordinar`. A merge does not deploy on its own.
 
+If the main tree's local main branch is behind `origin/<main branch>`, `/estado` does not evaluate stale data: it shows `COMANDO: —` and the `MOTIVO` with `local main behind…; run git pull --ff-only in the main tree`; `--json` adds `freshness: { state: "stale-main", behind, remote }` additively. Without `--fetch`, the check reflects the last fetch; there is no implicit fetch.
+
 All CLI flags, `--decide` JSON schemas and internal mechanics live in the [Technical Reference on GitHub]({{repo}}/blob/main/docs/referencia-tecnica.md).
