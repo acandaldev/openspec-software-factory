@@ -4,6 +4,11 @@ docs/
 .DS_Store
 Thumbs.db
 
+# Copias de revisión y worktrees
+paralelo/
+.review/
+*.review/
+
 # Secretos y credenciales: nunca entran al repositorio
 .env
 .env.*
