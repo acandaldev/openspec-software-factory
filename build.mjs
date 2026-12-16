@@ -27,11 +27,17 @@ function esc(s) {
 }
 
 function inline(s, ctx) {
-  return esc(subst(s, ctx))
+  const codes = [];
+  const protectedText = esc(subst(s, ctx)).replace(/`([^`]+)`/g, (_, code) => {
+    const token = `\u0000CODE${codes.length}\u0000`;
+    codes.push(`<code>${code}</code>`);
+    return token;
+  });
+  const rendered = protectedText
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+  return rendered.replace(/\u0000CODE(\d+)\u0000/g, (_, index) => codes[Number(index)]);
 }
 
 function plain(s) {
