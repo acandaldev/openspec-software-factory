@@ -25,7 +25,7 @@ OpenSpec genera cuatro ficheros en `openspec/changes/etiquetas/`:
 
 - [ ] 1.1 [HARD] Añadir `tags` al modelo y validar formato (test: unit)
 - [ ] 1.2 Endpoint `GET /notes?tag=` con filtro por etiqueta (test: integration) (dep: 1.1)
-- [ ] 1.3 [FAST] Documentar el parámetro `tag` en la guía de API (test: none) (dep: 1.2)
+- [ ] 1.3 Documentar el parámetro `tag` en la guía de API (test: none) (dep: 1.2)
 ```
 
 ## 2. Revisar el plan antes de programar
@@ -61,7 +61,9 @@ El coordinador **no te molesta por ello**: reabre `1.1`, devuelve el diagnóstic
 
 *(Si una misma causa falla 2 veces seguidas o llega a 3 rondas, el bucle se detiene y te pide ayuda en lugar de quemar tokens dando vueltas.)*
 
-5. **Completa el resto del bloque:** ejecuta `1.2` y `1.3` en lote, corre la suite completa de tests, pasa la revisión final del bloque, empuja la rama y espera a que el CI salga verde.
+Tras aprobar `1.1 [HARD]`, con `automation.pauseAfterHard: true` (por defecto) el coordinador pausa para que inspecciones la revisión y retomas con `/coordinar etiquetas 1`; con `pauseAfterHard: false` encadena solo la tarea siguiente.
+
+5. **Completa el resto del bloque:** ejecuta `1.2` y `1.3` en un mismo lote NORMAL, corre la suite completa de tests, pasa la revisión final del bloque, empuja la rama y espera a que el CI salga verde.
 6. **Prepara la PR:** abre la Pull Request a `main` (o te pide confirmación si `automation.openPr` está en `"ask"`).
 
 ## 4. Mergear y cerrar el cambio
@@ -80,12 +82,22 @@ En GitHub revisas una PR pequeña, limpia y con CI verde, y la mergeas con **mer
 
 En cualquier momento —el lunes por la mañana o tras cambiar de rama— ejecutas `/estado`:
 
-```
-CAMBIO      BLOQUE  RAMA              TRABAJO     REVISIÓN    CI     ESTADO
-etiquetas   1       feat/etiquetas-1  3/3 tareas  APROBADO    verde  pr-abierta
+````text
+| CAMBIO      | TAREAS | BLOQUE | CARRIL             | PR  | CI    | ESTADO  | MOTIVO                   |
+|-------------|--------|--------|--------------------|-----|-------|---------|--------------------------|
+| `etiquetas` | 3/3    | 1      | `feat/etiquetas-1` | #12 | verde | mergear | mergea el bloque 1 (#12) |
 
-Siguiente: mergea la PR #12 en GitHub y ejecuta /curar etiquetas
+```text
+COMANDO: —
+MOTIVO: mergea el bloque 1 (#12)
+
+SECUENCIA etiquetas · 3/3
+[hecho]     /openspec-review etiquetas
+[hecho]     /coordinar etiquetas 1
+[siguiente] mergear bloque 1 (#12)
+[pendiente] /opsx-archive etiquetas
 ```
+````
 
 Sin releer chats largos ni gastar tokens: git y `tasks.md` son la única fuente de verdad.
 

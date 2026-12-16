@@ -89,11 +89,14 @@ function markdown(md, ctx, toc) {
       i += 1;
       continue;
     }
-    if (line.startsWith("```")) {
-      const lang = line.slice(3).trim();
+    const fence = /^(`{3,})(.*)$/.exec(line);
+    if (fence) {
+      const fenceLen = fence[1].length;
+      const lang = fence[2].trim();
+      const closeRe = new RegExp(`^\`{${fenceLen},}\\s*$`);
       const buf = [];
       i += 1;
-      while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
+      while (i < lines.length && !closeRe.test(lines[i])) buf.push(lines[i++]);
       i += 1;
       out.push(`<pre><code${lang ? ` class="lang-${esc(lang)}"` : ""}>${esc(buf.join("\n"))}</code></pre>`);
       continue;

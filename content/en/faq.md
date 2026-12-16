@@ -10,6 +10,7 @@
 | Propose a new feature or change | `/opsx-propose "<description>"` |
 | Validate spec, design and tasks before coding | `/openspec-review <change>` |
 | Run a full block (or a single task) | `/coordinar <change> <block>` *(or `<task>`)* |
+| Small fix or bug (≤2 files, no contract change) | `/coordinar --fix <topic> "<description>"` |
 | Trigger a manual review only | `/revisar <change> <scope>` |
 | Extract lessons when closing a change | `/curar <change>` |
 | Archive the change and update living specs | `/opsx-archive <change>` |
@@ -25,7 +26,7 @@
 
 The status separates the **result** (what remains to do) from the **location** (where you are): the human card uses the branch and the JSON exposes `current.worktree`. Having the folder open does not mean pending work, nor does having merged mean it is already deployed.
 
-`/estado` uses **option A**: it runs the main tree's engine with `--canonical-status`, keeping your `cwd` and flags, so an outdated copy in a worktree does not interpret the status with stale rules. **Direct execution** of `node scripts/docs-sync.mjs --estado` stays local and is meant to test a copy under development.
+`/estado` invokes the main tree's engine with `--canonical-status`, keeping your `cwd` and flags, so an outdated copy in a worktree does not interpret the status with stale rules. **Direct execution** of `node scripts/docs-sync.mjs --estado` stays local and is meant to test a copy under development.
 
 If local main is behind `origin`, the canonical query stops with `stale-main` and `COMANDO: —` instead of deciding with stale data; `--json` adds `freshness` additively.
 
@@ -57,6 +58,10 @@ Yes, with **one owner per block**. Independent changes run in parallel on separa
 ## How do I ship an urgent fix or stop the loop?
 
 - **To stop:** say "stop" at any moment; the coordinator halts immediately.
-- **For an urgent fix:** create a `fix/<topic>` branch, fix with tests, run `/revisar` and open a PR to `main` without touching the active change.
+- **For an urgent fix or small bug (≤2 files, no contract change):** use the quick lane `/coordinar --fix <topic> "<description>"`. It opens `fix/<topic>` and `paralelo/fix-<topic>`, implements, reviews with `/revisar fix/<topic>` and prepares the PR without touching the active OpenSpec change. If the fix grows, stop and propose an OpenSpec change.
+
+## What if coding reveals a gap or mistake in the spec?
+
+Stop the loop, adjust `specs/` and `tasks.md` in the change to close the gap or fix the mistake, run `/openspec-review` on the updated change and resume `/coordinar` with the reviewed plan. If the adjustment changes scope or a contract, the user decides first using the `AGENTS.md` triage.
 
 Looking for script flags, JSON schemas or internal audit rules? Check the [Technical Reference on GitHub]({{repo}}/blob/main/docs/referencia-tecnica.md).

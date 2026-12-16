@@ -15,7 +15,10 @@ The trace is also a gate: a task's `Resultado` records the literal output of wha
 
 ### Artifact findings
 
-`/openspec-review` records its findings in `## Hallazgos` with a disposition: "Ahora", "Bloque N", "Después" or "Fuera". The artifact gate only opens with an approved review, no open "Ahora" findings and no corrections awaiting re-review:
+`/openspec-review` records its findings in `## Hallazgos` with a disposition: "Ahora", "Bloque N", "Después" or "Fuera". The artifact gate only opens with an approved review, no open "Ahora" findings and no corrections awaiting re-review; "Bloque N", "Después" and "Fuera" findings do not block it.
+
+<details class="deep-dive">
+<summary>Show artifact gate combinations and details</summary>
 
 - With `APROBADO` but an uncorrected "Ahora" finding, `/estado` answers `COMANDO: —`, names the finding and explains that corrections are missing; `--decide` proposes neither opening a lane, implementing nor archiving.
 - Once corrections are in place and awaiting re-review, `/estado` recommends `/openspec-review` and `--decide` still holds. Exception: when the round counter (third round, or two repeated causes outside `artefactos`) already demands a human decision, both human output and decider show `COMANDO: —` with that reason.
@@ -23,5 +26,7 @@ The trace is also a gate: a task's `Resultado` records the literal output of wha
 - Without approval or with `CAMBIOS NECESARIOS` and no "Ahora" pending, the existing review gate stands: nothing is implemented or archived.
 - "Bloque N", "Después" or "Fuera" findings — and implementation findings — do not block the artifact gate; every other gate still applies.
 - When an uncorrected "Ahora" coincides with a missing or `CAMBIOS NECESARIOS` review, correction wins: `/estado` shows `COMANDO: —` with the identifiers and `--decide` stops without proposing a review before correcting.
+
+</details>
 
 Detailed audit rules (omission mutations, async delivery checks and required trailers) live in the [Technical Reference]({{repo}}/blob/main/docs/referencia-tecnica.md#reglas-finas-de-auditoria-openspec-reviewer-y-reviewer).

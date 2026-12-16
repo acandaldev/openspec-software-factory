@@ -15,7 +15,10 @@ La traza es también un gate: el `Resultado` de una tarea registra la salida lit
 
 ### Hallazgos de artefactos
 
-`/openspec-review` deja sus hallazgos en `## Hallazgos` con una disposición: «Ahora», «Bloque N», «Después» o «Fuera». La puerta de artefactos solo cede con la revisión aprobada **y** sin «Ahora» abiertos ni correcciones pendientes de re-revisión:
+`/openspec-review` deja sus hallazgos en `## Hallazgos` con una disposición: «Ahora», «Bloque N», «Después» o «Fuera». La puerta de artefactos solo cede con la revisión aprobada **y** sin «Ahora» abiertos ni correcciones pendientes de re-revisión; los hallazgos «Bloque N», «Después» y «Fuera» no la bloquean.
+
+<details class="deep-dive">
+<summary>Ver combinaciones y detalles de la puerta de artefactos</summary>
 
 - Con `APROBADO` pero un hallazgo «Ahora» sin corregir, `/estado` responde `COMANDO: —`, identifica el hallazgo y explica que faltan correcciones; `--decide` no propone abrir carril, implementar ni archivar.
 - Si las correcciones ya están hechas y esperan re-revisión, `/estado` recomienda `/openspec-review` y `--decide` sigue frenado. Excepción: cuando el contador de rondas (tercera ronda o dos causas repetidas fuera de `artefactos`) ya exige decisión humana, humano y decisor muestran `COMANDO: —` con ese motivo.
@@ -23,5 +26,7 @@ La traza es también un gate: el `Resultado` de una tarea registra la salida lit
 - Sin aprobación o con `CAMBIOS NECESARIOS` y ningún «Ahora» pendiente, se mantiene la puerta de revisión de siempre: no se implementa ni se archiva.
 - Los hallazgos «Bloque N», «Después» o «Fuera», y los de implementación, no bloquean la puerta de artefactos; las demás puertas siguen aplicándose.
 - Si coinciden un «Ahora» sin corregir y una revisión ausente o en `CAMBIOS NECESARIOS`, manda la corrección: `/estado` muestra `COMANDO: —` con los identificadores y `--decide` se detiene sin proponer revisar antes de corregir.
+
+</details>
 
 Las reglas detalladas de auditoría (mutaciones de omisión, entregas asíncronas y trailers obligatorios) están documentadas en la [Referencia técnica]({{repo}}/blob/main/docs/referencia-tecnica.md#reglas-finas-de-auditoria-openspec-reviewer-y-reviewer).

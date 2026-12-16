@@ -86,6 +86,8 @@ En `harness.config.json` tienes cinco interruptores bajo `automation`. Por defec
 | `ambiguity` | `"fail"` | `"ask"` | Frenar o preguntar ante una orden ambigua. |
 | `domainCollision` | `"stop"` | `"warn"` | Bloquear o solo avisar si otro carril abierto toca el mismo dominio. |
 
+`openPr: "auto"` y `merge: "auto"` mantienen por seguridad la confirmación de shell (`ask`) de `opencode.jsonc` para `gh pr create*` y `gh pr merge*`, salvo que cambies ese permiso explícitamente.
+
 ## Trabajo en equipo (2–4 personas)
 
 Pensado para equipos pequeños sin infraestructura extra:

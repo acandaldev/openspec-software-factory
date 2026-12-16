@@ -7,6 +7,11 @@ Work progresses through four chained cycles:
 3. **Integrate (PR + merge commit):** the block ships with green CI and a reviewed PR into `main`. `main` receives merges without deploying; pre-production deploys once when closing the full change.
 4. **Learn and archive (`/curar` + `/opsx-archive`):** turns repeatable findings into rules approved by you, removes the merged lane and updates living specs.
 
+### Two gears
+
+- **Full OpenSpec change:** proposal, artifact review, blocks in isolated lanes, review and curation. This is the gear for features, contract, schema or migration changes.
+- **Quick lane (`/coordinar --fix <topic> "<description>"`):** for fixes or bugs of ≤2 production files without a schema, migration or public contract change. It uses the `fix/<topic>` branch and `paralelo/fix-<topic>` worktree, implements, reviews with `/revisar` and prepares the PR without opening an OpenSpec change. If the fix grows or touches a contract, it stops and proposes an OpenSpec change.
+
 ### Where `/coordinar` stops
 
 The coordinator chains ready tasks in a block without asking at every step, but **always stops** in these cases:

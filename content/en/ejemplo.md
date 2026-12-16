@@ -25,7 +25,7 @@ OpenSpec generates four files under `openspec/changes/tags/`:
 
 - [ ] 1.1 [HARD] Add `tags` to the model and validate format (test: unit)
 - [ ] 1.2 Endpoint `GET /notes?tag=` filtering by tag (test: integration) (dep: 1.1)
-- [ ] 1.3 [FAST] Document the `tag` query parameter in the API guide (test: none) (dep: 1.2)
+- [ ] 1.3 Document the `tag` query parameter in the API guide (test: none) (dep: 1.2)
 ```
 
 ## 2. Review the plan before coding
@@ -61,7 +61,9 @@ The coordinator **handles it without bothering you**: it reopens `1.1`, sends th
 
 *(If the same cause fails 2 rounds in a row or hits 3 total rounds, the loop stops and asks you instead of burning tokens in circles.)*
 
-5. **Finishes the block:** runs `1.2` and `1.3` as a batch, runs the full test suite, passes the final block review, pushes the branch and waits for CI to turn green.
+After approving `1.1 [HARD]`, with `automation.pauseAfterHard: true` (default) the coordinator pauses for inspection and you resume with `/coordinar tags 1`; with `pauseAfterHard: false` it chains straight to the next task.
+
+5. **Finishes the block:** runs `1.2` and `1.3` in the same NORMAL batch, runs the full test suite, passes the final block review, pushes the branch and waits for CI to turn green.
 6. **Prepares the PR:** opens the Pull Request to `main` (or asks first if `automation.openPr` is `"ask"`).
 
 ## 4. Merge and close the change
@@ -80,12 +82,22 @@ On GitHub you review a small, clean, green PR and merge it with a **merge commit
 
 At any time — Monday morning or after switching branches — run `/estado`:
 
-```
-CAMBIO  BLOQUE  RAMA         TRABAJO     REVISIÓN  CI     ESTADO
-tags    1       feat/tags-1  3/3 tareas  APROBADO  verde  pr-abierta
+````text
+| CAMBIO | TAREAS | BLOQUE | CARRIL        | PR  | CI    | ESTADO  | MOTIVO                   |
+|--------|--------|--------|---------------|-----|-------|---------|--------------------------|
+| `tags` | 3/3    | 1      | `feat/tags-1` | #12 | verde | mergear | mergea el bloque 1 (#12) |
 
-Siguiente: merge PR #12 on GitHub and run /curar tags
+```text
+COMANDO: —
+MOTIVO: mergea el bloque 1 (#12)
+
+SECUENCIA tags · 3/3
+[hecho]     /openspec-review tags
+[hecho]     /coordinar tags 1
+[siguiente] mergear bloque 1 (#12)
+[pendiente] /opsx-archive tags
 ```
+````
 
 No scrolling through old chats and zero tokens spent: git and `tasks.md` are the single source of truth.
 

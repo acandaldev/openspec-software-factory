@@ -86,6 +86,8 @@ In `harness.config.json`, five switches under `automation` control how much the 
 | `ambiguity` | `"fail"` | `"ask"` | Stop or ask for clarification when an instruction is ambiguous. |
 | `domainCollision` | `"stop"` | `"warn"` | Block or only warn if another open lane touches the same domain. |
 
+`openPr: "auto"` and `merge: "auto"` keep the shell confirmation (`ask`) in `opencode.jsonc` for `gh pr create*` and `gh pr merge*` for safety, unless you explicitly change that permission.
+
 ## Teamwork (2–4 developers)
 
 Designed for small teams with zero extra infrastructure:

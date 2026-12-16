@@ -7,6 +7,11 @@ El trabajo avanza en cuatro ciclos encadenados:
 3. **Integrar (PR + merge commit):** el bloque sale con CI verde y una PR revisada hacia `main`. `main` recibe merges sin desplegar; el despliegue a pre se lanza una vez al cerrar el cambio completo.
 4. **Aprender y archivar (`/curar` + `/opsx-archive`):** convierte hallazgos repetibles en reglas aprobadas por ti, retira el carril mergeado y actualiza las specs vivas.
 
+### Dos marchas
+
+- **Cambio completo con OpenSpec:** propuesta, revisión de artefactos, bloques en carriles aislados, revisión y curaduría. Es la marcha para features, cambios de contrato, esquema o migraciones.
+- **Marcha rápida (`/coordinar --fix <tema> "<descripción>"`):** para ajustes o bugs de ≤2 ficheros de producción sin cambio de esquema, migración ni contrato público. Usa la rama `fix/<tema>` y el worktree `paralelo/fix-<tema>`, implementa, revisa con `/revisar` y prepara la PR sin abrir un cambio OpenSpec. Si el arreglo crece o toca contrato, se para y se propone un cambio OpenSpec.
+
 ### Dónde se detiene `/coordinar`
 
 El coordinador encadena las tareas listas de un bloque sin preguntarte en cada paso, pero **siempre para** en estos casos:

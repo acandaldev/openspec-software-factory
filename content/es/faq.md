@@ -10,6 +10,7 @@
 | Proponer una feature o cambio nuevo | `/opsx-propose "<descripción>"` |
 | Validar spec, diseño y tareas antes de programar | `/openspec-review <cambio>` |
 | Ejecutar un bloque entero (o una tarea concreta) | `/coordinar <cambio> <bloque>` *(o `<tarea>`)* |
+| Arreglo o bug pequeño (≤2 ficheros, sin cambio de contrato) | `/coordinar --fix <tema> "<descripción>"` |
 | Lanzar solo una revisión manual | `/revisar <cambio> <alcance>` |
 | Extraer aprendizajes al cerrar un cambio | `/curar <cambio>` |
 | Archivar el cambio y actualizar specs vivas | `/opsx-archive <cambio>` |
@@ -25,7 +26,7 @@
 
 El estado separa el **resultado** (qué queda por hacer) de la **ubicación** (dónde estás): la ficha humana usa la rama y el JSON expone `current.worktree`. Tener la carpeta abierta no equivale a trabajo pendiente, ni haber mergeado significa que ya esté desplegado.
 
-`/estado` usa la **opción A**: lanza el motor del árbol principal con `--canonical-status`, conservando tu `cwd` y tus flags, para que una copia antigua de un worktree no interprete el estado con reglas desfasadas. La **ejecución directa** `node scripts/docs-sync.mjs --estado` sigue siendo local y sirve para probar una copia en desarrollo.
+`/estado` invoca el motor del árbol principal con `--canonical-status`, conservando tu `cwd` y tus flags, para que una copia antigua de un worktree no interprete el estado con reglas desfasadas. La **ejecución directa** `node scripts/docs-sync.mjs --estado` sigue siendo local y sirve para probar una copia en desarrollo.
 
 Si la principal local va por detrás de `origin`, la consulta canónica se detiene con `stale-main` y `COMANDO: —` en vez de decidir con datos viejos; `--json` añade `freshness` de forma aditiva.
 
@@ -57,6 +58,10 @@ Sí, siempre con **un dueño por bloque**. Cambios independientes corren en para
 ## ¿Cómo meto un arreglo urgente fuera de plan o detengo el bucle?
 
 - **Para parar:** escribe «para» en cualquier momento; el coordinador se detiene de inmediato.
-- **Para una urgencia:** crea una rama `fix/<tema>`, corrige con tests, pásala por `/revisar` y ábrele PR a `main` sin tocar el cambio en curso.
+- **Para una urgencia o bug pequeño (≤2 ficheros sin cambio de contrato):** usa la marcha rápida `/coordinar --fix <tema> "<descripción>"`. Abre `fix/<tema>` y `paralelo/fix-<tema>`, implementa, revisa con `/revisar fix/<tema>` y prepara la PR sin tocar el cambio OpenSpec en curso. Si el arreglo crece, páralo y propón un cambio OpenSpec.
+
+## ¿Qué hago si al programar descubro que la spec tenía un hueco o estaba equivocada?
+
+Para el bucle, ajusta `specs/` y `tasks.md` del cambio para cerrar el hueco o corregir el error, pasa `/openspec-review` sobre el cambio actualizado y retoma `/coordinar` con el plan revisado. Si el ajuste cambia el alcance o un contrato, decide primero el usuario con el triaje de `AGENTS.md`.
 
 ¿Buscas flags de scripts, esquemas JSON o reglas internas? Consulta la [Referencia técnica en GitHub]({{repo}}/blob/main/docs/referencia-tecnica.md).
