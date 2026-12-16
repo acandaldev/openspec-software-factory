@@ -4,9 +4,10 @@ To keep the method from rotting over months, three mechanisms keep the repositor
 
 - **Live memory, not archaeology.** `MEMORY.md` holds only current operational state (~60 lines, enforced by hard CI limits). `docs/index.md` regenerates automatically on `main` when closing or archiving changes.
 - **Three deterministic scripts (0 tokens):**
-  - `scripts/docs-sync.mjs`: computes `/estado`, the task plan (`--plan`), the exact next action (`--decide`) and integrity checks (`--check`).
+  - `scripts/docs-sync.mjs`: entrypoint for `/estado`, the task plan (`--plan`), the exact next action (`--decide`/`--decide --task <id>`) and integrity checks (`--check`); the logic lives in internal `docs-sync-*.mjs` modules.
   - `scripts/worktree-deps.mjs`: opens and closes block worktrees, checks `Dominios` collisions and links shared dependencies.
-  - `scripts/check-secrets.mjs`: prevents credentials or private terms from entering git.
+  - `scripts/check-secrets.mjs`: prevents credentials or private terms from entering git; in Git repos it uses `git ls-files` and respects `.gitignore`.
+- **Optional Git hooks.** `npm run hooks` installs `pre-commit` (secrets + `docs-sync --check`) and `commit-msg` (validates `Brief-*`/`Review-*` trailers when the message uses them). They are not installed automatically; remove them with `node scripts/install-hooks.mjs --remove` and skip them with `git commit --no-verify`. The POSIX shims delegate to Node (`scripts/run-hook.mjs`).
 - **Continuous improvement with `/curar`.** When closing a change, it reads review rounds and findings and proposes concrete rules for `docs/harness.md`. **It never changes a rule without your explicit approval.**
 
 **Canonical status and external verifications.** `/estado` uses the canonical adapter: it runs the main tree's engine with `--canonical-status` and keeps your `cwd` and flags, while direct execution of `node scripts/docs-sync.mjs --estado` stays local to test a copy. When only a human or external verification is left, it shows `COMANDO: —` and the `MOTIVO` explains why; `(externa)` tasks are checked after deploying and `--decide` returns `external-pending` without proposing another `/coordinar`. A merge does not deploy on its own.
